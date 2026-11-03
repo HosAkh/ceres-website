@@ -35,6 +35,7 @@ const faqs = [
   { q: 'What external signals does Ceres monitor?', a: 'Weather and natural disasters, port and logistics pressure, raw material and commodity price movement, geopolitical and trade risk, tariff and country-of-origin changes, supplier facility disruptions, and public filings and recalls.' },
   { q: 'How does Ceres explain its outputs?', a: 'Every forecast and risk flag traces back to the specific records and external signals behind it. Analysts can interrogate any output and see the weight of every variable.' },
   { q: "But you don't have thousands of employees?", a: "But we're competent." },
+  { q: 'Who supports us after deployment?', a: 'We model your business in one ontology and connect your data to it. Then a dedicated team of forward-deployed engineers joins you and builds alongside your people. As you add departments, the team grows and brings what it already knows. Each new department starts where the last one left off.' },
 ];
 
 // FAQPage structured data (matches the on-page FAQ above)
@@ -52,6 +53,8 @@ const faqSchema = {
       acceptedAnswer: { '@type': 'Answer', text: 'Every forecast and risk flag is traceable to the specific internal records and external signals behind it. Analysts can interrogate outputs, challenge assumptions, and see the weight of every variable influencing a decision.' } },
     { '@type': 'Question', name: "But you don't have thousands of employees?",
       acceptedAnswer: { '@type': 'Answer', text: "But we're competent." } },
+    { '@type': 'Question', name: 'Who supports us after deployment?',
+      acceptedAnswer: { '@type': 'Answer', text: 'We model your business in one ontology and connect your data to it. Then a dedicated team of forward-deployed engineers joins you and builds alongside your people. As you add departments, the team grows and brings what it already knows. Each new department starts where the last one left off.' } },
   ],
 };
 ---
