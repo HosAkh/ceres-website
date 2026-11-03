@@ -34,6 +34,7 @@ const faqs = [
   { q: 'Does Ceres replace our ERP or planning system?', a: 'No. Ceres works alongside SAP, Kinaxis, Blue Yonder, o9, and others. It does the reconciliation and forecasting work that otherwise lives in spreadsheets, then feeds the plan back into your system of record. No data migration required.' },
   { q: 'What external signals does Ceres monitor?', a: 'Weather and natural disasters, port and logistics pressure, raw material and commodity price movement, geopolitical and trade risk, tariff and country-of-origin changes, supplier facility disruptions, and public filings and recalls.' },
   { q: 'How does Ceres explain its outputs?', a: 'Every forecast and risk flag traces back to the specific records and external signals behind it. Analysts can interrogate any output and see the weight of every variable.' },
+  { q: "But you don't have thousands of employees?", a: "But we're competent." },
 ];
 
 // FAQPage structured data (matches the on-page FAQ above)
@@ -49,6 +50,8 @@ const faqSchema = {
       acceptedAnswer: { '@type': 'Answer', text: 'Weather and natural disasters, port and logistics pressure, raw material and commodity price movement, geopolitical and trade risk, tariff and country-of-origin changes, supplier facility disruptions, and public filings and recalls.' } },
     { '@type': 'Question', name: 'How does Ceres explain its outputs?',
       acceptedAnswer: { '@type': 'Answer', text: 'Every forecast and risk flag is traceable to the specific internal records and external signals behind it. Analysts can interrogate outputs, challenge assumptions, and see the weight of every variable influencing a decision.' } },
+    { '@type': 'Question', name: "But you don't have thousands of employees?",
+      acceptedAnswer: { '@type': 'Answer', text: "But we're competent." } },
   ],
 };
 ---
