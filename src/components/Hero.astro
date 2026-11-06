@@ -18,7 +18,7 @@ const hasVisual = Astro.slots.has('visual');
   <div
     class:list={[
       'container-x relative mx-auto max-w-7xl',
-      hasVisual && 'grid gap-12 lg:grid-cols-12 lg:gap-16',
+      hasVisual && 'grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16',
       hasVisual && (align === 'start' ? 'lg:items-start' : 'lg:items-center'),
     ]}
   >

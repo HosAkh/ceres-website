@@ -31,7 +31,7 @@ const testimonials = [
       <div aria-hidden="true" class="absolute left-0 top-0 h-0.5 w-full bg-primary"></div>
       <!-- Nutshell Form: the loader (and its hCaptcha) is fetched on the first user interaction -->
       <div class="relative min-h-[36rem] p-6 lg:p-8">
-        <div id="nutshell-form-VANvYW"></div>
+        <div id="nutshell-form-VANvYW" class="demo-form"></div>
         <div id="nutshell-form-skeleton" aria-hidden="true" class="absolute inset-6 space-y-6 lg:inset-8">
           <div class="h-3 w-28 bg-surface-container-high"></div>
           <div class="h-10 w-full border border-outline-variant/30 bg-surface-container-highest/40"></div>
@@ -137,3 +137,121 @@ const testimonials = [
     </p>
   </section>
 </Layout>
+
+<style is:global>
+  /* ─── Demo booking form ─────────────────────────────────────────────────────
+     Nutshell's script draws the form inside .demo-form. These rules dress its
+     fields in the site's tokens; !important is needed to beat the styles the
+     script injects. They touch nothing outside the form's own container, and
+     they are global because the script creates the elements after the build. */
+  .demo-form form {
+    background-color: transparent !important;
+  }
+  .demo-form label,
+  .demo-form legend {
+    font-family: theme('fontFamily.body') !important;
+    font-size: theme('fontSize.body-sm[0]') !important;
+    font-weight: 500 !important;
+    color: theme('colors.on-surface') !important;
+    margin-bottom: 0.375rem !important;
+  }
+  .demo-form label span,
+  .demo-form legend span {
+    font-weight: inherit !important;
+    color: theme('colors.primary') !important; /* required-field asterisk */
+  }
+  .demo-form input[type='text'],
+  .demo-form input[type='email'],
+  .demo-form input[type='tel'],
+  .demo-form input[type='url'],
+  .demo-form input[type='number'],
+  .demo-form select,
+  .demo-form textarea:not([name$='captcha-response']):not([name='g-recaptcha-response']) {
+    width: 100% !important;
+    min-height: 2.75rem !important;
+    padding: 0.625rem 0.75rem !important;
+    font-family: theme('fontFamily.body') !important;
+    font-size: 1rem !important;
+    color: theme('colors.on-surface') !important;
+    background-color: theme('colors.surface-container-lowest') !important;
+    border: 1px solid theme('colors.outline') !important;
+    border-radius: theme('borderRadius.DEFAULT') !important;
+    box-shadow: none !important;
+  }
+  .demo-form input::placeholder,
+  .demo-form textarea::placeholder {
+    color: theme('colors.outline') !important;
+    opacity: 1 !important;
+  }
+  .demo-form input[type='text']:focus,
+  .demo-form input[type='email']:focus,
+  .demo-form input[type='tel']:focus,
+  .demo-form select:focus,
+  .demo-form textarea:focus {
+    border-color: theme('colors.primary') !important;
+    outline: 2px solid rgba(255, 182, 145, 0.35) !important;
+    outline-offset: 0 !important;
+  }
+  .demo-form fieldset label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.625rem !important;
+    min-height: 2.75rem !important;
+    font-weight: 400 !important;
+    color: theme('colors.on-surface-variant') !important;
+    margin-bottom: 0 !important;
+    cursor: pointer;
+  }
+  .demo-form input[type='radio'],
+  .demo-form input[type='checkbox'] {
+    width: 1.125rem !important;
+    height: 1.125rem !important;
+    margin: 0 !important;
+    accent-color: theme('colors.primary');
+    color-scheme: dark; /* unchecked radios draw dark, not as white discs */
+    flex-shrink: 0;
+  }
+  /* Submit matches .btn-primary. */
+  .demo-form input[type='submit'],
+  .demo-form button[type='submit'] {
+    width: 100% !important;
+    min-height: 2.75rem !important;
+    padding: 0.75rem 1.5rem !important;
+    font-family: theme('fontFamily.mono') !important;
+    font-size: theme('fontSize.label[0]') !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: theme('colors.on-primary') !important;
+    background-color: theme('colors.primary') !important;
+    border: 1px solid theme('colors.primary') !important;
+    border-radius: theme('borderRadius.DEFAULT') !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .demo-form input[type='submit']:hover,
+  .demo-form button[type='submit']:hover {
+    background-color: theme('colors.primary-fixed') !important;
+    border-color: theme('colors.primary-fixed') !important;
+  }
+  .demo-form input[type='submit']:focus,
+  .demo-form button[type='submit']:focus {
+    outline: 2px solid theme('colors.primary') !important;
+    outline-offset: 3px !important;
+  }
+  /* The captcha box is a fixed 302px wide. On narrow phones it is scaled down so
+     it stays inside the form; the negative margin closes the gap scaling leaves. */
+  @media (max-width: 400px) {
+    .demo-form iframe {
+      transform: scale(0.85);
+      transform-origin: left top;
+      margin-bottom: -12px;
+    }
+  }
+  @media (max-width: 345px) {
+    .demo-form iframe {
+      transform: scale(0.72);
+      margin-bottom: -21px;
+    }
+  }
+</style>

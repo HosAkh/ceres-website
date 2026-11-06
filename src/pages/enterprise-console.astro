@@ -6,7 +6,6 @@ import SectionHeader from '../components/SectionHeader.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Media from '../components/Media.astro';
-import Panel from '../components/Panel.astro';
 import Stat from '../components/Stat.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { demoUrl } from '../lib/paths';
@@ -47,36 +46,20 @@ const roi = [
       <Stat value="11x" label="Forecast Improvement" />
       <Stat value="Zero" label="Manual Reconciliation" />
     </div>
-    <Panel slot="visual" title="Global Order Status" pad={false}>
-      <Media src={heroDashboard} alt="Complex data visualization screen" aspect="square" class="border-0" sizes="(min-width: 1024px) 40vw, 100vw">
-        <div class="absolute inset-0 p-4">
-          <div class="w-48 border border-outline-variant/30 bg-surface-container/90 p-3">
-            <div class="eyebrow mb-2">Demand Signals</div>
-            <div aria-hidden="true" class="space-y-2">
-              <div class="h-1 w-full bg-primary/20"></div>
-              <div class="h-1 w-2/3 bg-primary/20"></div>
-              <div class="h-1 w-3/4 bg-primary/20"></div>
-            </div>
-          </div>
-          <div class="absolute bottom-4 right-4 border border-outline-variant/30 bg-surface-container/90 p-3">
-            <div class="meta">Forecast Sync</div>
-            <div class="font-mono text-title font-light text-on-surface">Active</div>
-          </div>
-        </div>
-      </Media>
-    </Panel>
+    <Media slot="visual" src={heroDashboard} alt="Complex data visualization screen" aspect="square" sizes="(min-width: 1024px) 40vw, 100vw" />
   </Hero>
 
   <Section tone="low">
-    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 class="mb-6">The costly planning gap</h2>
-        <p class="mb-8 text-on-surface-variant">
+        <p class="text-on-surface-variant">
           Between your SAP system and your actual supply chain decisions lies a massive gap. Right now, your team fills that gap by stitching together data by hand. When you supply multiple OEMs, manual planning breaks down.
         </p>
-        <div class="space-y-6">
-          {
-            gaps.map(({ title, text }) => (
+      </div>
+      <div class="space-y-6">
+        {
+          gaps.map(({ title, text }) => (
               <div class="flex gap-4">
                 <div aria-hidden="true" class="h-10 w-0.5 shrink-0 bg-primary"></div>
                 <div>
@@ -84,17 +67,9 @@ const roi = [
                   <p class="text-body-sm text-on-surface-variant">{text}</p>
                 </div>
               </div>
-            ))
-          }
-        </div>
+          ))
+        }
       </div>
-      <Card>
-        <div class="flex aspect-video flex-col items-center justify-center border border-outline-variant/30 bg-surface-container-lowest p-6 text-center">
-          <div class="meta mb-4 text-error">Critical: System Overload</div>
-          <div aria-hidden="true" class="relative mb-3 h-2 w-full bg-error-container"><div class="absolute inset-y-0 left-0 w-full animate-pulse bg-error"></div></div>
-          <div class="meta">Excel memory limit exceeded — manual override required</div>
-        </div>
-      </Card>
     </div>
   </Section>
 

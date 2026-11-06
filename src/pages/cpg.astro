@@ -4,7 +4,6 @@ import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import Card from '../components/Card.astro';
-import Badge from '../components/Badge.astro';
 import Icon from '../components/Icon.astro';
 import Media from '../components/Media.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -38,13 +37,7 @@ const capabilities = [
     cta={{ href: demoUrl, label: 'Book a Demo', arrow: true }}
   >
     Break through the forecast accuracy ceiling that's costing you inventory every season
-    <Media slot="visual" src={heroData} alt="Global CPG supply chain data visualization" class="hidden lg:block">
-      <div class="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-outline-variant/30 bg-surface/90 px-5 py-4">
-        <span aria-hidden="true" class="h-2.5 w-2.5 bg-primary"></span>
-        <span class="font-headline text-title font-bold text-primary">Predictive Risk Detected</span>
-        <span class="meta">Global CPG Distribution Node</span>
-      </div>
-    </Media>
+    <Media slot="visual" src={heroData} alt="Global CPG supply chain data visualization" class="hidden lg:block" />
   </Hero>
 
   <Section tone="lowest">
@@ -89,10 +82,6 @@ const capabilities = [
           <Icon name="warning" size={32} class="mb-5 text-primary" />
           <h3 class="mb-3 text-title-lg">Over-Forecast Detection</h3>
           <p class="text-lead text-on-surface-variant">We flag SKU level discrepancies where history doesn't match current market velocity.</p>
-        </div>
-        <div class="mt-8 flex flex-wrap gap-2">
-          <Badge dot>High Confidence</Badge>
-          <Badge>Inventory Risk</Badge>
         </div>
       </Card>
       <Card class="md:col-span-2">

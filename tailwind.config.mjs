@@ -78,11 +78,11 @@ export default {
         mono: ['"DM Mono"', '"DM Mono Fallback"', '"Courier New"', 'monospace'],
       },
       /* ── Type scale (px at 16px root) ──────────────────────────
-         label-sm 11 · label 12 · sm 14 · body-sm 15 · base 16 · lead 18 ·
+         label-sm 12 · label 12 · sm 14 · body-sm 15 · base 16 · lead 18 ·
          lead-lg 20 · title-sm 18 · title 22 · title-lg 28 ·
          heading 30→44 · display 40→72 · stat 28→40 · stat-lg 40→56 */
       fontSize: {
-        'label-sm': ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.12em' }],
+        'label-sm': ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.12em' }],
         label: ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.14em' }],
         sm: ['0.875rem', { lineHeight: '1.5' }],
         'body-sm': ['0.9375rem', { lineHeight: '1.6' }],
