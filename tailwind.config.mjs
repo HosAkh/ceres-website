@@ -66,16 +66,15 @@ export default {
         display: ['Barlow Condensed', 'sans-serif'],
         body: ['Barlow', 'sans-serif'],
         label: ['DM Mono', 'monospace'],
-        nav: ['DM Mono', 'monospace'],
+        nav: ['Barlow', 'sans-serif'],
         mono: ['DM Mono', 'monospace'],
       },
       fontSize: {
-        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '500' }],
-        'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
-        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
-        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
-        'headline-xl': ['40px', { lineHeight: '48px', fontWeight: '700' }],
+        // Small sizes are a step larger than Tailwind's defaults: nothing on the
+        // site is set below 12px, and card copy sits at 15px instead of 14px.
+        label: ['0.75rem', { lineHeight: '1.4', letterSpacing: '0.1em' }],
+        xs: ['0.8125rem', { lineHeight: '1.5' }],
+        sm: ['0.9375rem', { lineHeight: '1.55' }],
       },
       spacing: {
         md: '16px',

@@ -2,65 +2,98 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Type system ────────────────────────────────────────────────────────────
+   Three families, each with one job:
+     Barlow Condensed  → headings (h1–h4)
+     Barlow            → everything people read: body copy, navigation, links
+     DM Mono           → short labels and data only (eyebrows, tags, figures)
+
+   Sizes (phone → desktop):
+     h1        40 → 64px      one per page
+     h2        30 → 43px      section headings
+     h3        20 → 24px      card titles, uppercase
+     h4        18px           small card titles
+     lead      18 → 20px      the paragraph under a page or section heading
+     stat      36px           headline figures ("11x", "90 days")
+     body      16px
+     text-sm   15px           card descriptions
+     text-xs   13px           fine print
+     label     12px mono      the smallest text on the site
+
+   Headings carry no size, weight or tracking classes in the pages; these base
+   rules decide. That keeps every page on the same scale.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+html {
+  scroll-padding-top: 7rem; /* keeps anchored content and form labels clear of the fixed header */
+}
+
 body {
   font-family: 'Barlow', sans-serif;
-  font-size: clamp(1rem, 0.25vw + 0.875rem, 1.125rem);
-  line-height: 1.7;
-  background-color: #10131a;
-  color: #e1e2eb;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: #03151e; /* surface — the same navy the sections use */
+  color: #d2e5f2;            /* on-surface */
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 @layer base {
-  h1 {
+  h1, h2, h3, h4, h5, h6 {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2.5rem, 5vw + 1rem, 5.5rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
-    /* No global uppercase — sentences and long phrases need mixed case */
+    color: #d2e5f2; /* on-surface */
     text-wrap: balance;
+  }
+  h1 {
+    font-weight: 800;
+    font-size: clamp(2.5rem, 3.2vw + 1.25rem, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 359px) {
+    h1 {
+      font-size: 2.125rem; /* long headlines on the narrowest phones */
+    }
   }
   h2 {
-    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800;
-    font-size: clamp(1.75rem, 3vw + 0.75rem, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    /* No global uppercase — sentences and long phrases need mixed case */
-    text-wrap: balance;
+    font-size: clamp(1.875rem, 1.6vw + 1.25rem, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.005em;
   }
   h3 {
-    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
-    font-size: clamp(1.25rem, 1.5vw + 0.75rem, 1.75rem);
-    line-height: 1.1;
-    letter-spacing: 0.015em;
-    /* Uppercase for short card titles (2–4 words). Override per element if needed. */
-    text-transform: uppercase;
-    text-wrap: balance;
+    font-size: clamp(1.25rem, 0.4vw + 1.125rem, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-transform: uppercase; /* short card titles only */
   }
   h4, h5, h6 {
-    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
-    font-size: clamp(1rem, 0.5vw + 0.75rem, 1.25rem);
-    line-height: 1.2;
+    font-size: 1.125rem;
+    line-height: 1.25;
     letter-spacing: 0.015em;
-    /* No global uppercase — h4/h5/h6 are used for both short labels
-       (add 'uppercase' class explicitly) and full sentences (questions,
-       statements) that must stay mixed case. */
+  }
+  main {
+    padding-top: 4rem; /* height of the fixed header */
   }
   p {
     font-family: 'Barlow', sans-serif;
     font-weight: 400;
-    line-height: 1.7;
+    line-height: 1.6;
     letter-spacing: 0;
-    /* Hard cap at 65 characters per line — satisfies the ≤75 char/line
-       typographic rule at every font size. Use max-w-none to override
-       on elements that deliberately need wider flow. */
+    /* 65 characters per line keeps paragraphs readable at every width. */
     max-width: 65ch;
+    text-wrap: pretty;
+  }
+  /* A paragraph inside centered text is centered as a block as well, so its
+     65-character cap never leaves it stranded on the left. */
+  .text-center > p,
+  p.text-center {
+    margin-left: auto;
+    margin-right: auto;
   }
   strong, b {
     font-weight: 500;
@@ -68,139 +101,244 @@ body {
   footer {
     font-variant-numeric: tabular-nums;
   }
+
+  /* One visible focus ring for keyboard users, on every link and control. */
+  :focus-visible {
+    outline: 2px solid #ffb691;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-
-/* ─── Button System ──────────────────────────────────────────────────────────
-   Usage:
-     Primary   → class="btn-primary"
-     Secondary → class="btn-secondary"
-     Tertiary  → class="btn-tertiary"
-   All buttons are square (2px radius), DM Mono, 11px, uppercase, tracked.
-   ──────────────────────────────────────────────────────────────────────────── */
-
 @layer components {
-  /* Shared base for primary + secondary */
-  .btn-base {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;           /* py-4 px-8 */
+  /* ─── Page layout ─────────────────────────────────────────────────────────
+     Every page section uses .section for its spacing, with a max-w-7xl mx-auto
+     block inside it, so the left edge lines up with the logo on every page. */
+  .section {
+    width: 100%;
+    padding: 4rem 1.5rem;
+    border-bottom: 1px solid rgba(88, 66, 55, 0.3); /* outline-variant/30 */
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding: 6rem 3rem;
+    }
+  }
+  /* The first section of a page: a little more room, never jammed under the header. */
+  .section-hero {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+  @media (min-width: 1024px) {
+    .section-hero {
+      padding-top: 7rem;
+      padding-bottom: 7rem;
+    }
+  }
+
+  /* Heading block that opens a section: eyebrow, h2, lead paragraph. */
+  .section-head {
+    margin-bottom: 3rem;
+    max-width: 48rem;
+  }
+  .section-head.text-center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-head > h2 + p,
+  .section-head > h1 + p {
+    margin-top: 1rem;
+  }
+
+  /* The card-title look (same as h3) for a heading of another level, so the
+     document outline can stay correct without changing how the card reads. */
+  .heading-card {
+    font-weight: 700;
+    font-size: clamp(1.25rem, 0.4vw + 1.125rem, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Lead paragraph under a page or section heading. */
+  .lead {
+    font-size: clamp(1.125rem, 0.3vw + 1.05rem, 1.25rem);
+    line-height: 1.55;
+    color: #dfc0b2; /* on-surface-variant */
+    max-width: 60ch;
+  }
+
+  /* Mono eyebrow above a heading. */
+  .section-label {
     font-family: 'DM Mono', monospace;
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 400;
+    line-height: 1.4;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    border-radius: 0.125rem;      /* 2px — stays square */
-    transition: opacity 0.15s ease, background-color 0.15s ease;
+    color: #ffb691; /* primary */
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── Buttons ─────────────────────────────────────────────────────────────
+     Primary   → class="btn-primary"    the one main action: Book a demo
+     Secondary → class="btn-secondary"
+     Tertiary  → class="btn-tertiary"   text link with an arrow */
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.75rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    border-radius: 0.125rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
     border: 1px solid transparent;
   }
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+  .btn-primary .material-symbols-outlined,
+  .btn-secondary .material-symbols-outlined {
+    font-size: 1.25rem;
+  }
 
-  /* PRIMARY — filled orange */
   .btn-primary {
-    @apply btn-base;
-    background-color: #ffb691;    /* primary */
-    color: #552000;               /* on-primary */
-    border-color: #ffb691;
+    background-color: #f37221; /* brand orange */
+    color: #1a0a00;
+    border-color: #f37221;
   }
   .btn-primary:hover {
-    opacity: 0.9;
+    background-color: #ff8f4d;
+    border-color: #ff8f4d;
   }
 
-  /* SECONDARY — outlined orange */
   .btn-secondary {
-    @apply btn-base;
     background-color: transparent;
-    color: #ffb691;               /* primary */
-    border-color: #ffb691;
+    color: #ffb691;
+    border-color: rgba(255, 182, 145, 0.6);
   }
   .btn-secondary:hover {
     background-color: rgba(255, 182, 145, 0.08);
+    border-color: #ffb691;
   }
 
-  /* TERTIARY — text-only link, no background, no border */
   .btn-tertiary {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #ffb691;               /* primary */
-    text-decoration: none;
+    gap: 0.375rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffb691;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 182, 145, 0.4);
     text-underline-offset: 4px;
-    transition: opacity 0.15s ease;
+    transition: text-decoration-color 0.15s ease;
     cursor: pointer;
     background: none;
     border: none;
     padding: 0;
   }
   .btn-tertiary:hover {
-    opacity: 0.7;
-    text-decoration: underline;
+    text-decoration-color: #ffb691;
   }
 
-  /* Section label — mono eyebrow text above headings */
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #ffb691; /* primary */
-    display: block;
-  }
-
-  /* Standard card */
+  /* ─── Surfaces ──────────────────────────────────────────────────────────── */
   .card {
     background-color: #10222b; /* surface-container */
-    border: 1px solid rgba(88, 66, 55, 0.2); /* outline-variant/20 */
+    border: 1px solid rgba(167, 139, 126, 0.16); /* outline/16 */
   }
-
-  /* Featured card — card with left orange accent */
   .card-featured {
     background-color: #10222b;
-    border: 1px solid rgba(88, 66, 55, 0.2);
+    border: 1px solid rgba(167, 139, 126, 0.16);
     border-left: 2px solid #ffb691; /* primary */
   }
 
-  /* Standard full-width page section with border-bottom */
-  .page-section {
-    padding-top: 6rem;    /* py-24 */
-    padding-bottom: 6rem;
-    padding-left: 2rem;   /* px-8 */
-    padding-right: 2rem;
-    border-bottom: 1px solid #584237; /* outline-variant */
-    width: 100%;
+  /* A headline figure with its label underneath: <dd class="stat"> + <dt class="stat-label">. */
+  .stat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffb691; /* primary */
+  }
+  .stat-label {
+    margin-top: 0.25rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #dfc0b2; /* on-surface-variant */
   }
 
-  /* Dark CTA section at page bottom */
+  /* Small mono tag, e.g. "Live" or an industry name. */
+  .tag {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffb691;
+    background-color: rgba(255, 182, 145, 0.1);
+  }
+
+  /* Closing call to action at the bottom of a page. */
   .cta-section {
     width: 100%;
-    padding-top: 6rem;
-    padding-bottom: 6rem;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    background-color: #011E24;
-    background-image: radial-gradient(circle at top right, rgba(243, 114, 33, 0.1), transparent 40%);
+    padding: 5rem 1.5rem;
+    text-align: center;
+    background-color: #011e24;
+    background-image: radial-gradient(circle at top right, rgba(243, 114, 33, 0.12), transparent 45%);
+  }
+  .cta-section h2 {
+    max-width: 28ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-section p {
+    margin: 1rem auto 0;
+  }
+  .cta-section .btn-primary {
+    margin-top: 2.25rem;
+  }
+  @media (min-width: 1024px) {
+    .cta-section {
+      padding: 7rem 3rem;
+    }
   }
 }
 
-.machined-gradient {
-  background: linear-gradient(145deg, #272a31 0%, #0b0e14 100%);
-}
-
+.machined-gradient,
 .bg-machined-gradient {
-  background: linear-gradient(145deg, #272a31 0%, #0b0e14 100%);
+  background: linear-gradient(145deg, #142a35 0%, #06141c 100%);
 }
 
 .ghost-border {
-  outline: 1px solid rgba(69, 71, 75, 0.2);
+  outline: 1px solid rgba(167, 139, 126, 0.16);
 }
 
 .industrial-shadow {
@@ -210,4 +348,116 @@ body {
 .data-mono {
   font-family: 'DM Mono', monospace;
   font-variant-numeric: tabular-nums;
+}
+
+/* ─── Demo booking form ─────────────────────────────────────────────────────
+   The form is drawn by Nutshell's script. These rules dress its fields in the
+   site's colors; they only touch elements inside the form's own container. */
+.demo-form label,
+.demo-form legend {
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  color: #d2e5f2 !important;
+  margin-bottom: 0.375rem !important;
+}
+.demo-form label span,
+.demo-form legend span {
+  font-weight: inherit !important;
+  color: #ffb691 !important; /* required-field asterisk */
+}
+.demo-form input[type='text'],
+.demo-form input[type='email'],
+.demo-form input[type='tel'],
+.demo-form input[type='url'],
+.demo-form input[type='number'],
+.demo-form select,
+.demo-form textarea:not([name$='captcha-response']):not([name='g-recaptcha-response']) {
+  width: 100% !important;
+  min-height: 2.75rem !important;
+  padding: 0.625rem 0.75rem !important;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 1rem !important;
+  color: #d2e5f2 !important;
+  background-color: #001019 !important;
+  border: 1px solid #5d7480 !important;
+  border-radius: 0.125rem !important;
+  box-shadow: none !important;
+}
+.demo-form input::placeholder,
+.demo-form textarea::placeholder {
+  color: #8399a5 !important;
+  opacity: 1 !important;
+}
+.demo-form input[type='text']:focus,
+.demo-form input[type='email']:focus,
+.demo-form input[type='tel']:focus,
+.demo-form select:focus,
+.demo-form textarea:focus {
+  border-color: #ffb691 !important;
+  outline: 2px solid rgba(255, 182, 145, 0.35) !important;
+  outline-offset: 0 !important;
+}
+.demo-form fieldset label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.625rem !important;
+  min-height: 2.75rem !important;
+  font-weight: 400 !important;
+  color: #dfc0b2 !important;
+  margin-bottom: 0 !important;
+  cursor: pointer;
+}
+.demo-form input[type='radio'],
+.demo-form input[type='checkbox'] {
+  width: 1.125rem !important;
+  height: 1.125rem !important;
+  margin: 0 !important;
+  accent-color: #f37221;
+  color-scheme: dark; /* unchecked radios draw dark, not as white discs */
+  flex-shrink: 0;
+}
+.demo-form input[type='submit'],
+.demo-form button[type='submit'] {
+  width: 100% !important;
+  min-height: 3rem !important;
+  padding: 0.75rem 1.75rem !important;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  color: #1a0a00 !important;
+  background-color: #f37221 !important;
+  border: 1px solid #f37221 !important;
+  border-radius: 0.125rem !important;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.demo-form input[type='submit']:hover,
+.demo-form button[type='submit']:hover {
+  background-color: #ff8f4d !important;
+  border-color: #ff8f4d !important;
+}
+.demo-form input[type='submit']:focus,
+.demo-form button[type='submit']:focus {
+  outline: 2px solid #ffb691 !important;
+  outline-offset: 3px !important;
+}
+/* The form sits on the card's own background, with no second rectangle inside it. */
+.demo-form form {
+  background-color: transparent !important;
+}
+/* The captcha box is a fixed 302px wide. On narrow phones it is scaled down so
+   it stays inside the form; the negative margin closes the gap scaling leaves. */
+@media (max-width: 400px) {
+  .demo-form iframe {
+    transform: scale(0.85);
+    transform-origin: left top;
+    margin-bottom: -12px;
+  }
+}
+@media (max-width: 345px) {
+  .demo-form iframe {
+    transform: scale(0.72);
+    margin-bottom: -21px;
+  }
 }

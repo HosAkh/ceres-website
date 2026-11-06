@@ -1,79 +1,78 @@
+const COLUMNS = [
+  {
+    title: 'Example Cases',
+    links: [
+      { label: 'Tier 1 Automotive', path: 'tier-one/' },
+      { label: 'Hospitals & Health Systems', path: 'hospitals/' },
+      { label: 'Pharmaceutical Supply', path: 'pharma/' },
+      { label: 'Consumer Packaged Goods', path: 'cpg/' },
+      { label: 'Investment Firms', path: 'investment-firms/' },
+    ],
+  },
+  {
+    title: 'Platform',
+    links: [
+      { label: 'Integrations', path: 'integrations/' },
+      { label: 'Security', path: 'security-trust/' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Ceres', path: 'about/' },
+      { label: 'Book a Demo', path: 'book-a-demo/' },
+      { label: 'Login', href: 'https://nxt.cerestech.co' },
+    ],
+  },
+];
+
+const LINKEDIN_URL = 'https://www.linkedin.com/company/ceres-technology/posts/?feedView=all';
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const baseUrl = import.meta.env.BASE_URL;
+  const withBase = (path: string) => `${baseUrl.replace(/\/?$/, '/')}${path}`;
 
-  const linkClass =
-    "font-nav text-[12px] tracking-[0.06em] uppercase text-slate-400 hover:text-primary transition-colors";
-
-  const sections = [
-    {
-      title: "Platform",
-      links: ["Integrations", "Security"],
-    },
-  ];
+  const linkClass = 'font-body text-[0.9375rem] text-secondary transition-colors hover:text-white';
 
   return (
-    <footer className="bg-[#011E24] pt-24 pb-12 px-8 lg:px-16 border-t border-white/5">
-      <div className="max-w-screen-2xl mx-auto">
-        {/* Top Section: Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8 mb-20">
-          {/* Brand & Info Column */}
-          <div className="lg:col-span-1 flex flex-col gap-8">
-            <img
-              alt="Ceres Technology"
-              className="h-10 w-auto self-start"
-              width="179"
-              height="70"
-              src={`${baseUrl}images/logo.png`}
-            />
-
-            <div className="flex flex-col gap-4">
-              <p className="font-nav text-[12px] tracking-[0.06em] uppercase text-slate-500 leading-relaxed max-w-[200px]">
-                The new operating layer for Tier 1 Automotive supply chain planning.
-              </p>
-
-              <a className="flex items-center gap-2 group" href="https://www.linkedin.com/company/ceres-technology/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
-                <span className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center transition-colors group-hover:bg-primary-container">
-                  <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                  </svg>
-                </span>
-
-                <span className="font-nav text-[12px] tracking-[0.06em] uppercase text-slate-400 group-hover:text-white transition-colors">
-                  LinkedIn Connect
-                </span>
-              </a>
-            </div>
+    <footer className="border-t border-outline-variant/30 bg-[#011E24] px-6 pb-10 pt-16 lg:px-12 lg:pt-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:grid-cols-12">
+          {/* Brand */}
+          <div className="col-span-2 flex flex-col items-start gap-5 md:col-span-4 lg:col-span-5">
+            <img alt="Ceres Technology" className="h-10 w-auto" width="179" height="70" loading="lazy" src={`${baseUrl}images/logo.png`} />
+            <p className="max-w-xs text-[0.9375rem] text-secondary">
+              The new operating layer for Tier 1 Automotive supply chain planning.
+            </p>
+            <a className={`${linkClass} group inline-flex min-h-[2.75rem] items-center gap-3`} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              <span className="flex h-9 w-9 items-center justify-center bg-surface-container-high transition-colors group-hover:bg-primary-container">
+                <svg className="h-4 w-4 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+              </span>
+              LinkedIn Connect
+            </a>
           </div>
 
-          {sections.map((section) => (
-            <div className="flex flex-col gap-6" key={section.title}>
-              <h4 className="font-nav text-[11px] font-medium tracking-[0.08em] uppercase text-white/40 border-b border-white/10 pb-2">
-                {section.title}
-              </h4>
-              <ul className="flex flex-col gap-4">
-                {section.links.map((link) => (
-                  <li key={link}>
-                    <a className={linkClass} href="#">
-                      {link}
+          {COLUMNS.map((column) => (
+            <nav key={column.title} aria-label={column.title} className="max-md:first-of-type:row-span-2 lg:col-span-2 lg:first-of-type:col-span-3">
+              <h2 className="section-label !mb-4 !text-outline">{column.title}</h2>
+              <ul className="flex flex-col">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <a className={`${linkClass} inline-flex min-h-[2.75rem] items-center py-1.5 leading-snug lg:min-h-[2.25rem]`} href={'href' in link ? link.href : withBase(link.path)}>
+                      {link.label}
                     </a>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
-
-          {/* Resources Column removed */}
         </div>
 
-        {/* Bottom Section: Meta */}
-        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex flex-col md:flex-row items-center gap-6">
-            <span className="font-nav text-[12px] tracking-[0.06em] uppercase text-slate-400">
-              © {currentYear} Ceres Technology. All rights reserved.
-            </span>
-          </div>
-
+        <div className="mt-14 border-t border-outline-variant/30 pt-6">
+          <p className="max-w-none text-xs text-outline">© {currentYear} Ceres Technology. All rights reserved.</p>
         </div>
       </div>
     </footer>

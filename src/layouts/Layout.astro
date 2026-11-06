@@ -156,7 +156,7 @@ const breadcrumbSchema = !isHomepage ? {
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PNFNBQRT"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <Navigation client:idle currentPath={Astro.url.pathname} />
+    <Navigation client:load currentPath={Astro.url.pathname} />
     <slot />
     <Footer />
     <!-- Sienna accessibility widget: desktop only (768px+) -->
@@ -166,7 +166,35 @@ const breadcrumbSchema = !isHomepage ? {
         var s = document.createElement('script');
         s.src = 'https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js';
         s.defer = true;
+        // Bottom right, so the button does not sit on top of the footer's copyright line.
+        s.setAttribute('data-asw-position', 'bottom-right');
         document.body.appendChild(s);
+
+        // The widget writes each text element's size onto the element in pixels as
+        // soon as it loads, which freezes desktop sizes if the window is later made
+        // narrower. After a resize, drop those fixed sizes, let the page's own
+        // responsive sizes apply, then put back any enlargement the visitor chose
+        // in the widget (kept as the same ratio).
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            var sized = Array.prototype.slice.call(document.querySelectorAll('[data-asw-org-font-size]'));
+            var ratios = sized.map(function (el) {
+              var base = Number(el.dataset.aswOrgFontSize);
+              var ratio = base ? parseFloat(el.style.fontSize) / base : 1;
+              el.style.fontSize = '';
+              return ratio || 1;
+            });
+            var fresh = sized.map(function (el) {
+              return parseFloat(window.getComputedStyle(el).fontSize);
+            });
+            sized.forEach(function (el, i) {
+              el.dataset.aswOrgFontSize = String(fresh[i]);
+              if (Math.abs(ratios[i] - 1) > 0.01) el.style.fontSize = fresh[i] * ratios[i] + 'px';
+            });
+          }, 150);
+        });
       }
     </script>
   </body>
