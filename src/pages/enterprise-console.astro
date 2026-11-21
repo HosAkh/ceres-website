@@ -9,8 +9,8 @@ import Media from '../components/Media.astro';
 import Stat from '../components/Stat.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { demoUrl } from '../lib/paths';
-import heroDashboard from '../images/ec-hero-dashboard.jpg';
-import manufacturing from '../images/ec-manufacturing.jpg';
+import heroDashboard from '../images/dashboard/enterprise-console-hero.webp';
+import manufacturing from '../images/dashboard/enterprise-console-complexity.webp';
 
 const gaps = [
   { title: 'Mismatched Data', text: 'Every customer sends demand in different formats, cadences, and time horizons.' },
@@ -46,7 +46,7 @@ const roi = [
       <Stat value="11x" label="Forecast Improvement" />
       <Stat value="Zero" label="Manual Reconciliation" />
     </div>
-    <Media slot="visual" src={heroDashboard} alt="Complex data visualization screen" aspect="square" sizes="(min-width: 1024px) 40vw, 100vw" />
+    <Media slot="visual" src={heroDashboard} kind="screen" alt="Ceres dashboard: executive summary with headline figures, a monthly chart and a customer table" aspect="square" sizes="(min-width: 1024px) 40vw, 100vw" />
   </Hero>
 
   <Section tone="low">
@@ -108,7 +108,7 @@ const roi = [
 
   <Section>
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-      <Media src={manufacturing} alt="High-precision manufacturing" sizes="(min-width: 1024px) 50vw, 100vw" />
+      <Media src={manufacturing} kind="screen" alt="Ceres dashboard: monthly figures for every customer side by side" sizes="(min-width: 1024px) 50vw, 100vw" />
       <div class="space-y-8">
         <h2>Built for complexity</h2>
         <p class="text-on-surface-variant">

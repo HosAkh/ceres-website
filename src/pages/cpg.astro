@@ -8,10 +8,10 @@ import Icon from '../components/Icon.astro';
 import Media from '../components/Media.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { demoUrl } from '../lib/paths';
-import heroData from '../images/cpg-hero-data.jpg';
-import forecast from '../images/cpg-forecast.jpg';
-import seasonal from '../images/cpg-seasonal.jpg';
-import explainable from '../images/cpg-explainable.jpg';
+import heroData from '../images/dashboard/cpg-hero.webp';
+import forecast from '../images/dashboard/cpg-forecast.webp';
+import seasonal from '../images/dashboard/cpg-seasonal.webp';
+import explainable from '../images/dashboard/cpg-explainable.webp';
 
 const drivers = [
   { icon: 'rainy', title: 'Weather & Climate', text: 'Seasonal pattern shifts, precipitation anomalies, and temperature changes that move demand before your internal data does.' },
@@ -21,9 +21,9 @@ const drivers = [
 ];
 
 const capabilities = [
-  { title: 'Forecast Reconciliation', text: 'Automatically align optimistic sales targets with external market realities and supply constraints. See where commercial and supply chain diverge — before inventory locks in.', image: forecast, alt: 'Forecast reconciliation visualization' },
-  { title: 'Seasonal Signal Monitoring', text: 'Early detection of season-shifting anomalies in weather and consumption patterns weeks ahead of time. Know when this season looks different before you\'re producing for it.', image: seasonal, alt: 'Seasonal signal monitoring visualization' },
-  { title: 'Explainable Outputs', text: 'Every forecast comes with a \'why\' - linked directly to specific external indicators.', image: explainable, alt: 'Explainable outputs visualization' },
+  { title: 'Forecast Reconciliation', text: 'Automatically align optimistic sales targets with external market realities and supply constraints. See where commercial and supply chain diverge — before inventory locks in.', image: forecast, alt: 'Ceres dashboard: forecast analysis with record counts and production by crop' },
+  { title: 'Seasonal Signal Monitoring', text: 'Early detection of season-shifting anomalies in weather and consumption patterns weeks ahead of time. Know when this season looks different before you\'re producing for it.', image: seasonal, alt: 'Ceres dashboard: agricultural stress map by region, graded critical, warning or normal' },
+  { title: 'Explainable Outputs', text: 'Every forecast comes with a \'why\' - linked directly to specific external indicators.', image: explainable, alt: 'Ceres dashboard: chart ranking the external indicators most correlated with the forecast' },
 ];
 ---
 
@@ -37,7 +37,7 @@ const capabilities = [
     cta={{ href: demoUrl, label: 'Book a Demo', arrow: true }}
   >
     Break through the forecast accuracy ceiling that's costing you inventory every season
-    <Media slot="visual" src={heroData} alt="Global CPG supply chain data visualization" class="hidden lg:block" />
+    <Media slot="visual" src={heroData} kind="screen" alt="Ceres dashboard: commodity inventory and market price trends with a plain-language summary" class="hidden lg:block" />
   </Hero>
 
   <Section tone="lowest">
@@ -67,7 +67,7 @@ const capabilities = [
           <Card class="flex flex-col">
             <h3 class="mb-3">{title}</h3>
             <p class="mb-6 flex-1 text-body-sm text-on-surface-variant">{text}</p>
-            <Media src={image} alt={alt} aspect="wide" class="mt-auto" sizes="(min-width: 768px) 33vw, 100vw" />
+            <Media src={image} alt={alt} kind="screen" aspect="wide" class="mt-auto" sizes="(min-width: 768px) 33vw, 100vw" />
           </Card>
         ))
       }

@@ -199,6 +199,13 @@
     @apply pointer-events-none absolute inset-0;
     background: linear-gradient(180deg, rgba(3, 21, 30, 0.1) 0%, rgba(3, 21, 30, 0.55) 100%);
   }
+  /* A picture of the product is already in the site's colours: no filter, no shade. */
+  .media-img-screen {
+    filter: none;
+  }
+  .media-frame-screen::after {
+    background: none;
+  }
   .media-frame > :not(img):not(picture) {
     @apply z-10;
   }

@@ -9,7 +9,7 @@ import Icon from '../components/Icon.astro';
 import Media from '../components/Media.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { demoUrl } from '../lib/paths';
-import aboutHero from '../images/about-hero.jpg';
+import aboutHero from '../images/dashboard/about-story.webp';
 
 const capabilities = [
   { icon: 'fact_check', label: 'SCORECARDS' },
@@ -54,7 +54,7 @@ const leaders = [
         <p>They quickly realized that while they had plenty of internal data—ERP records, spreadsheets, historical logs—they had zero connected context regarding real-world disruptions affecting their shipments.</p>
         <p>The realization was simple but profound: businesses don't lack records; they lack the situational awareness to act on those records before it's too late.</p>
       </div>
-      <Media src={aboutHero} alt="Industrial supply chain shipping containers" sizes="(min-width: 1024px) 50vw, 100vw" />
+      <Media src={aboutHero} kind="screen" alt="Ceres dashboard: world map of coffee-growing regions with rainfall and crop stress" sizes="(min-width: 1024px) 50vw, 100vw" />
     </div>
   </Section>
 

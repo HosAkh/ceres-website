@@ -8,11 +8,11 @@ import Icon from '../components/Icon.astro';
 import Media from '../components/Media.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { demoUrl } from '../lib/paths';
-import heroAutomotive from '../images/hero-automotive.jpg';
-import featureDashboard from '../images/feature-dashboard.jpg';
-import featureCircuit from '../images/feature-circuit.jpg';
-import featureAnalytics from '../images/feature-analytics.jpg';
-import featureSupplyChain from '../images/feature-supply-chain.jpg';
+import heroAutomotive from '../images/dashboard/tier-one-hero.webp';
+import featureDashboard from '../images/dashboard/tier-one-data-vault.webp';
+import featureCircuit from '../images/dashboard/tier-one-exceptions.webp';
+import featureAnalytics from '../images/dashboard/tier-one-forecasting.webp';
+import featureSupplyChain from '../images/dashboard/tier-one-what-if.webp';
 
 const challenges = [
   { icon: 'dynamic_feed', title: 'Manual Reconciliation', text: 'Drowning in spreadsheets across thousands of line items from multiple OEM portals.' },
@@ -22,10 +22,10 @@ const challenges = [
 ];
 
 const layers = [
-  { n: '01', title: 'Data Vault', text: 'AI-driven reliability and continuous data reconciliation. We ingest noisy OEM data and unify it into a single, immutable source of truth that your ERP can actually trust.', image: featureDashboard, alt: 'Data visualization dashboard' },
-  { n: '02', title: 'Exception Management', text: 'Signaling anomalies before damage occurs. Our engine constantly monitors for deviations in lead times, order volumes, and shipping delays, surfacing only the signals that matter.', image: featureCircuit, alt: 'Circuit board visualization' },
-  { n: '03', title: 'AI Forecasting', text: 'Every single grain gets a forecast. AI reconciles bottom-up SKU demand with top-down product-group totals, ensuring financial targets and operational plans are aligned.', image: featureAnalytics, alt: 'Predictive analytics visualization' },
-  { n: '04', title: 'What-If Scenarios', text: 'Stress-test plans against real-world drivers. Instantly see the impact of new tariffs, raw material price shifts, or energy shortages on your Tier 1 margin.', image: featureSupplyChain, alt: 'Supply chain network simulation' },
+  { n: '01', title: 'Data Vault', text: 'AI-driven reliability and continuous data reconciliation. We ingest noisy OEM data and unify it into a single, immutable source of truth that your ERP can actually trust.', image: featureDashboard, alt: 'Ceres dashboard: table matching each EDI part to its car line and category, with monthly quantities' },
+  { n: '02', title: 'Exception Management', text: 'Signaling anomalies before damage occurs. Our engine constantly monitors for deviations in lead times, order volumes, and shipping delays, surfacing only the signals that matter.', image: featureCircuit, alt: 'Ceres dashboard: change by car line and month, with higher and lower figures marked' },
+  { n: '03', title: 'AI Forecasting', text: 'Every single grain gets a forecast. AI reconciles bottom-up SKU demand with top-down product-group totals, ensuring financial targets and operational plans are aligned.', image: featureAnalytics, alt: 'Ceres dashboard: line chart of monthly customer production against EDI across the fiscal year' },
+  { n: '04', title: 'What-If Scenarios', text: 'Stress-test plans against real-world drivers. Instantly see the impact of new tariffs, raw material price shifts, or energy shortages on your Tier 1 margin.', image: featureSupplyChain, alt: 'Ceres dashboard: scenario builder with editable demand, inventory and days on hand by month' },
 ];
 
 const systems = ['SAP S/4HANA', 'SAP IBP', 'o9 Solutions', 'Kinaxis', 'Blue Yonder', 'Palantir'];
@@ -41,7 +41,7 @@ const systems = ['SAP S/4HANA', 'SAP IBP', 'o9 Solutions', 'Kinaxis', 'Blue Yond
     cta={{ href: demoUrl, label: 'Schedule a Demo' }}
   >
     Your planners spend days doing what takes us minutes.
-    <Media slot="visual" src={heroAutomotive} alt="Modern automotive manufacturing line" class="hidden lg:block" />
+    <Media slot="visual" src={heroAutomotive} kind="screen" alt="Ceres dashboard: EDI against customer production by month, with a table of programs" class="hidden lg:block" />
   </Hero>
 
   <section class="border-b border-outline-variant/20 bg-surface-container-lowest">
@@ -80,7 +80,7 @@ const systems = ['SAP S/4HANA', 'SAP IBP', 'o9 Solutions', 'Kinaxis', 'Blue Yond
               <h3 class="mb-4 text-title-lg">{title}</h3>
               <p class="text-lead text-on-surface-variant">{text}</p>
             </div>
-            <Media src={image} alt={alt} aspect="video" class:list={['lg:col-span-7', i % 2 === 1 && 'lg:order-1']} sizes="(min-width: 1024px) 50vw, 100vw" />
+            <Media src={image} alt={alt} kind="screen" aspect="video" class:list={['lg:col-span-7', i % 2 === 1 && 'lg:order-1']} sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
         ))
       }

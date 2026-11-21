@@ -11,10 +11,10 @@ import Stat from '../components/Stat.astro';
 import Checklist from '../components/Checklist.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { demoUrl } from '../lib/paths';
-import heroNetwork from '../images/hospitals-hero-network.jpg';
-import skuMapping from '../images/hospitals-sku-mapping.jpg';
-import earlyWarning from '../images/hospitals-early-warning.jpg';
-import tariff from '../images/hospitals-tariff.jpg';
+import heroNetwork from '../images/dashboard/hospitals-hero.webp';
+import skuMapping from '../images/dashboard/hospitals-supplier-mapping.webp';
+import earlyWarning from '../images/dashboard/hospitals-early-warning.webp';
+import tariff from '../images/dashboard/hospitals-tariff-codes.webp';
 
 const risks = [
   { icon: 'storm', title: 'Natural Disasters', text: 'Hurricanes, floods, and severe weather events that knock out manufacturing facilities weeks before vendors notify customers.' },
@@ -23,9 +23,9 @@ const risks = [
 ];
 
 const capabilities = [
-  { image: skuMapping, alt: 'Medical supply warehouse with clinical logistics overlay', title: 'Supplier-to-SKU Mapping', text: 'Automatically link every item in your formulary to its manufacturing location, distribution path, and upstream dependencies. Know which SKUs are exposed before an event hits.' },
-  { image: earlyWarning, alt: 'Early warning dashboard with orange radar and clinical data', title: 'Disruption Early Warning', text: 'Receive alerts up to 90 days before your vendor reports a clinical shortage. When a weather event, port shutdown, or facility closure hits your supply chain, Ceres surfaces it first.' },
-  { image: tariff, alt: 'Tariff compliance documents with digital data highlights', title: 'Tariff & Compliance Tracking', text: 'Automatically identify HTS codes, countries of origin, and tariff exposure across your formulary. No more analysts going product by product through boxes and PDFs.' },
+  { image: skuMapping, alt: 'Ceres dashboard: world map of suppliers by tier, shipping lanes and disruption alarms', title: 'Supplier-to-SKU Mapping', text: 'Automatically link every item in your formulary to its manufacturing location, distribution path, and upstream dependencies. Know which SKUs are exposed before an event hits.' },
+  { image: earlyWarning, alt: 'Ceres dashboard: world map of sites marked with natural disasters, weather alerts and fires', title: 'Disruption Early Warning', text: 'Receive alerts up to 90 days before your vendor reports a clinical shortage. When a weather event, port shutdown, or facility closure hits your supply chain, Ceres surfaces it first.' },
+  { image: tariff, alt: 'Ceres dashboard: tables of imported and exported HTS tariff codes with descriptions', title: 'Tariff & Compliance Tracking', text: 'Automatically identify HTS codes, countries of origin, and tariff exposure across your formulary. No more analysts going product by product through boxes and PDFs.' },
 ];
 
 const proof = [
@@ -46,7 +46,7 @@ const proof = [
     cta={{ href: demoUrl, label: 'Book a Demo', arrow: true }}
   >
     By the time your vendor calls, the shortage is already yours to manage
-    <Media slot="visual" src={heroNetwork} alt="Hospital supply chain network visualization" class="hidden lg:block" />
+    <Media slot="visual" src={heroNetwork} kind="screen" alt="Ceres dashboard: map of import value by US customs district" class="hidden lg:block" />
   </Hero>
 
   <Section tone="lowest">
@@ -82,7 +82,7 @@ const proof = [
       {
         capabilities.map(({ image, alt, title, text }) => (
           <Card pad="none" class="overflow-hidden">
-            <Media src={image} alt={alt} aspect="video" class="border-0" sizes="(min-width: 768px) 33vw, 100vw" />
+            <Media src={image} alt={alt} kind="screen" aspect="video" class="border-0" sizes="(min-width: 768px) 33vw, 100vw" />
             <div class="p-6">
               <h3 class="mb-2">{title}</h3>
               <p class="text-body-sm text-on-surface-variant">{text}</p>
