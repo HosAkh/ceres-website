@@ -94,6 +94,7 @@ const breadcrumbSchema = !isHomepage ? {
     <link rel="preload" href={barlowCondensed800} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={dmMono400} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href={`${import.meta.env.BASE_URL}icons/favicon-32x32.png`} />

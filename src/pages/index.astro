@@ -5,9 +5,15 @@ import Section from '../components/Section.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
-import Panel from '../components/Panel.astro';
+import Media from '../components/Media.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { demoUrl, withBase } from '../lib/paths';
+import { clipPoster } from '../lib/media';
+import heroDashboard from '../images/dashboard/home-hero.webp';
+import heroClip from '../images/dashboard/home-hero.mp4';
+
+// The top picture is the largest thing on the first screen: ask for it early.
+const heroPoster = await clipPoster(heroDashboard);
 
 const problems = [
   { icon: 'manage_search', title: 'The Grind', text: 'Demand signals land, and planners spend time reconciling, mapping, and rebuilding comparison reports in Excel before they can plan.' },
@@ -64,40 +70,14 @@ const faqSchema = {
   description="Ceres is an AI planning engine that reconciles ERP data, customer demand signals, and 10B+ external signals into one S&OP plan and flags exceptions before cycle close."
   extraSchema={faqSchema}
 >
+  <link slot="head" rel="preload" as="image" href={heroPoster.src} type="image/webp" fetchpriority="high" />
   <Hero
     eyebrow="AI Supply Chain Planning Software"
     lead="Ceres is the AI planning engine between your ERP and your decisions. It reads demand signals from every customer, reconciles them against your plan, forecasts every grain — enriched by 10B+ external signals — and flags the exceptions that need a decision, before the cycle closes."
     cta={{ href: demoUrl, label: 'Book a Demo' }}
   >
     S&OP planning done in minutes.
-    <Panel slot="visual" title="Example: one planning cycle" pad={false}>
-      <div class="divide-y divide-outline-variant/15 px-5">
-        <div class="flex items-start gap-4 py-5">
-          <Icon name="task_alt" size={20} class="mt-0.5 text-primary" />
-          <div>
-            <div class="mb-1 font-mono text-label uppercase text-primary">Flagged — Demand Exception</div>
-            <p class="text-body-sm text-on-surface">Customer releases landed 14% above forecast on three programs. Ceres traced the ripple — 6 orders now short on inventory, 4 POs under-committed. Caught before the planning cycle.</p>
-            <div class="mt-2 font-mono text-label-sm text-on-surface-variant">→ <span class="text-on-surface">Routed to Planning & Procurement</span></div>
-          </div>
-        </div>
-        <div class="flex items-start gap-4 py-5">
-          <Icon name="monitoring" size={20} class="mt-0.5 text-secondary" />
-          <div>
-            <div class="mb-1 font-mono text-label uppercase text-secondary">Monitoring — External Exposure</div>
-            <p class="text-body-sm text-on-surface">Input costs up 8.3% over six weeks; a key lane slowing. Mapped to your plan: 4 open contracts exposed, no Q4 coverage locked. Margin impact modeled across scenarios.</p>
-            <div class="mt-2 font-mono text-label-sm text-on-surface-variant">→ <span class="text-on-surface">Escalated to S&OP review — 2 days before cycle closes</span></div>
-          </div>
-        </div>
-        <div class="flex items-start gap-4 py-5">
-          <Icon name="check_circle" size={20} class="mt-0.5 text-tertiary" />
-          <div>
-            <div class="mb-1 font-mono text-label uppercase text-tertiary">Resolved — Plan Reconciled</div>
-            <p class="text-body-sm text-on-surface">Customer signals, Sales, and ERP reconciled into one plan everyone could see. Decision logged. Cycle closed <span class="font-medium text-primary">4 days early</span>, within 1% of plan.</p>
-            <div class="mt-2 font-mono text-label-sm text-on-surface-variant">→ <span class="text-on-surface">Consensus reached</span></div>
-          </div>
-        </div>
-      </div>
-    </Panel>
+    <Media slot="visual" src={heroDashboard} clip={{ mp4: heroClip }} kind="screen" alt="A short tour of the Ceres dashboard: sales overview and executive summary, production against customer demand, and the production planning simulator" />
   </Hero>
 
   <Section>
