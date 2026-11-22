@@ -77,8 +77,9 @@ const poster = clip ? await clipPoster(src) : null;
 {
   clip && (
     <script is:inline>
-      // The clip is fetched and started only once the page has finished loading, so it never
-      // slows the first view: until then the still picture shows. It then loops without end.
+      // The clip is fetched and started three seconds after the page has finished loading, so
+      // it never slows the first view or the first clicks: until then the still picture shows.
+      // It then loops without end.
       // Visitors who ask for less motion, or for less data, keep the still picture.
       (() => {
         const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,8 +89,9 @@ const poster = clip ? await clipPoster(src) : null;
           document.querySelectorAll('video[data-clip]').forEach((video) => {
             video.play().catch(() => {});
           });
-        if (document.readyState === 'complete') start();
-        else window.addEventListener('load', start, { once: true });
+        const soon = () => setTimeout(start, 3000);
+        if (document.readyState === 'complete') soon();
+        else window.addEventListener('load', soon, { once: true });
       })();
     </script>
   )
