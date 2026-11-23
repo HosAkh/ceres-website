@@ -3,28 +3,32 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Media from '../components/Media.astro';
+import Portrait from '../components/Portrait.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { demoUrl, withBase } from '../lib/paths';
 import { clipPoster } from '../lib/media';
 import heroDashboard from '../images/dashboard/home-hero.webp';
 import heroClip from '../images/dashboard/home-hero.mp4';
+import tierOneScreen from '../images/dashboard/tier-one-hero.webp';
+import bobbyPhoto from '../images/people/bobby-katoli.jpg';
+import carlosPhoto from '../images/people/carlos-amaral.jpg';
+import treyPhoto from '../images/people/trey-hoobler.webp';
 
 // The top picture is the largest thing on the first screen: ask for it early.
 const heroPoster = await clipPoster(heroDashboard);
 
 const problems = [
-  { icon: 'manage_search', title: 'The Grind', text: 'Demand signals land, and planners spend time reconciling, mapping, and rebuilding comparison reports in Excel before they can plan.' },
-  { icon: 'notification_important', title: 'The Coverage Gap', text: 'Finding an exception is only half the work. The other half — what it does to the inventory you\'re holding and the orders you\'ve already placed — is where time and money quietly slip away.' },
-  { icon: 'troubleshoot', title: 'The Static Scenario Plan', text: 'Plans are built once, on fixed assumptions. When a tariff hits or demand swings, there\'s no fast way to test how internal and external factors play out across S&OP — so you react after the change, not before it.' },
-  { icon: 'sync_alt', title: 'The Reconciliation Problem', text: 'Customer signals say one thing, Sales says another, your ERP a third. Aligning production to the sales forecast means reconciling all three in Excel.' },
+  { title: 'The Grind', text: 'Demand signals land, and planners spend time reconciling, mapping, and rebuilding comparison reports in Excel before they can plan.' },
+  { title: 'The Coverage Gap', text: 'Finding an exception is only half the work. The other half is what it does to the inventory you\'re holding and the orders you\'ve already placed. That is where time and money quietly slip away.' },
+  { title: 'The Static Scenario Plan', text: 'Plans are built once, on fixed assumptions. When a tariff hits or demand swings, there\'s no fast way to test how internal and external factors play out across S&OP, so you react after the change, not before it.' },
+  { title: 'The Reconciliation Problem', text: 'Customer signals say one thing, Sales says another, your ERP a third. Aligning production to the sales forecast means reconciling all three in Excel.' },
 ];
 
 const layers = [
-  { label: 'ERP', text: 'Designed for internal operations and records — and does that job well. External signals, real-time market conditions, and upstream disruptions aren\'t in scope by design.' },
-  { label: 'BI / Analytics', text: 'Turns your internal data into historical trends and views. Good for understanding what\'s happened with external context — still needs to be sourced and interpreted separately.' },
+  { label: 'ERP', text: 'Designed for internal operations and records, and does that job well. External signals, real-time market conditions, and upstream disruptions aren\'t in scope by design.' },
+  { label: 'BI / Analytics', text: 'Turns your internal data into historical trends and views. Good for understanding what\'s happened. External context still needs to be sourced and interpreted separately.' },
 ];
 
 const industries = [
@@ -33,6 +37,13 @@ const industries = [
   { label: 'Pharmaceutical Supply Chain', sub: 'Supplier delay detection, API pricing risk, shortage monitoring', path: 'pharma/' },
   { label: 'Consumer Packaged Goods', sub: 'Forecast reconciliation, seasonal signal detection, commodity exposure', path: 'cpg/' },
   { label: 'Investment Research', sub: 'External signal enrichment for internal models, exposure mapping, risk scoring', path: 'investment-firms/' },
+];
+
+// The same three people as the About page.
+const people = [
+  { name: 'Bobby Katoli', role: 'Co-Founder & CEO', href: 'https://www.linkedin.com/in/bobbykatoli/', photo: bobbyPhoto },
+  { name: 'Trey Hoobler', role: 'Co-Founder', href: 'https://www.linkedin.com/in/george-william-hoobler-iii-trey-a57bb17/', photo: treyPhoto },
+  { name: 'Carlos Amaral', role: 'EVP & CIO', href: 'https://www.linkedin.com/in/carlosamaral/', photo: carlosPhoto },
 ];
 
 const faqs = [
@@ -72,97 +83,138 @@ const faqSchema = {
 >
   <link slot="head" rel="preload" as="image" href={heroPoster.src} type="image/webp" fetchpriority="high" />
   <Hero
-    eyebrow="AI Supply Chain Planning Software"
-    lead="Ceres is the AI planning engine between your ERP and your decisions. It reads demand signals from every customer, reconciles them against your plan, forecasts every grain — enriched by 10B+ external signals — and flags the exceptions that need a decision, before the cycle closes."
-    cta={{ href: demoUrl, label: 'Book a Demo' }}
+    eyebrow="AI supply chain planning software"
+    lead="Ceres is the AI planning engine between your ERP and your decisions. It reads demand signals from every customer, reconciles them against your plan, and forecasts every grain using 10B+ external signals. Then it flags the exceptions that need a decision before the cycle closes."
+    cta={{ href: demoUrl, label: 'Book a demo' }}
   >
-    S&OP planning done in minutes.
+    S&OP planning done in minutes
+    <p slot="after" class="!mx-0 mt-6 text-body-sm text-on-surface-variant">Works alongside SAP, Kinaxis, Blue Yonder and o9. No data migration.</p>
     <Media slot="visual" src={heroDashboard} clip={{ mp4: heroClip }} kind="screen" alt="A short tour of the Ceres dashboard: sales overview and executive summary, production against customer demand, and the production planning simulator" />
   </Hero>
 
+  <!-- The same two client names as the Tier 1 page. -->
+  <section class="border-b border-outline-variant/20 bg-surface-container-lowest">
+    <div class="container-x mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-12 gap-y-3 py-6">
+      <span class="meta">Clients</span>
+      <span class="font-headline text-title-lg font-extrabold text-on-surface">Bosch</span>
+      <span class="font-headline text-title-lg font-extrabold text-on-surface">Alps Alpine</span>
+    </div>
+  </section>
+
   <Section>
-    <SectionHeader lead="External signals affect your operations long before they show up internally. Ceres watches them, scores what they mean for your specific records, and routes the decision to the right person before the window closes.">
-      ERP Executes. Excel Reconciles. Neither Scales for S&OP.
-    </SectionHeader>
-    <div class="hairline-grid lg:grid-cols-2">
-      {
-        problems.map(({ icon, title, text }) => (
-          <div class="p-6 lg:p-8">
-            <Icon name={icon} size={32} class="mb-5 text-primary" />
-            <h3 class="mb-2">{title}</h3>
-            <p class="text-on-surface-variant">{text}</p>
-          </div>
-        ))
-      }
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-24">
+          <h2><span class="sm:block">ERP executes.</span> <span class="sm:block">Excel reconciles.</span> <span class="sm:block">Neither scales for S&OP.</span></h2>
+          <p class="lead mt-5">External signals affect your operations long before they show up internally. Ceres watches them, scores what they mean for your specific records, and routes the decision to the right person before the window closes.</p>
+        </div>
+      </div>
+      <div class="rule-list lg:col-span-7">
+        {
+          problems.map(({ title, text }) => (
+            <div class="py-6 lg:py-8">
+              <h3 class="mb-2 text-title-lg">{title}</h3>
+              <p class="text-lead text-on-surface-variant">{text}</p>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </Section>
 
-  <Section tone="lowest" width="narrow">
-    <SectionHeader align="center" lead="Ceres sits alongside your existing stack — it doesn't replace anything. Here's how the layers work together.">
+  <Section tone="lowest">
+    <SectionHeader lead="Ceres sits alongside your existing stack. It doesn't replace anything.">
       Where Ceres fits
     </SectionHeader>
-    <div class="space-y-3">
+    <dl class="rule-list max-w-5xl">
       {
         layers.map(({ label, text }) => (
-          <div class="card flex flex-col gap-2 px-6 py-5 sm:flex-row sm:gap-6">
-            <div class="meta w-36 shrink-0 pt-1">{label}</div>
-            <p class="text-body-sm text-on-surface-variant">{text}</p>
+          <div class="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+            <dt class="font-headline text-title-lg font-bold text-on-surface-variant sm:col-span-3">{label}</dt>
+            <dd class="max-w-measure text-on-surface-variant sm:col-span-9">{text}</dd>
           </div>
         ))
       }
-      <div class="flex flex-col gap-2 border border-primary/30 bg-primary/5 px-6 py-5 sm:flex-row sm:gap-6">
-        <div class="meta w-36 shrink-0 pt-1 text-primary">Ceres</div>
-        <p class="text-body-sm text-on-surface">Does the planning work. Ingests demand from every customer, layers on 10B+ external signals, reconciles it into one plan, forecasts every grain, and flags the exceptions that need a decision, then feeds the result back into your systems.</p>
+      <div class="-mx-6 grid grid-cols-1 gap-2 border-l-4 border-l-primary-container bg-surface-container px-6 py-8 sm:grid-cols-12 sm:items-baseline sm:gap-8 lg:-mx-8 lg:pl-7 lg:pr-8">
+        <dt class="font-headline text-title-lg font-extrabold text-primary sm:col-span-3">Ceres</dt>
+        <dd class="max-w-measure text-lead text-on-surface sm:col-span-9">Does the planning work. Ingests demand from every customer, layers on 10B+ external signals, reconciles it into one plan, forecasts every grain, and flags the exceptions that need a decision, then feeds the result back into your systems.</dd>
       </div>
-    </div>
-    <div class="card mt-8 px-6 py-5">
-      <ul class="flex flex-col gap-3 sm:flex-row sm:gap-8">
-        <li class="flex items-start gap-3">
-          <Icon name="check" size={20} class="mt-0.5 text-primary" />
-          <span class="text-body-sm text-on-surface-variant">Works with SAP, Kinaxis, Blue Yonder, o9, and others — no replacement required.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <Icon name="check" size={20} class="mt-0.5 text-primary" />
-          <span class="text-body-sm text-on-surface-variant">No data migration. Connects to the records you already have.</span>
-        </li>
+    </dl>
+  </Section>
+
+  <Section>
+    <SectionHeader lead="Ceres applies across any industry where external signals affect internal decisions. Here are some of the examples.">
+      Example cases
+    </SectionHeader>
+    <figure>
+      <a href={withBase('tier-one/')} class="block">
+        <Media src={tierOneScreen} kind="screen" aspect="none" alt="Ceres dashboard: EDI against customer production by month, with a table of programs" sizes="(min-width: 1280px) 1184px, 100vw" class="screen-crop" />
+      </a>
+      <figcaption class="mt-3 text-body-sm text-on-surface-variant">From the Tier 1 automotive case: EDI against customer production, month by month.</figcaption>
+    </figure>
+    <ul class="mt-12 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
+      {
+        industries.map(({ label, sub, path }) => (
+          <li class="border-t border-outline-variant/40">
+            <a href={withBase(path)} class="row-link h-full flex-col justify-between gap-3 lg:pb-0">
+              <div>
+                <h3 class="mb-2 transition-colors lg:min-h-[3.25rem]">{label}</h3>
+                <p class="text-body-sm text-on-surface-variant">{sub}</p>
+              </div>
+              <Icon name="arrow_forward" size={20} class="card-arrow text-outline transition-all" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section tone="low">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h2>Founded by operators</h2>
+        <div class="mt-5 space-y-4 text-lead text-on-surface-variant">
+          <p>Bobby Katoli and Trey Hoobler were managing complex coffee supply chains when the COVID-19 pandemic hit. They had plenty of internal data, and no connected view of the real-world disruptions affecting their shipments. They built Ceres to close that gap.</p>
+          <p>After deployment, a dedicated team of forward-deployed engineers joins you and builds alongside your people.</p>
+        </div>
+        <a href={withBase('about/')} class="btn-tertiary mt-4">More about the company</a>
+      </div>
+      <ul class="rule-list self-start lg:col-span-5">
+        {
+          people.map(({ name, role, href, photo }) => (
+            <li>
+              <a href={href} target="_blank" rel="noopener noreferrer" class="row-link items-center py-4">
+                <div class="flex items-center gap-4">
+                  <Portrait name={name} photo={photo} />
+                  <div>
+                    <h3 class="transition-colors">{name}</h3>
+                    <p class="meta mt-1">{role}</p>
+                  </div>
+                </div>
+                <Icon name="arrow_outward" size={20} class="card-arrow shrink-0 text-outline transition-all" />
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </Section>
 
-  <Section>
-    <SectionHeader eyebrow="Industries" lead="Ceres applies across any industry where external signals affect internal decisions. Here are some of the examples.">
-      Example cases
-    </SectionHeader>
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        industries.map(({ label, sub, path }) => (
-          <Card href={withBase(path)} class="flex items-start justify-between gap-4">
-            <div>
-              <h3 class="mb-2">{label}</h3>
-              <p class="text-body-sm text-on-surface-variant">{sub}</p>
-            </div>
-            <Icon name="arrow_forward" size={20} class="card-arrow mt-1 text-outline transition-all" />
-          </Card>
-        ))
-      }
-    </div>
-  </Section>
-
-  <Section tone="lowest" width="narrow">
-    <SectionHeader eyebrow="FAQ">Common questions</SectionHeader>
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+  <Section tone="lowest">
+    <SectionHeader>Common questions</SectionHeader>
+    <dl class="rule-list max-w-5xl">
       {
         faqs.map(({ q, a }) => (
-          <Card>
-            <h3 class="mb-3">{q}</h3>
-            <p class="text-on-surface-variant">{a}</p>
-          </Card>
+          <div class="grid grid-cols-1 gap-2 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-12">
+            <dt class="lg:col-span-5"><h3>{q}</h3></dt>
+            <dd class="max-w-measure text-on-surface-variant lg:col-span-7">{a}</dd>
+          </div>
         ))
       }
-    </div>
+    </dl>
   </Section>
 
-  <CtaBand href={demoUrl} label="Book a Demo" lead="We'll show you how Ceres maps to your specific records, suppliers, and risk scenarios in 30 minutes.">
-    See how it works in your environment.
+  <CtaBand href={demoUrl} label="Book a demo" lead="We'll show you how Ceres maps to your specific records, suppliers, and risk scenarios in 30 minutes.">
+    See how it works in your environment
   </CtaBand>
 </Layout>

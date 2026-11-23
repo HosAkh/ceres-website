@@ -7,9 +7,13 @@ import Card from '../components/Card.astro';
 import Badge from '../components/Badge.astro';
 import Icon from '../components/Icon.astro';
 import Media from '../components/Media.astro';
+import Portrait from '../components/Portrait.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { demoUrl } from '../lib/paths';
 import aboutHero from '../images/dashboard/about-story.webp';
+import bobbyPhoto from '../images/people/bobby-katoli.jpg';
+import carlosPhoto from '../images/people/carlos-amaral.jpg';
+import treyPhoto from '../images/people/trey-hoobler.webp';
 
 const capabilities = [
   { icon: 'fact_check', label: 'SCORECARDS' },
@@ -28,9 +32,9 @@ const principles = [
 ];
 
 const leaders = [
-  { name: 'Bobby Katoli', role: 'Co-Founder & CEO', href: 'https://www.linkedin.com/in/bobbykatoli/' },
-  { name: 'Trey Hoobler', role: 'Co-Founder', href: 'https://www.linkedin.com/in/george-william-hoobler-iii-trey-a57bb17/' },
-  { name: 'Carlos Amaral', role: 'EVP & CIO', href: 'https://www.linkedin.com/in/carlosamaral/' },
+  { name: 'Bobby Katoli', role: 'Co-Founder & CEO', href: 'https://www.linkedin.com/in/bobbykatoli/', photo: bobbyPhoto },
+  { name: 'Trey Hoobler', role: 'Co-Founder', href: 'https://www.linkedin.com/in/george-william-hoobler-iii-trey-a57bb17/', photo: treyPhoto },
+  { name: 'Carlos Amaral', role: 'EVP & CIO', href: 'https://www.linkedin.com/in/carlosamaral/', photo: carlosPhoto },
 ];
 ---
 
@@ -41,7 +45,7 @@ const leaders = [
   <Hero
     eyebrow="Company"
     lead="Ceres was founded by operators who saw firsthand how hard it was to connect real-world events to the records and systems businesses rely on every day. We built Ceres to close that gap."
-    cta={{ href: demoUrl, label: 'Book a Demo', arrow: true }}
+    cta={{ href: demoUrl, label: 'Book a demo', arrow: true }}
   >
     We built Ceres to help enterprises turn outside chaos into usable decisions.
   </Hero>
@@ -51,7 +55,7 @@ const leaders = [
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
       <div class="space-y-4 text-on-surface-variant">
         <p>Ceres was born out of sheer frustration. Founders Bobby Katoli and Trey Hoobler were managing complex coffee supply chains when the COVID-19 pandemic hit.</p>
-        <p>They quickly realized that while they had plenty of internal data—ERP records, spreadsheets, historical logs—they had zero connected context regarding real-world disruptions affecting their shipments.</p>
+        <p>They quickly realized that while they had plenty of internal data (ERP records, spreadsheets, historical logs), they had zero connected context regarding real-world disruptions affecting their shipments.</p>
         <p>The realization was simple but profound: businesses don't lack records; they lack the situational awareness to act on those records before it's too late.</p>
       </div>
       <Media src={aboutHero} kind="screen" alt="Ceres dashboard: world map of coffee-growing regions with rainfall and crop stress" sizes="(min-width: 1024px) 50vw, 100vw" />
@@ -120,11 +124,14 @@ const leaders = [
     <SectionHeader eyebrow="Leadership">Command Staff</SectionHeader>
     <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
       {
-        leaders.map(({ name, role, href }) => (
+        leaders.map(({ name, role, href, photo }) => (
           <Card href={href} external class="flex items-center justify-between gap-4">
-            <div>
-              <h3 class="mb-1">{name}</h3>
-              <p class="meta">{role}</p>
+            <div class="flex items-center gap-4">
+              <Portrait name={name} photo={photo} />
+              <div>
+                <h3 class="mb-1">{name}</h3>
+                <p class="meta">{role}</p>
+              </div>
             </div>
             <Icon name="arrow_outward" size={22} class="card-arrow text-outline transition-all" />
           </Card>
@@ -133,7 +140,7 @@ const leaders = [
     </div>
   </Section>
 
-  <CtaBand href={demoUrl} label="Book a Demo" lead="See how Ceres connects your data to the signals your team actually needs.">
+  <CtaBand href={demoUrl} label="Book a demo" lead="See how Ceres connects your data to the signals your team actually needs.">
     Want to see how Ceres could fit your team?
   </CtaBand>
 </Layout>
