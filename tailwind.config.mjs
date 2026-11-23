@@ -10,10 +10,10 @@ export default {
     extend: {
       colors: {
         /* ── Brand ─────────────────────────────────────────────── */
-        primary: '#ffb691',              // peach orange — links, accents, filled buttons
+        primary: '#ffb691',              // peach orange — links, text accents, the closing band
         'on-primary': '#552000',         // text on primary fills
-        'primary-container': '#f37221',  // saturated brand orange — glows, accents only
-        'on-primary-container': '#552000',
+        'primary-container': '#f37221',  // saturated brand orange (the logo's orange) — filled buttons
+        'on-primary-container': '#2b0f00', // text on the orange button (6.2:1)
         'inverse-primary': '#9e4200',
 
         /* ── Support hues ──────────────────────────────────────── */
@@ -44,9 +44,9 @@ export default {
         'surface-bright': '#2a3b45',
 
         /* ── On-surface text roles ─────────────────────────────── */
-        'on-surface': '#d2e5f2',         // headings, primary body text
-        'on-background': '#d2e5f2',
-        'on-surface-variant': '#dfc0b2', // secondary body text (warm)
+        'on-surface': '#e9f1f6',         // headings, primary body text (near white)
+        'on-background': '#e9f1f6',
+        'on-surface-variant': '#b4c4cf', // secondary body text (cool grey-blue, so peach reads as the accent)
         outline: '#a78b7e',              // muted labels, subdued icons (4.5:1+ on all surfaces)
         'outline-variant': '#584237',    // borders, dividers only — NEVER text
 

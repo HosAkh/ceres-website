@@ -13,11 +13,13 @@ const { href, label, lead, badge } = Astro.props;
 ---
 
 <section class="cta-band">
-  <div class="container-x mx-auto max-w-3xl text-center">
-    {badge && <Badge class="mb-5">{badge}</Badge>}
-    <h2><slot /></h2>
-    {lead && <p class="lead mx-auto mt-5">{lead}</p>}
-    <div class="mt-10">
+  <div class="container-x mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+    <div class="max-w-3xl">
+      {badge && <Badge class="mb-5">{badge}</Badge>}
+      <h2><slot /></h2>
+      {lead && <p class="lead mt-4">{lead}</p>}
+    </div>
+    <div class="shrink-0">
       <ButtonLink href={href}>{label}</ButtonLink>
     </div>
   </div>

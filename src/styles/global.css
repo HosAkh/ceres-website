@@ -88,7 +88,6 @@
   .hero-glow {
     @apply pointer-events-none absolute inset-0;
     background-image:
-      radial-gradient(circle at 80% 20%, rgba(255, 182, 145, 0.07), transparent 40%),
       repeating-linear-gradient(90deg, rgba(88, 66, 55, 0.14) 0 1px, transparent 1px 48px),
       repeating-linear-gradient(0deg, rgba(88, 66, 55, 0.14) 0 1px, transparent 1px 48px);
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
@@ -103,14 +102,27 @@
   .section-header {
     @apply mb-12 max-w-3xl lg:mb-16;
   }
+  /* The one flat field of brand colour on a page: the closing call to action. */
   .cta-band {
-    @apply bg-surface-cta py-20 lg:py-28;
-    background-image: radial-gradient(circle at top right, rgba(243, 114, 33, 0.1), transparent 40%);
+    @apply bg-primary py-16 text-surface lg:py-24;
+  }
+  .cta-band h2 {
+    @apply text-surface;
+  }
+  .cta-band .lead {
+    @apply text-on-primary;
+  }
+  .cta-band .btn-primary {
+    @apply border-surface bg-surface text-on-surface hover:border-surface-container-high hover:bg-surface-container-high;
+  }
+  .cta-band :focus-visible {
+    outline-color: theme('colors.surface');
   }
 
   /* ─── Text roles ────────────────────────────────────────────────────── */
+  /* A plain kicker line in the body face. Mono capitals are kept for data. */
   .eyebrow {
-    @apply block font-mono text-label uppercase text-primary;
+    @apply block font-body text-base font-medium text-primary;
   }
   .lead {
     @apply max-w-2xl text-lead text-on-surface-variant;
@@ -134,18 +146,18 @@
     @apply font-mono text-stat-lg font-light tabular text-on-surface;
   }
 
-  /* ─── Buttons: 12px mono, square, 44px tall ─────────────────────────── */
+  /* ─── Buttons: 16px body face, square, 44px tall ────────────────────── */
   .btn-base {
-    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded border px-6 py-3 font-mono text-label uppercase no-underline transition-colors;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded border px-6 py-2.5 font-body text-base font-medium leading-tight no-underline transition-colors;
   }
   .btn-primary {
-    @apply btn-base border-primary bg-primary text-on-primary hover:border-primary-fixed hover:bg-primary-fixed;
+    @apply btn-base border-primary-container bg-primary-container text-on-primary-container hover:border-primary hover:bg-primary;
   }
   .btn-secondary {
     @apply btn-base border-primary bg-transparent text-primary hover:bg-primary/10;
   }
   .btn-tertiary {
-    @apply inline-flex min-h-[2.75rem] items-center gap-2 font-mono text-label uppercase text-primary underline-offset-4 hover:underline;
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 font-body text-base font-medium text-primary underline-offset-4 hover:underline;
   }
 
   /* ─── Surfaces ──────────────────────────────────────────────────────── */
@@ -168,7 +180,7 @@
     @apply bg-surface-container;
   }
   .panel {
-    @apply border border-primary/20 bg-surface-container shadow-[0_0_40px_rgba(243,114,33,0.06)];
+    @apply border border-outline-variant/40 bg-surface-container;
   }
   .panel-bar {
     @apply flex items-center justify-between gap-4 border-b border-outline-variant/25 bg-surface-container-high px-5 py-3;
@@ -186,6 +198,24 @@
     @apply border-error/20 bg-error/10 text-error;
   }
 
+  /* ─── Ruled list: rows separated by hairlines, no boxes ─────────────── */
+  .rule-list {
+    @apply border-t border-outline-variant/40;
+  }
+  .rule-list > * {
+    @apply border-b border-outline-variant/40;
+  }
+  .row-link {
+    @apply flex items-start justify-between gap-6 py-5 no-underline transition-colors;
+  }
+  .row-link:hover h3,
+  .row-link:hover .card-arrow {
+    @apply text-primary;
+  }
+  .row-link:hover .card-arrow {
+    @apply translate-x-1;
+  }
+
   /* ─── Imagery: one treatment everywhere ─────────────────────────────── */
   .media-frame {
     @apply relative overflow-hidden border border-outline-variant/30 bg-surface-container;
@@ -198,6 +228,18 @@
     content: '';
     @apply pointer-events-none absolute inset-0;
     background: linear-gradient(180deg, rgba(3, 21, 30, 0.1) 0%, rgba(3, 21, 30, 0.55) 100%);
+  }
+  /* A person's photo: a small square, toned down so mixed photos sit together. */
+  .portrait {
+    @apply h-16 w-16 shrink-0 border border-outline-variant/40 bg-surface-container-high object-cover;
+    filter: saturate(0.6) brightness(0.9);
+  }
+  /* A wide product picture shown from its top edge, so its text stays near full size. */
+  .screen-crop {
+    @apply aspect-[4/3] lg:aspect-[2/1];
+  }
+  .screen-crop .media-img {
+    object-position: left top;
   }
   /* A picture of the product is already in the site's colours: no filter, no shade. */
   .media-img-screen {
@@ -212,7 +254,7 @@
 
   /* ─── Navigation ────────────────────────────────────────────────────── */
   .nav-link {
-    @apply inline-flex min-h-[2.75rem] items-center gap-1 font-mono text-label uppercase text-outline transition-colors hover:text-on-surface;
+    @apply inline-flex min-h-[2.75rem] items-center gap-1 font-mono text-label uppercase text-on-surface-variant transition-colors hover:text-on-surface;
   }
   .nav-link[aria-current='page'] {
     @apply text-primary;
