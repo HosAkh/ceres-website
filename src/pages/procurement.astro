@@ -27,6 +27,8 @@ const capabilities = [
     index: '01',
     title: 'Supply coverage across every commodity',
     image: 'procurement/supply-coverage.webp',
+    width: 1600,
+    height: 608,
     alt: 'Ceres supply coverage table showing hard red, intermittent gap, and covered parts with weekly strips and live Excel formula export',
     text: 'Connect customer demand, finished-goods inventory, and bill-of-materials usage directly to upstream parts and materials. Track week-by-week balances, weeks of coverage, and alternate suppliers across any part family.',
     points: [
@@ -39,6 +41,8 @@ const capabilities = [
     index: '02',
     title: 'Supplier schedule and backlog reconciliation',
     image: 'procurement/schedule-reconciliation.webp',
+    width: 1600,
+    height: 692,
     alt: 'Ceres supplier schedule reconciliation table listing shortage causes, recommended PO pull-in actions, and weeks of coverage',
     text: 'Drop in ERP demand alongside supplier backlogs and open-order files in any layout. Ceres separates open, in-transit, overdue, and received orders automatically, separates hard shortages from temporary dips, and prioritizes the highest risks first.',
     points: [
@@ -51,6 +55,8 @@ const capabilities = [
     index: '03',
     title: 'Live supplier briefs and cost-down proof',
     image: 'procurement/supplier-brief.webp',
+    width: 1600,
+    height: 1000,
     alt: 'Ceres supplier one-pager brief displaying verified spend, cost-down dollars and percentages, and linked manufacturers',
     text: 'Turn ERP purchasing reports and cost-down files into one verified brief per vendor. Ceres recalculates raw rows against summary sheets to flag mismatches, maps distributors to underlying manufacturers and materials, and keeps shared negotiation notes in one place.',
     points: [
@@ -63,6 +69,8 @@ const capabilities = [
     index: '04',
     title: 'Currency, raw material, and vendor watch',
     image: 'procurement/market-watch.webp',
+    width: 1600,
+    height: 783,
     alt: 'Ceres exchange rate impact chart against annual budget rate alongside daily raw material price watch and shared negotiation notes',
     text: 'Track exchange rates against your annual budget rates, monitor raw material prices with saved alerts, and view supplier and competitor profiles right inside the vendor brief.',
     points: [
@@ -105,24 +113,24 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
             <p class="section-label">Tier 1 Manufacturing Procurement</p>
-            <h1 class="mb-6">Stop running Tier 1 procurement on spreadsheets.</h1>
+            <h1 class="mb-5">Stop running Tier 1 procurement on spreadsheets.</h1>
             <p class="lead mb-8">
               Ceres sits on top of your ERP and supplier files to catch upcoming shortages, verify spend and cost-downs, and prep every supplier review in minutes.
             </p>
             <a href={demoUrl} class="btn-primary">See it on your own files</a>
           </div>
           <div class="lg:col-span-7">
-            <figure class="border border-outline-variant/40 bg-surface-container-lowest p-2 industrial-shadow">
+            <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
               <img
                 src={`${base}images/procurement/part-detail.webp`}
                 alt="Ceres part shortage detail showing weekly demand, supply, balance curve, and recommended PO pull-in action"
                 width="1600"
-                height="1000"
-                class="block h-auto w-full"
+                height="942"
+                class="block h-auto w-full rounded-[1px]"
               />
-              <figcaption class="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 pt-3 text-xs text-outline">
-                <span>Weekly demand, supply, and balance with the exact PO pull-in action.</span>
-                <span class="font-mono uppercase tracking-[0.08em]">Sample Tier 1 data</span>
+              <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
+                <span class="text-secondary">Weekly demand, supply, and balance with the exact PO pull-in action.</span>
+                <span class="font-mono text-label uppercase text-outline">Sample Tier 1 data</span>
               </figcaption>
             </figure>
           </div>
@@ -132,24 +140,24 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
 
     <!-- Clients -->
     <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-12 gap-y-3">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-12 gap-y-3">
         <span class="font-mono text-label uppercase text-outline">Clients</span>
         <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Bosch</span>
         <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Alps Alpine</span>
       </div>
     </section>
 
-    <!-- Spreadsheets vs Ceres: editorial ledger instead of boxed icon cards -->
+    <!-- Spreadsheets vs Ceres: editorial ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
             <h2>Your ERP tracks purchase orders. It misses what happens between them.</h2>
           </div>
-          <div class="divide-y divide-outline-variant/30 border-t border-outline-variant/30 lg:col-span-8">
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
             {contrasts.map(({ before, after }) => (
-              <div class="grid gap-3 py-7 sm:grid-cols-12 sm:gap-8">
-                <h3 class="text-on-surface sm:col-span-5">{before}</h3>
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{before}</h3>
                 <p class="text-on-surface-variant sm:col-span-7">{after}</p>
               </div>
             ))}
@@ -158,32 +166,47 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
       </div>
     </section>
 
-    <!-- Four capabilities with real UI screenshots -->
+    <!-- Four capabilities with tightly cropped real UI screenshots -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
           <h2>Built for every commodity, supplier schedule, and negotiation.</h2>
         </div>
         <div class="space-y-20 lg:space-y-28">
-          {capabilities.map(({ index, title, image, alt, text, points }, idx) => (
+          {capabilities.map(({ index, title, image, width, height, alt, text, points }, idx) => (
             <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <span class="mb-3 block font-mono text-label text-primary">{index}</span>
-                <h3 class="mb-3">{title}</h3>
+                <span class="mb-2 block font-mono text-label text-primary">{index}</span>
+                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
                 <p class="mb-6 text-on-surface-variant">{text}</p>
-                <ul class="divide-y divide-outline-variant/25 border-t border-outline-variant/25 text-sm text-on-surface">
+                <ul class="space-y-3 text-sm text-on-surface">
                   {points.map((point) => (
-                    <li class="py-2.5">{point}</li>
+                    <li class="flex items-start gap-3">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        class="mt-1 h-4 w-4 shrink-0 text-primary"
+                      >
+                        <path
+                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="square"
+                        />
+                      </svg>
+                      <span>{point}</span>
+                    </li>
                   ))}
                 </ul>
               </div>
               <div class="lg:col-span-7">
-                <div class="border border-outline-variant/35 bg-surface-container p-1.5 industrial-shadow">
+                <div class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
                   <img
-                    loading="lazy"
-                    width="1600"
-                    height="1000"
-                    class="block h-auto w-full"
+                    decoding="async"
+                    width={width}
+                    height={height}
+                    class="block h-auto w-full rounded-[1px]"
                     alt={alt}
                     src={`${base}images/${image}`}
                   />
@@ -198,7 +221,7 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
     <!-- Auditability + Rollout ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="grid items-start gap-10 border-b border-outline-variant/30 pb-14 lg:grid-cols-12 lg:gap-12">
+        <div class="grid items-start gap-10 border-b border-on-surface/10 pb-14 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
             <h2 class="mb-4">Math your buyers and leadership can verify.</h2>
             <p class="text-on-surface-variant">
@@ -206,15 +229,17 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
             </p>
           </div>
           <div class="lg:col-span-7">
-            <p class="mb-4 font-mono text-label uppercase text-outline">Works with your existing files</p>
-            <div class="flex flex-wrap gap-x-8 gap-y-3 border-y border-outline-variant/30 py-5 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
-              {systems.map((name) => (
-                <span>{name}</span>
-              ))}
+            <p class="mb-3 font-mono text-label uppercase text-outline">Works with your existing files</p>
+            <div class="rounded-sm bg-surface-container/60 px-5 py-5 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
+              <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface">
+                {systems.map((name) => (
+                  <span>{name}</span>
+                ))}
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">
+                Drop multiple ERP exports, forecasts, and supplier workbooks into one upload box or pull from connected storage. Ceres recognizes files by their columns and highlights what moved since the prior run.
+              </p>
             </div>
-            <p class="mt-5 text-sm text-on-surface-variant">
-              Drop multiple ERP exports, forecasts, and supplier workbooks into one upload box or pull from connected storage. Ceres recognizes files by their columns and highlights what moved since the prior run.
-            </p>
           </div>
         </div>
 
@@ -222,9 +247,9 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
           <h2 class="mb-10 max-w-2xl">Start with one commodity or supplier group. Prove results before you scale.</h2>
           <div class="grid gap-10 md:grid-cols-3">
             {steps.map(({ number, title, text }) => (
-              <div class="border-t border-outline-variant/40 pt-5">
-                <span class="mb-3 block font-mono text-label text-primary">{number}</span>
-                <h3 class="mb-2">{title}</h3>
+              <div class="border-t border-on-surface/15 pt-5">
+                <span class="mb-2 block font-mono text-label text-primary">{number}</span>
+                <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
                 <p class="text-sm text-on-surface-variant">{text}</p>
               </div>
             ))}
@@ -234,7 +259,7 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
     </section>
 
     <!-- Asymmetric editorial closing CTA -->
-    <section class="border-t border-outline-variant/30 bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
           <h2 class="mb-4">Test Ceres on one supplier group or commodity family.</h2>
