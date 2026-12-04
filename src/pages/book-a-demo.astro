@@ -1,51 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const callAgenda = [
-  'We map one real ERP export, supplier file, or planning sheet live.',
-  'We show side-by-side math and live-formula Excel output you can verify cell by cell.',
-  'Our engineers answer IT, security, isolation, and pilot questions directly.',
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const callTopics = [
+  'Live product walkthrough on sample data relevant to your industry.',
+  'Real deployment results, cost savings, and workflow examples from similar teams.',
+  'Direct answers on ERP integration, security, private deployment, and optional pilots.',
 ];
 
 const nextSteps = [
   {
-    step: '01 · Before the call',
-    title: 'Share one sample file',
-    text: 'Send one ERP export, supplier sheet, or planning file so we prepare on your layout.',
+    step: '01',
+    title: 'Share your focus',
+    text: 'Tell us your industry and what you want to see. No sample files or data preparation are required before we meet.',
   },
   {
-    step: '02 · On the call',
-    title: '20-minute live walkthrough',
-    text: 'Review mapped outputs, source-traced math, and live-formula Excel exports with our engineers.',
+    step: '02',
+    title: 'Live product walkthrough',
+    text: 'Review live workflows, real cost and labor savings from past deployments, and how forward-deployed engineers configure the platform.',
   },
   {
-    step: '03 · After the call',
-    title: 'Optional side-by-side pilot',
-    text: 'Run Ceres on one commodity or supplier group beside your current sheets before deciding.',
+    step: '03',
+    title: 'Next steps on your schedule',
+    text: 'Leave with clear answers, or optionally arrange a follow-up walkthrough on your own sample files under NDA.',
   },
 ];
 ---
 
 <Layout
   title="Book a Demo | Ceres"
-  description="See Ceres on your own ERP exports and supplier files in 20 minutes. Live walkthrough, auditable Excel output, and direct engineering answers."
+  description="Book a live walkthrough of Ceres. See real deployments, cost and labor savings, and how forward-deployed engineers configure the platform for your business."
 >
   <main id="main">
+    <!-- Band 1: Elevated 2-Column Hero & Booking Form -->
+    <section class="demo-v3-hero relative overflow-hidden border-b border-on-surface/10 px-6 py-14 lg:px-12 lg:py-20">
+      <div aria-hidden="true" class="demo-v3-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="demo-v3-glow pointer-events-none absolute inset-0"></div>
 
-    <!-- Editorial 2-column hero and elevated booking form -->
-    <section class="section section-hero">
-      <div class="mx-auto max-w-7xl">
+      <div class="relative mx-auto max-w-7xl">
         <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div class="lg:sticky lg:top-24 lg:col-span-5">
-            <p class="section-label">Book a Demo</p>
-            <h1 class="mb-5">See Ceres on your files in 20 minutes.</h1>
+            <p class="section-label mb-3">Book a Demo</p>
+            <h1 class="demo-v3-headline mb-5">Book a live walkthrough with our team.</h1>
             <p class="lead mb-8">
-              Walk through a real export live with our engineers and get straight answers on fit, security, and next steps.
+              See how Ceres automates sales, planning, supply, and operational workflows across real deployments, or discuss what fits your business.
             </p>
 
-            <p class="mb-4 font-mono text-label uppercase text-outline">On the call</p>
+            <p class="mb-4 font-mono text-label uppercase text-outline">What we can cover</p>
             <ul class="space-y-3.5 text-sm text-on-surface">
-              {callAgenda.map((item) => (
+              {callTopics.map((item) => (
                 <li class="flex items-start gap-3">
                   <svg
                     aria-hidden="true"
@@ -66,17 +70,53 @@ const nextSteps = [
             </ul>
 
             <div class="mt-9 border-t border-on-surface/10 pt-6">
-              <p class="text-sm font-medium text-on-surface">Trusted by teams at Bosch & Alps Alpine</p>
-              <p class="mt-1.5 text-sm text-secondary">
-                Private isolated database. Zero public LLM training.
+              <p class="mb-3.5 font-mono text-label uppercase text-outline">Clients</p>
+              <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+                <span
+                  role="img"
+                  aria-label="Bosch"
+                  class="inline-flex items-center opacity-85"
+                >
+                  <svg
+                    width="92"
+                    height="18"
+                    viewBox="0 1 106 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-[18px] w-auto"
+                  >
+                    <text
+                      x="0"
+                      y="20"
+                      fill="#d2e5f2"
+                      font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+                      font-size="25.5"
+                      font-weight="800"
+                      letter-spacing="2.2"
+                    >
+                      BOSCH
+                    </text>
+                  </svg>
+                </span>
+                <img
+                  src={`${base}images/clients/alps-alpine-wordmark.png`}
+                  alt="Alps Alpine"
+                  width="600"
+                  height="71"
+                  decoding="async"
+                  class="h-[18px] w-auto opacity-85"
+                />
+              </div>
+              <p class="mt-4 text-sm text-secondary">
+                Dedicated private database per customer. Zero public AI model training.
               </p>
             </div>
           </div>
 
           <div class="lg:col-span-7">
-            <div class="rounded-sm border-t-2 border-t-primary bg-surface-container/85 p-6 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_24px_48px_-12px_rgba(0,0,0,0.6)] sm:p-8">
+            <div class="demo-v3-form-frame relative rounded-sm p-6 sm:p-8">
               <!-- Shown until the form appears; becomes a fallback if the form's script never arrives. -->
-              <p id="demo-form-status" class="text-sm text-on-surface-variant" role="status">Loading the booking form…</p>
+              <p id="demo-form-status" class="text-sm text-on-surface-variant" role="status">Loading the booking form...</p>
               <noscript>
                 <p class="mt-2 text-sm text-on-surface-variant">
                   JavaScript is required to load the booking form. Message us on <a class="btn-tertiary" href="https://www.linkedin.com/company/ceres-technology/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
@@ -119,16 +159,25 @@ const nextSteps = [
       </div>
     </section>
 
-    <!-- 3-step horizontal hairline strip -->
+    <!-- Band 2: Clean 3-Step First Conversation Guide -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
-        <div class="mb-10 max-w-2xl">
-          <h2>Straight to your files. No hard sales pitch.</h2>
+        <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2>How a first conversation works.</h2>
+          </div>
+          <p class="max-w-md text-on-surface-variant">
+            Start with a clear walkthrough and real deployment examples. No file sharing is required before we meet.
+          </p>
         </div>
-        <div class="grid gap-10 md:grid-cols-3">
+
+        <div class="grid gap-8 border-t border-on-surface/10 pt-8 md:grid-cols-3 lg:gap-10">
           {nextSteps.map(({ step, title, text }) => (
-            <div class="border-t border-on-surface/15 pt-5">
-              <span class="mb-2 block font-mono text-label uppercase text-primary">{step}</span>
+            <div>
+              <div class="mb-4 flex items-center gap-3">
+                <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                <span aria-hidden="true" class="h-px flex-1 bg-on-surface/12"></span>
+              </div>
               <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
               <p class="text-sm text-on-surface-variant">{text}</p>
             </div>
@@ -136,6 +185,51 @@ const nextSteps = [
         </div>
       </div>
     </section>
-
   </main>
+
+  <style>
+    .demo-v3-hero {
+      background: linear-gradient(180deg, #010d14 0%, #03151e 60%, #021119 100%);
+    }
+
+    .demo-v3-grid {
+      background-image:
+        linear-gradient(to right, rgba(210, 229, 242, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(210, 229, 242, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 84% 72% at 62% 34%, #000 16%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 84% 72% at 62% 34%, #000 16%, transparent 78%);
+    }
+
+    .demo-v3-glow {
+      background:
+        radial-gradient(ellipse 52% 56% at 72% 40%, rgba(243, 114, 33, 0.14), transparent 70%),
+        radial-gradient(ellipse 46% 32% at 24% 0%, rgba(172, 204, 213, 0.08), transparent 68%);
+    }
+
+    .demo-v3-headline {
+      background: linear-gradient(180deg, #f3f9fc 18%, #bfd8e6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .demo-v3-form-frame {
+      background: linear-gradient(180deg, rgba(16, 36, 47, 0.94) 0%, rgba(6, 22, 31, 0.98) 100%);
+      border: 1px solid rgba(210, 229, 242, 0.14);
+      box-shadow:
+        inset 0 1px 0 rgba(210, 229, 242, 0.14),
+        0 34px 80px -22px rgba(0, 0, 0, 0.82),
+        0 0 64px -26px rgba(243, 114, 33, 0.2);
+    }
+
+    .demo-v3-form-frame::before {
+      content: '';
+      position: absolute;
+      inset: -1px 8% auto 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 182, 145, 0.62), transparent);
+      pointer-events: none;
+    }
+  </style>
 </Layout>
