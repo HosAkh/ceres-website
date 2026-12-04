@@ -64,8 +64,8 @@ const modules = [
 ---
 
 <Layout
-  title="Enterprise Operations Console | Configurable Planning Platform | Ceres"
-  description="The Ceres Enterprise Console unifies exception management, global order visibility, supplier briefs, and planning workflows in one configurable workspace above your ERP."
+  title="Enterprise Operations Console | Ceres"
+  description="Unify exception tracking, global order visibility, supplier briefs, and planning workflows in one configurable workspace above your existing ERP."
   noindex={true}
 >
   <main id="main">
@@ -94,7 +94,7 @@ const modules = [
           <div class="lg:col-span-7">
             <figure class="v3-console-frame relative rounded-sm p-2">
               <div class="overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
-                <img
+                <img fetchpriority="high"
                   decoding="async"
                   src={`${base}images/procurement/part-detail.webp`}
                   alt="Ceres Enterprise Console part detail view showing weekly demand, incoming supply, balance curve, and recommended purchase order action"
@@ -177,7 +177,7 @@ const modules = [
             <div class="lg:col-span-7">
               <div class="v3-console-frame relative rounded-sm p-2">
                 <div class="overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
-                  <img
+                  <img loading="lazy"
                     decoding="async"
                     src={`${base}images/procurement/schedule-reconciliation.webp`}
                     alt="Ceres supplier schedule reconciliation table listing shortage causes, recommended purchase order actions, and weeks of coverage"
@@ -222,7 +222,7 @@ const modules = [
             <div class="lg:col-span-7">
               <div class="v3-console-frame relative rounded-sm p-2">
                 <div class="overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
-                  <img
+                  <img loading="lazy"
                     decoding="async"
                     src={`${base}images/procurement/supplier-brief.webp`}
                     alt="Ceres supplier brief displaying verified spend, cost reduction dollars and percentages, and linked manufacturers"

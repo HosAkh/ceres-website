@@ -120,7 +120,7 @@ const categories = [
 
 <Layout
   title="Scenario Studio for Supply and Margin Risk | Ceres"
-  description="Ceres is a configurable platform that combines your orders, inventory, and contracts with weather, shipping, and policy data to measure supply and margin risk before you sign contracts."
+  description="Combine orders, inventory, and contracts with weather, shipping, and policy data to measure supply and margin risk before you sign new contracts."
 >
   <main id="main">
     <!-- Band 1: Hero Stage -->
@@ -149,7 +149,7 @@ const categories = [
               <span class="font-mono text-label uppercase text-secondary">Scenario Studio</span>
             </div>
             <div class="bg-[#020f17] p-2 sm:p-3">
-              <img
+              <img fetchpriority="high"
                 decoding="async"
                 src={`${base}images/screens/scenario-studio.webp`}
                 alt="Ceres Scenario Studio showing six adjustable cost, freight, energy, and input sliders beside a chart that breaks margin impact down by driver"
@@ -180,17 +180,17 @@ const categories = [
           </p>
         </div>
 
-        <dl class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
           {results.map(({ figure, title, detail }) => (
             <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
-              <dd class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+              <p class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
                 {figure}
-              </dd>
-              <dt class="mt-4 font-headline text-xl font-bold text-on-surface">{title}</dt>
+              </p>
+              <p class="mt-4 font-headline text-xl font-bold text-on-surface">{title}</p>
               <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
 
@@ -270,7 +270,7 @@ const categories = [
 
               <div class="px-5 pb-0 pt-1 sm:pl-7 sm:pr-0">
                 <div class="relative max-h-[340px] overflow-hidden rounded-tl-sm border-l border-t border-on-surface/15 bg-surface-container-lowest shadow-[0_-12px_36px_-12px_rgba(0,0,0,0.7)]">
-                  <img
+                  <img loading="lazy"
                     decoding="async"
                     width={width}
                     height={height}

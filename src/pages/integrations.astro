@@ -88,8 +88,8 @@ const paths = [
 ---
 
 <Layout
-  title="Integrations | Connect Any ERP System or Excel Spreadsheet | Ceres"
-  description="Connect any ERP system, Excel spreadsheet, database, EDI feed, or API with no system replacement. Forward-deployed engineers configure Ceres around your existing data sources."
+  title="ERP, Excel & Data Integrations | Ceres"
+  description="Connect any ERP system, Excel spreadsheet, database, EDI feed, or API without replacing systems. Forward-deployed engineers configure every link."
 >
   <main id="main">
     <!-- Band 1: v3 Hero Stage with Two-Stage Connection Panel -->
@@ -161,19 +161,19 @@ const paths = [
           </p>
         </div>
 
-        <dl class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
           {impactStats.map(({ figure, title, detail }) => (
             <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
-              <dd class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+              <p class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
                 {figure}
-              </dd>
-              <dt class="mt-4 font-headline text-xl font-bold text-on-surface">
+              </p>
+              <p class="mt-4 font-headline text-xl font-bold text-on-surface">
                 {title}
-              </dt>
+              </p>
               <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
 

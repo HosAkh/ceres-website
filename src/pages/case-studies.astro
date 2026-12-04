@@ -209,7 +209,7 @@ const benchmarks = [
 
 <Layout
   title="Case Studies & Operational Results | Ceres"
-  description="Proven operational results across Tier 1 manufacturing, procurement, USMCA trade finance, billboards and location leasing, and commodity sourcing configured on one platform."
+  description="Operational results across Tier 1 automotive, procurement, USMCA trade finance, billboards and location leasing, and commodity sourcing."
 >
   <main id="main">
     <!-- Band 1: v3 Hero Stage -->
@@ -268,19 +268,19 @@ const benchmarks = [
           </p>
         </div>
 
-        <dl class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
           {results.map(({ figure, title, detail }) => (
             <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
-              <dd class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+              <p class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
                 {figure}
-              </dd>
-              <dt class="mt-4 font-headline text-xl font-bold text-on-surface">
+              </p>
+              <p class="mt-4 font-headline text-xl font-bold text-on-surface">
                 {title}
-              </dt>
+              </p>
               <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
 
@@ -360,6 +360,7 @@ const benchmarks = [
                     <figure class="v3-console-frame relative rounded-sm p-2">
                       <div class="overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
                         <img
+                          loading="lazy"
                           decoding="async"
                           width={width}
                           height={height}
