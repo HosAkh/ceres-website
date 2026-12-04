@@ -4,25 +4,6 @@ import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
 
-const lifecycle = [
-  {
-    step: '01 · BOM & HTS Qualification',
-    detail: 'Reads SAP bills of materials, applies product-specific HTS tariff-shift and RVC rules, and records each qualification verdict.',
-  },
-  {
-    step: '02 · Supplier Solicitations',
-    detail: 'Tracks yearly USMCA certificates, missing vendor responses, and renewal reminders alongside part-level origin checks.',
-  },
-  {
-    step: '03 · Claim Reconciliation',
-    detail: 'Reconciles booked entries across PSC, Protest, and CAPE filings so overlapping customs records are never double-counted.',
-  },
-  {
-    step: '04 · Recovery & Allocation',
-    detail: 'Separates recovered cash allocated to customers from open suspense and awaiting-refund lines with audit-ready Excel exports.',
-  },
-];
-
 const inputs = ['SAP BOMs', 'HTS Schedules', 'CBP Entry Data', 'PSC & Protest Filings', 'Broker Workbooks', 'Excel / CSV'];
 
 const contrasts = [
@@ -98,8 +79,8 @@ const specRows = [
     <!-- Hero -->
     <section class="section section-hero">
       <div class="mx-auto max-w-7xl">
-        <div class="grid items-start gap-12 lg:grid-cols-12">
-          <div class="lg:col-span-6">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
             <p class="section-label">Tariffs, USMCA & Trade Recovery</p>
             <h1 class="mb-5">Qualify USMCA origin and track every tariff dollar to recovery.</h1>
             <p class="lead mb-8">
@@ -108,19 +89,21 @@ const specRows = [
             <a href={demoUrl} class="btn-primary">See it on your files</a>
           </div>
 
-          <div class="rounded-sm border-t-2 border-t-primary bg-surface-container/75 px-6 py-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08),0_20px_44px_-12px_rgba(0,0,0,0.55)] lg:col-span-6">
-            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
-              <span class="font-mono text-label uppercase text-outline">Trade recovery lifecycle</span>
-              <span class="tag shrink-0 whitespace-nowrap">Audit-ready</span>
-            </div>
-            <dl class="divide-y divide-on-surface/10">
-              {lifecycle.map(({ step, detail }) => (
-                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
-                  <dt class="font-mono text-label uppercase text-primary sm:col-span-5">{step}</dt>
-                  <dd class="text-sm text-on-surface sm:col-span-7">{detail}</dd>
-                </div>
-              ))}
-            </dl>
+          <div class="lg:col-span-7">
+            <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+              <img
+                src={`${base}images/screens/tariff-refunds.webp`}
+                alt="Ceres tariff refund reconciliation dashboard showing recovered, allocated, unresolved suspense, claimed awaiting refund, booked not yet claimed, and customer positions"
+                width="1600"
+                height="1063"
+                decoding="async"
+                class="block h-auto w-full rounded-[1px]"
+              />
+              <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
+                <span class="text-secondary">Recovered, suspense, and customer allocation tracking across every filing.</span>
+                <span class="font-mono text-label uppercase text-outline">Sample Tier 1 data</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -196,33 +179,15 @@ const specRows = [
             </div>
 
             <div class="lg:col-span-7">
-              <div class="overflow-hidden rounded-sm bg-surface ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
-                <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-                  <div class="p-6">
-                    <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Inputs</span>
-                    <h4 class="mb-2 text-on-surface">SAP BOM & Certificates</h4>
-                    <p class="text-sm text-on-surface-variant">
-                      Component costs, countries of origin, and annual supplier USMCA certificates.
-                    </p>
-                  </div>
-                  <div class="border-t-2 border-t-primary bg-surface-container p-6">
-                    <span class="mb-2.5 block font-mono text-label uppercase text-primary">02 · Rule Engine</span>
-                    <h4 class="mb-2 text-on-surface">HTS & RVC Check</h4>
-                    <p class="text-sm text-on-surface-variant">
-                      Evaluates tariff shift and regional cost thresholds against the saved product rule.
-                    </p>
-                  </div>
-                  <div class="p-6">
-                    <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Output</span>
-                    <h4 class="mb-2 text-on-surface">Auditable Verdict</h4>
-                    <p class="text-sm text-on-surface-variant">
-                      Qualification status, missing-certificate flags, and review sign-off per SKU.
-                    </p>
-                  </div>
-                </div>
-                <div class="border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-secondary">
-                  SAVED RULES RE-RUN AUTOMATICALLY WHENEVER A BOM OR SUPPLIER CERTIFICATE UPDATES
-                </div>
+              <div class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+                <img
+                  decoding="async"
+                  width="1600"
+                  height="1034"
+                  class="block h-auto w-full rounded-[1px]"
+                  alt="Ceres USMCA origin products table with expanded ECU-4410-CTRL HTS tariff-shift rule and 78.4% net-cost regional value content verification"
+                  src={`${base}images/screens/usmca-origin.webp`}
+                />
               </div>
             </div>
           </div>

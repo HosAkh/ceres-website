@@ -3,92 +3,326 @@ import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const scenariosUrl = `${base}scenarios/`;
+const tariffsUrl = `${base}tariffs/`;
+const securityUrl = `${base}security-trust/`;
+
+const signals = [
+  'Commodity Prices',
+  'FX & Macro',
+  'Trade & Tariff Policy',
+  'Futures & Inventory',
+  'Ports & Logistics',
+  'Portfolio Footprints',
+];
+
+const contrasts = [
+  {
+    before: 'Manual macro reconciliation slows every research cycle',
+    after:
+      'Analysts lose days pulling commodity series, currency feeds, and policy updates into disconnected spreadsheets. Ceres feeds structured external drivers straight into your research models so teams focus on conviction and sizing.',
+  },
+  {
+    before: 'Portfolio supply exposure hides below headline financials',
+    after:
+      'Quarterly filings rarely show where portfolio companies rely on concentrated raw materials, fragile freight corridors, or tariff-sensitive origins. Ceres maps holdings and target footprints against upstream commodity and policy drivers.',
+  },
+  {
+    before: 'Diligence memos stay locked to static snapshots',
+    after:
+      'Point-in-date spreadsheets break as soon as trade rules, freight rates, or input prices shift. Ceres pairs automated target screening with interactive scenario stress tests so deal teams quantify margin risk before signing.',
+  },
+];
 
 const capabilities = [
-  { icon: 'map', title: 'Exposure Mapping', text: 'Instantly visualize portfolio exposure to emerging geopolitical or infrastructural events across multiple tiers of the supply chain.' },
-  { icon: 'analytics', title: 'Due Diligence Support', text: 'Accelerate initial screening with automated dossiers that cross-reference target companies against a broad set of external data.' },
-  { icon: 'timeline', title: 'Macro Overlay', text: 'Stress-test specific investments against shifting macroeconomic scenarios without leaving your core workflow environment.' },
+  {
+    index: '01',
+    title: 'Policy and tariff shock attribution',
+    image: 'screens/external-risk-signals.webp',
+    width: 1600,
+    height: 800,
+    alt: 'Ceres policy uncertainty view overlaying US trade policy and government spending uncertainty spikes above two standard deviations against two-month lagged forecast error curves',
+    caption: 'Policy uncertainty spikes overlaid against two-month lagged forecast error curves.',
+    tag: 'Sample policy data',
+    text: 'Detect abnormal spikes in trade policy, tariff announcements, and fiscal uncertainty, then measure how those shocks propagate into forecast error and input cost volatility over subsequent months.',
+    points: [
+      'Flags uncertainty spikes above rolling two-sigma baselines automatically',
+      'Measures lagged pass-through from policy shocks into cost and forecast variance',
+      'Connects tariff and origin shifts directly to portfolio company margin exposure',
+    ],
+  },
+  {
+    index: '02',
+    title: 'Multi-driver cost and margin scenario testing',
+    image: 'screens/scenario-studio.webp',
+    width: 1600,
+    height: 1146,
+    alt: 'Ceres Scenario Studio showing adjustable cost, demand, macro, supply, and climate drivers with lag windows, baseline index change, walk-forward error, and sorted driver impact breakdown',
+    caption: 'Interactive multi-driver cost and margin stress testing with ranked factor attribution.',
+    tag: 'Sample scenario data',
+    text: 'Stress-test commodity prices, energy, freight, labor, and macro drivers with explicit lag windows. Compare baseline index movement, walk-forward error, and ranked factor impact without rebuilding models by hand.',
+    points: [
+      'Tests single-factor or compounding shocks across costs, macro, inventory, and climate',
+      'Ranks every driver by impact magnitude so investment committees see what moves margins',
+      'Exports auditable diligence briefs and live-formula Excel workbooks for deal models',
+    ],
+  },
+];
+
+const workflows = [
+  {
+    workflow: 'Quantitative signal modeling',
+    inputs: 'Macro, FX, commodity futures, inventory, and policy series',
+    output: 'Ranked driver correlations, feature importance, and side-by-side model error comparison fed straight into proprietary models.',
+  },
+  {
+    workflow: 'Portfolio exposure mapping',
+    inputs: 'Holdings footprints + supplier origins, freight lanes, and tariff schedules',
+    output: 'Multi-tier exposure views isolating which portfolio companies face raw material, policy, or logistics disruption first.',
+  },
+  {
+    workflow: 'Pre-deal due diligence',
+    inputs: 'Target cost structure + historical commodity, policy, and climate shocks',
+    output: 'Automated screening dossiers and stress-tested margin ranges ready for investment committee review.',
+  },
+  {
+    workflow: 'Custom risk scorecards',
+    inputs: 'Proprietary analyst weightings + continuous external signal monitors',
+    output: 'Asset and sector risk scorecards updated on schedule, delivered via dashboard, API, or live-formula Excel.',
+  },
+];
+
+const steps = [
+  {
+    number: '01',
+    title: 'Scope one thesis or holding',
+    text: 'Start with a single commodity, sector coverage list, or diligence target. Connect internal files or APIs without changing existing research infrastructure.',
+  },
+  {
+    number: '02',
+    title: 'Verify drivers side by side',
+    text: 'Review feature importance, lagged shock behavior, and walk-forward model error alongside your own benchmarks before deploying across coverage.',
+  },
+  {
+    number: '03',
+    title: 'Scale across portfolio coverage',
+    text: 'Expand custom scorecards, tariff exposure checks, and scenario templates across funds and operating teams inside an isolated customer environment.',
+  },
+];
+
+const delivery = ['Private REST API', 'SQL / Warehouse', 'Live-Formula Excel', 'Isolated Database', 'Custom Weightings'];
+
+const relatedLinks = [
+  { label: 'Scenario Studio', href: scenariosUrl },
+  { label: 'Tariffs & USMCA', href: tariffsUrl },
+  { label: 'Security & Trust', href: securityUrl },
 ];
 ---
 
 <Layout
-  title="External Signal Intelligence for Investment Research | Ceres"
-  description="Ceres enriches investment research with external signal monitoring, exposure mapping, and risk scoring across companies, markets, and operating conditions."
+  title="External Signal Intelligence for Investment Firms | Ceres"
+  description="Quantify portfolio supply exposure, model macro and commodity drivers, attribute policy and tariff shocks, and stress-test diligence assumptions with structured external signals."
 >
   <main id="main">
-
     <!-- Hero -->
-    <section class="section section-hero machined-gradient relative overflow-hidden">
-      <div class="pointer-events-none absolute inset-0 opacity-10" aria-hidden="true" style="background-image: linear-gradient(to right, #5d7480 1px, transparent 1px), linear-gradient(to bottom, #5d7480 1px, transparent 1px); background-size: 24px 24px;"></div>
-      <div class="relative mx-auto max-w-7xl">
-        <div class="max-w-4xl">
-          <h1 class="mb-6">Merge internal models with external signals to strengthen investment research and risk analysis</h1>
-          <p class="lead mb-10">
-            Your proprietary models are only as strong as the context around them. Ceres connects your internal analyst workflows to outside market, macro, geopolitical, and infrastructure signals — automatically, without rebuilding your infrastructure.
-          </p>
-          <a href={demoUrl} class="btn-primary">Book a Demo</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- The problem -->
-    <section class="section bg-surface-container-lowest">
-      <div class="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2 lg:gap-16">
-        <h2>Internal models are not enough on their own</h2>
-        <p class="lead">
-          Your models are built on internal views. Reconciling them with shifting macro conditions, geopolitical events, and infrastructure changes is a manual, error-prone process that slows every research cycle. Without structured external signal integration, risk analysis stays reactive.
-        </p>
-      </div>
-    </section>
-
-    <!-- How Ceres helps -->
-    <section class="section">
+    <section class="section section-hero">
       <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Connect external signals to the workflows your team already uses</h2>
-        </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <div class="card p-6 md:col-span-2 lg:p-8">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">hub</span>
-            <h3 class="mb-2">Model Integration Engine</h3>
-            <p class="text-sm text-on-surface-variant">
-              Feed structured external signals directly into your proprietary research models, eliminating manual data wrangling.
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <p class="section-label">Investment Firms &amp; Diligence</p>
+            <h1 class="mb-5">Quantify portfolio supply and macro exposure before shocks hit earnings.</h1>
+            <p class="lead mb-8">
+              Ceres connects your internal investment models, portfolio holdings, and diligence targets to structured commodity, currency, trade policy, and supply signals without rebuilding your data stack.
             </p>
-            <div class="mt-6 flex flex-col items-stretch gap-3 border border-outline-variant/30 bg-surface-container-lowest p-4 font-mono text-label uppercase sm:flex-row sm:items-center sm:justify-between" role="img" aria-label="Macro data and geopolitical events flow through the Ceres API into your internal models.">
-              <div class="flex gap-2 sm:flex-col">
-                <span class="border border-outline-variant/40 bg-surface px-3 py-2 text-on-surface-variant">MACRO_DATA</span>
-                <span class="border border-outline-variant/40 bg-surface px-3 py-2 text-on-surface-variant">GEO_EVENTS</span>
-              </div>
-              <span aria-hidden="true" class="material-symbols-outlined rotate-90 self-center text-outline sm:rotate-0">arrow_forward</span>
-              <div class="border border-primary bg-primary/5 px-4 py-3 text-center text-primary sm:py-6">CERES_API</div>
-              <span aria-hidden="true" class="material-symbols-outlined rotate-90 self-center text-outline sm:rotate-0">arrow_forward</span>
-              <div class="border border-outline-variant/40 bg-surface px-4 py-3 text-center text-on-surface sm:py-6">INTERNAL_MODELS</div>
+            <div class="flex flex-wrap items-center gap-6">
+              <a href={demoUrl} class="btn-primary">Book a demo</a>
+              <a href={scenariosUrl} class="btn-tertiary">Explore Scenario Studio &rarr;</a>
             </div>
           </div>
-          <div class="card p-6 lg:p-8">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">policy</span>
-            <h3 class="mb-2">Custom Scorecards</h3>
-            <p class="text-sm text-on-surface-variant">
-              Define proprietary weighting for different signal types to generate custom risk and opportunity scorecards for any asset or sector.
-            </p>
+
+          <div class="lg:col-span-7">
+            <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+              <img
+                decoding="async"
+                src={`${base}images/screens/quant-seasonality.webp`}
+                alt="Ceres quantitative commodity model showing positive and negative macro driver correlations, feature importance rankings, and side-by-side model error and R-squared comparison"
+                width="1600"
+                height="1317"
+                class="block h-auto w-full rounded-[1px]"
+              />
+              <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
+                <span class="text-secondary">Macro and commodity driver correlations, feature importance, and model comparison.</span>
+                <span class="font-mono text-label uppercase text-outline">Sample commodity data</span>
+              </figcaption>
+            </figure>
           </div>
-          {capabilities.map(({ icon, title, text }) => (
-            <div class="card p-6 lg:p-8">
-              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
-              <h3 class="mb-2">{title}</h3>
-              <p class="text-sm text-on-surface-variant">{text}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet signal strip -->
+    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-6 gap-y-3">
+        <span class="font-mono text-label uppercase text-outline">Signals integrated</span>
+        {signals.map((name) => (
+          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
+            {name}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <!-- Editorial ledger: Why internal models miss external shocks -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2>Internal models track financials. They miss the external drivers moving margins.</h2>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {contrasts.map(({ before, after }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{before}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{after}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two core capability showcases with verified dashboard screenshots -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Quantitative shock attribution and interactive scenario testing.</h2>
+        </div>
+        <div class="space-y-20 lg:space-y-28">
+          {capabilities.map(({ index, title, image, width, height, alt, caption, tag, text, points }, idx) => (
+            <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <span class="mb-2 block font-mono text-label text-primary">{index}</span>
+                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="mb-6 text-on-surface-variant">{text}</p>
+                <ul class="space-y-3 text-sm text-on-surface">
+                  {points.map((point) => (
+                    <li class="flex items-start gap-3">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        class="mt-1 h-4 w-4 shrink-0 text-primary"
+                      >
+                        <path
+                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="square"
+                        />
+                      </svg>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="lg:col-span-7">
+                <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+                  <img
+                    decoding="async"
+                    width={width}
+                    height={height}
+                    class="block h-auto w-full rounded-[1px]"
+                    alt={alt}
+                    src={`${base}images/${image}`}
+                  />
+                  <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
+                    <span class="text-secondary">{caption}</span>
+                    <span class="font-mono text-label uppercase text-outline">{tag}</span>
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-section">
-      <h2>Want to see how Ceres would fit your research process?</h2>
-      <p class="lead">Automate company and market analysis. Reduce spreadsheet drudgery and keep continuous watch on the signals that matter.</p>
-      <a href={demoUrl} class="btn-primary">Book a Demo</a>
+    <!-- Structured investment workflows table + isolated delivery & rollout -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Built for research analysts, deal teams, and portfolio operations.</h2>
+        </div>
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Investment workflow</span>
+          <span class="lg:col-span-4">Signals &amp; inputs</span>
+          <span class="lg:col-span-5">What your team gets</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+          {workflows.map(({ workflow, inputs, output }) => (
+            <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{workflow}</h3>
+              <p class="font-mono text-xs text-primary lg:col-span-4">{inputs}</p>
+              <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-14 grid items-start gap-10 border-b border-on-surface/10 pb-14 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="mb-4">Auditable outputs inside a private customer boundary.</h2>
+            <p class="text-on-surface-variant">
+              Every correlation, shock lag, and scenario score traces back to source series and model error tables rather than black-box commentary. Proprietary holdings and diligence files stay inside your dedicated environment with zero public model sharing.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-label uppercase text-outline">Fits existing research infrastructure</p>
+            <div class="rounded-sm bg-surface-container/60 px-5 py-5 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
+              <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface">
+                {delivery.map((name) => (
+                  <span>{name}</span>
+                ))}
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">
+                Pull structured external signals directly into Python, SQL, or deal-model spreadsheets, or review shared scorecards and trade exposure briefs in the dashboard.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-14">
+          <h2 class="mb-10 max-w-2xl">Start with one sector, commodity, or diligence target.</h2>
+          <div class="grid gap-10 md:grid-cols-3">
+            {steps.map(({ number, title, text }) => (
+              <div class="border-t border-on-surface/15 pt-5">
+                <span class="mb-2 block font-mono text-label text-primary">{number}</span>
+                <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="text-sm text-on-surface-variant">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-baseline gap-x-8 gap-y-3 border-t border-on-surface/10 pt-8">
+          <span class="font-mono text-label uppercase text-outline">Explore related</span>
+          {relatedLinks.map(({ label, href }) => (
+            <a href={href} class="btn-tertiary text-sm">{label} &rarr;</a>
+          ))}
+        </div>
+      </div>
     </section>
 
+    <!-- Asymmetric editorial closing CTA -->
+    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 class="mb-4">Test Ceres on one portfolio company, commodity, or diligence target.</h2>
+          <p class="lead">
+            Bring one sector thesis or portfolio footprint and review external driver attribution, policy shock sensitivity, and scenario outputs in a 20-minute walkthrough.
+          </p>
+        </div>
+        <a href={demoUrl} class="btn-primary shrink-0">Book a demo</a>
+      </div>
+    </section>
   </main>
 </Layout>

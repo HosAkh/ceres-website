@@ -1,0 +1,390 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const demoUrl = `${base}book-a-demo/`;
+
+const heroPhases = [
+  {
+    phase: 'Phase 01 · Days to live',
+    name: 'File-drop pilot',
+    detail:
+      'Upload existing ERP exports, EDI files, or supplier sheets for one workflow. Forward-deployed engineers map layouts and benchmark results side by side.',
+  },
+  {
+    phase: 'Phase 02 · Automated sync',
+    name: 'Live workspace & department expansion',
+    detail:
+      'Carry your exact Phase 1 model into daily cycles, connect automated SAP, warehouse, or API feeds, and onboard adjacent teams.',
+  },
+  {
+    phase: 'Phase 03 · Cross-enterprise',
+    name: 'Shared operating layer',
+    detail:
+      'Scale across plants, regions, and planning, procurement, sales, and finance teams on one reconciled data layer with role-based access.',
+  },
+];
+
+const facts = [
+  'NO ERP MIGRATION',
+  'LIVE IN DAYS FROM FILE DROPS',
+  'FORWARD-DEPLOYED ENGINEERS',
+  'DEPARTMENT-LEVEL SUBSCRIPTIONS',
+  'CONSOLE, EXCEL & API',
+];
+
+const rolloutPhases = [
+  {
+    step: '01 · File-Drop Pilot',
+    title: 'Prove results on one workflow',
+    summary:
+      'Test Ceres on one supplier group, customer line, or two to three product areas using the exports you already pull.',
+    points: [
+      'Ingest ERP snapshots, EDI 830 and 862 files, or Excel workbooks as they are',
+      'Reconcile part numbers, plants, and missing fields into one isolated data model',
+      'Benchmark Ceres side by side against actuals and your existing baseline',
+    ],
+    exit: 'Exit proof: verified results on your own records plus a clean data model ready for daily use.',
+    focal: false,
+  },
+  {
+    step: '02 · Automated Stack Sync',
+    title: 'Move into live operations',
+    summary:
+      'Carry your exact Phase 1 foundation into active planning and procurement cycles while automating data feeds with IT.',
+    points: [
+      'Configure comparison views, exception alerts, and interactive what-if scenarios',
+      'Replace manual drops with automated SAP, warehouse, SFTP, or REST API sync',
+      'Add versioned team notes and live-formula Excel exports with full audit trails',
+    ],
+    exit: 'Exit proof: teams run live review cycles in minutes on automated feeds with leadership sign-off.',
+    focal: true,
+  },
+  {
+    step: '03 · Enterprise Operating Layer',
+    title: 'Expand across plants and teams',
+    summary:
+      'Bring adjacent departments and regions onto the same reconciled foundation so every new rollout moves faster.',
+    points: [
+      'Extend shared data to procurement, demand planning, sales, and finance',
+      'Apply role- and department-scoped permissions that mirror ERP access',
+      'Add new plants, customers, or spreadsheets without rebuilding core mappings',
+    ],
+    exit: 'Outcome: one operating layer across departments and regions that compounds with each addition.',
+    focal: false,
+  },
+];
+
+const phaseOneMatrix = [
+  {
+    track: 'Scope & starting path',
+    team: 'Pick one workflow, supplier group, or two to three product areas. Choose benchmark-first validation or pair live reconciliation with forecasting.',
+    ceres: 'Locks scope, metrics, and measurable exit checkpoints before work begins so leadership knows what proves Phase 1 worked.',
+  },
+  {
+    track: 'Files & messy data',
+    team: 'Drop existing SAP extracts, EDI 830 and 862 files, or Excel workbooks as they are today. No cleanup required beforehand.',
+    ceres: 'Maps shifting column layouts once, preserves leading zeros, reconciles part and plant codes, and flags missing fields automatically.',
+  },
+  {
+    track: 'Side-by-side proof',
+    team: 'Join brief weekly check-ins with the planners or buyers who run the workflow today, plus share SOP and EOP lifecycle dates where relevant.',
+    ceres: 'Trains your dedicated model with external signals, compares results side by side against actuals and your current baseline, and delivers live-formula Excel workbooks.',
+  },
+  {
+    track: 'IT & security path',
+    team: 'Zero ERP modifications or direct system credentials required to start the file-drop pilot.',
+    ceres: 'Provisions a dedicated private database per customer and completes architecture reviews and vendor security questionnaires in parallel for Phase 2.',
+  },
+];
+
+const pricingItems = [
+  {
+    index: '01',
+    title: 'Scoped pilot that converts into production',
+    text: 'Every pilot runs as a fixed, clearly scoped engagement tied to one workflow or product group and agreed exit checkpoints. When you move into a production subscription, every mapping, business rule, and trained model carries straight over with zero rebuild cost.',
+  },
+  {
+    index: '02',
+    title: 'Department and workflow subscriptions',
+    text: 'Subscriptions scale by the departments, workflows, and data footprint you activate rather than forcing an enterprise-wide commitment up front. Start in procurement or demand planning and add plants, regions, or adjacent teams once results are verified.',
+  },
+  {
+    index: '03',
+    title: 'Forward-deployed engineering included',
+    text: 'Dedicated forward-deployed engineers work alongside your team from day one. They handle messy spreadsheets, encode supplier and planning rules, and adapt views to your cadence so you do not need external system integrators or extra data engineers.',
+  },
+  {
+    index: '04',
+    title: 'Minimum historical data needed',
+    text: 'Around 24 months of historical demand, shipment, or purchasing records gives models a strong seasonal baseline. Teams with shorter histories or new product launches can still run by pairing available records with SOP and EOP dates and external market signals.',
+  },
+  {
+    index: '05',
+    title: 'Light onboarding effort for your team',
+    text: 'Ceres fits around the files and review cadence your team already runs. Plan on a short kickoff, dropping in existing exports, and brief weekly checkpoints with our engineers rather than months of workshops or workflow redesign.',
+  },
+  {
+    index: '06',
+    title: 'Console, Excel, API, and white-label delivery',
+    text: 'Work inside the Ceres console, download auditable live-formula Excel workbooks, or stream model outputs into internal systems through authenticated REST APIs. Enterprise and white-label options support customer-facing or embedded workflows.',
+  },
+];
+
+const pilotFaqs = [
+  {
+    question: 'How fast can a pilot go live?',
+    answer:
+      'Initial mapped files and reconciled views go live in days once your team shares its first exports. Full side-by-side validation across one workflow or product group completes in weeks rather than quarters.',
+  },
+  {
+    question: 'How much historical data do we need?',
+    answer:
+      'Two years of historical demand, orders, or shipments works best for capturing seasonal cycles. Shorter histories and new part launches still run by combining your available records with SOP and EOP dates plus external market signals.',
+  },
+  {
+    question: 'How much effort does our team spend on onboarding?',
+    answer:
+      'Minimal. Your planners or buyers pick the initial scope, share the ERP extracts or spreadsheets they already pull, and join brief weekly review sessions with our forward-deployed engineers. No pre-cleaning or ERP changes are required.',
+  },
+  {
+    question: 'How does pricing scale as we add plants or departments?',
+    answer:
+      'Subscriptions scale with active departments, workflows, and data scope. Because each new plant, commodity, or team builds on the reconciled data layer already running in production, every expansion deploys faster and requires less setup than the first.',
+  },
+  {
+    question: 'Can we test without IT opening SAP first?',
+    answer:
+      'Yes. Phase 1 runs on the SAP exports, EDI files, or spreadsheets your team already pulls. Direct SAP, warehouse, SFTP, or API sync starts in Phase 2 after results are verified and IT completes its standard security review.',
+  },
+];
+---
+
+<Layout
+  title="How Pilots, Onboarding & Pricing Work | Ceres"
+  description="Start with a file-drop pilot in days, verify results side by side on your own records, and scale across departments and plants without an ERP migration."
+>
+  <main id="main">
+
+    <!-- 2-column hero with elevated 3-phase rollout summary panel -->
+    <section class="section section-hero">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="section-label">Pilots, Onboarding &amp; Pricing</p>
+            <h1 class="mb-5">Prove results on your own files in weeks, before committing to an ERP project.</h1>
+            <p class="lead mb-8">
+              Start narrow on the ERP exports and spreadsheets your team already pulls. Verify results side by side against your current baseline, then expand across plants and departments without rebuilding anything.
+            </p>
+            <a href={demoUrl} class="btn-primary">Scope a pilot</a>
+          </div>
+
+          <div class="rounded-sm border-t-2 border-t-primary bg-surface-container/75 px-6 py-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08),0_20px_44px_-12px_rgba(0,0,0,0.55)] lg:col-span-6">
+            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
+              <span class="font-mono text-label uppercase text-outline">Three-phase rollout</span>
+              <span class="tag shrink-0 whitespace-nowrap">Built to keep</span>
+            </div>
+            <dl class="divide-y divide-on-surface/10">
+              {heroPhases.map(({ phase, name, detail }) => (
+                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
+                  <dt class="font-mono text-label uppercase text-primary sm:col-span-5">{phase}</dt>
+                  <dd class="text-sm sm:col-span-7">
+                    <span class="block font-medium text-on-surface">{name}</span>
+                    <span class="mt-1 block text-on-surface-variant">{detail}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet trust and fact strip -->
+    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-6 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline justify-between gap-x-4 gap-y-3 xl:flex-nowrap">
+        {facts.map((fact, idx) => (
+          <>
+            <span class="whitespace-nowrap font-mono text-label uppercase text-on-surface-variant">
+              {fact}
+            </span>
+            {idx < facts.length - 1 && (
+              <span aria-hidden="true" class="hidden font-mono text-label text-outline xl:inline">
+                ·
+              </span>
+            )}
+          </>
+        ))}
+      </div>
+    </section>
+
+    <!-- Phased rollout breakdown: elevated 3-phase bar + structured Phase 1 spec table -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <p class="section-label">Phased rollout</p>
+          <h2>Start narrow. Carry everything into production.</h2>
+          <p class="lead">
+            Every phase ends with concrete numbers on your own records. You open the next phase after the current one proves itself, and nothing built in Phase 1 is thrown away.
+          </p>
+        </div>
+
+        <div class="overflow-hidden rounded-sm bg-surface-container-low ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
+          <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {rolloutPhases.map(({ step, title, summary, points, exit, focal }) => (
+              <div
+                class={`flex flex-col justify-between p-6 lg:p-7 ${
+                  focal ? 'border-t-2 border-t-primary bg-surface-container' : ''
+                }`}
+              >
+                <div>
+                  <span
+                    class={`mb-2.5 block font-mono text-label uppercase ${
+                      focal ? 'text-primary' : 'text-outline'
+                    }`}
+                  >
+                    {step}
+                  </span>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
+                  <p class="mb-5 text-sm text-on-surface-variant">{summary}</p>
+                  <ul class="space-y-3 text-sm text-on-surface">
+                    {points.map((point) => (
+                      <li class="flex items-start gap-3">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          class="mt-1 h-4 w-4 shrink-0 text-primary"
+                        >
+                          <path
+                            d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="square"
+                          />
+                        </svg>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p
+                  class={`mt-6 border-t border-on-surface/10 pt-4 font-mono text-xs ${
+                    focal ? 'text-primary' : 'text-secondary'
+                  }`}
+                >
+                  {exit}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div class="flex items-center gap-3 border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-primary">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              class="h-4 w-4 shrink-0 text-primary"
+            >
+              <path
+                d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="square"
+              />
+            </svg>
+            <span>ZERO THROWAWAY WORK: EVERY MAPPING, RULE, AND MODEL BUILT IN PHASE 1 CARRIES INTO PRODUCTION</span>
+          </div>
+        </div>
+
+        <!-- Structured 3-column Phase 1 table -->
+        <div class="mt-16">
+          <p class="mb-6 font-mono text-label uppercase text-primary">
+            Inside Phase 1 · Inputs, engineering &amp; exit proof
+          </p>
+          <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+            <span class="lg:col-span-3">Pilot track</span>
+            <span class="lg:col-span-4">What your team provides</span>
+            <span class="lg:col-span-5">What Ceres builds &amp; proves</span>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+            {phaseOneMatrix.map(({ track, team, ceres }) => (
+              <div class="grid gap-3 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{track}</h3>
+                <div class="lg:col-span-4">
+                  <span class="mb-1 block font-mono text-label uppercase text-outline lg:hidden">
+                    What your team provides
+                  </span>
+                  <p class="text-sm text-on-surface">{team}</p>
+                </div>
+                <div class="lg:col-span-5">
+                  <span class="mb-1 block font-mono text-label uppercase text-primary lg:hidden">
+                    What Ceres builds &amp; proves
+                  </span>
+                  <p class="text-sm text-on-surface-variant">{ceres}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How pricing and scope work: editorial ledger -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <p class="section-label">Pricing &amp; scope</p>
+            <h2 class="mb-4">Structured around verified results, not multi-year seat traps.</h2>
+            <p class="text-on-surface-variant">
+              We price around active departments, workflows, and forward-deployed engineering so teams start lean and expand only after the numbers hold up.
+            </p>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {pricingItems.map(({ index, title, text }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                <div class="sm:col-span-5">
+                  <span class="mb-1.5 block font-mono text-label text-primary">{index}</span>
+                  <h3 class="normal-case tracking-normal text-on-surface">{title}</h3>
+                </div>
+                <p class="text-on-surface-variant sm:col-span-7">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plain Q&A ledger -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <p class="section-label">Common questions</p>
+          <h2>Plain answers before you kick off a pilot.</h2>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-t border-on-surface/10">
+          {pilotFaqs.map(({ question, answer }) => (
+            <div class="grid gap-3 py-7 lg:grid-cols-12 lg:items-baseline lg:gap-12">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-5">{question}</h3>
+              <p class="text-on-surface-variant lg:col-span-7">{answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric editorial closing CTA -->
+    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 class="mb-4">Start with one workflow and one export.</h2>
+          <p class="lead">
+            Bring one ERP extract or supplier workbook to a 20-minute walkthrough and we will map your Phase 1 scope, data inputs, and exit criteria.
+          </p>
+        </div>
+        <a href={demoUrl} class="btn-primary shrink-0">Scope a pilot</a>
+      </div>
+    </section>
+
+  </main>
+</Layout>

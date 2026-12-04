@@ -3,92 +3,220 @@ import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const procurementUrl = `${base}procurement/`;
+const tariffsUrl = `${base}tariffs/`;
+const pilotsUrl = `${base}pilots/`;
+const caseStudiesUrl = `${base}case-studies/`;
 
-const challenges = [
-  { icon: 'dynamic_feed', title: 'Manual Reconciliation', text: 'Drowning in spreadsheets across thousands of line items from multiple OEM portals.' },
-  { icon: 'error', title: 'Catching Exceptions', text: "Identifying demand spikes or supply drops shouldn't take a week of analysis." },
-  { icon: 'query_stats', title: 'Forecast Accuracy', text: 'OEM forecasts are notoriously volatile. Without algorithmic reconciliation, your production schedules can be error prone.' },
-  { icon: 'warning', title: 'Inventory Risk', text: 'Over-stocking components for uncertain orders or stock-outs. Both kill the bottom line for Tier 1 suppliers.' },
+const contrasts = [
+  {
+    before: 'OEM EDI releases swing without warning',
+    after:
+      'Ceres cascades confirmed sales into rolling EDI 830 and 862 snapshots by file date so planners spot customer call-off drift against ERP schedules and plant capacity right away.',
+  },
+  {
+    before: 'Upstream part shortages stay hidden in ERP tables',
+    after:
+      'Ceres nets finished-goods stock first, stops received shipments from being counted twice, and pairs each shortage week with the exact purchase order to pull in.',
+  },
+  {
+    before: 'Trade rules and external shocks sit in separate files',
+    after:
+      'Ceres runs USMCA origin checks directly from SAP bills of materials and overlays trade policy shocks against SKU forecast error before margins erode.',
+  },
 ];
 
-const layers = [
-  { title: 'Data Vault', image: 'feature-dashboard.jpg', alt: 'Data visualization dashboard', text: 'AI-driven reliability and continuous data reconciliation. We ingest noisy OEM data and unify it into a single, immutable source of truth that your ERP can actually trust.' },
-  { title: 'Exception Management', image: 'feature-circuit.jpg', alt: 'Circuit board visualization', text: 'Signaling anomalies before damage occurs. Our engine constantly monitors for deviations in lead times, order volumes, and shipping delays, surfacing only the signals that matter.' },
-  { title: 'AI Forecasting', image: 'feature-analytics.jpg', alt: 'Predictive analytics visualization', text: 'Every single grain gets a forecast. AI reconciles bottom-up SKU demand with top-down product-group totals, ensuring financial targets and operational plans are aligned.' },
-  { title: 'What-If Scenarios', image: 'feature-supply-chain.jpg', alt: 'Supply chain network simulation', text: 'Stress-test plans against real-world drivers. Instantly see the impact of new tariffs, raw material price shifts, or energy shortages on your Tier 1 margin.' },
+const capabilities = [
+  {
+    index: '01',
+    title: 'Upstream shortage coverage and PO pull-in actions',
+    image: 'procurement/part-detail.webp',
+    width: 1600,
+    height: 942,
+    alt: 'Ceres part shortage detail showing weekly demand, incoming supply, balance curve, and exact PO pull-in action for an automotive safety MCU',
+    text: 'Connect OEM demand, plant capacity, and bill-of-materials usage directly to upstream chips and components. Compare supplier backlog dates against SAP PO dates on one weekly balance curve so planners and buyers share the exact next move.',
+    points: [
+      'Nets finished-goods stock and stops received shipments from being counted twice',
+      'Places supplier backlog dates side by side against SAP PO dates and coverage weeks',
+      'Names the exact PO pull-in, volume adjustment, or new order required per part',
+    ],
+    linkHref: procurementUrl,
+    linkLabel: 'Explore Tier 1 procurement',
+  },
+  {
+    index: '02',
+    title: 'USMCA origin qualification and HTS rule verification',
+    image: 'screens/usmca-origin.webp',
+    width: 1600,
+    height: 1034,
+    alt: 'Ceres USMCA origin workspace showing automotive control modules with qualification verdicts, regional value content checks, HTS tariff-shift rules, and supplier certificate status',
+    text: 'Upload SAP bills of materials to test automotive assemblies against USMCA regional value content and HTS tariff-shift rules. Track non-originating content, annual Tier 2 supplier certificates, and team review sign-off without rebuilding spreadsheets.',
+    points: [
+      'Checks net-cost regional value content against the 75% USMCA automotive core threshold',
+      'Verifies HTS tariff shifts, de minimis limits, and China cost share per assembly',
+      'Tracks team review verdicts alongside valid annual Tier 2 supplier blanket certificates',
+    ],
+    linkHref: tariffsUrl,
+    linkLabel: 'Explore tariffs and USMCA origin',
+  },
+  {
+    index: '03',
+    title: 'External policy and macro shock overlay against forecast error',
+    image: 'screens/external-risk-signals.webp',
+    width: 1600,
+    height: 800,
+    alt: 'Ceres external risk signal charts comparing US policy uncertainty spikes against lagged automotive forecast error percentage',
+    text: 'Customer portals only reflect what an OEM posted yesterday. Ceres tracks external macro, tariff, and trade policy uncertainty indices against your historical forecast error so S&OP teams spot volatility shifts months ahead of schedule cuts.',
+    points: [
+      'Detects policy uncertainty spikes above two standard deviations from rolling averages',
+      'Quantifies lagged links between trade policy shocks and SKU forecast error',
+      'Feeds external drivers directly into part-customer-plant forecasts and scenario runs',
+    ],
+    linkHref: caseStudiesUrl,
+    linkLabel: 'Read Tier 1 case studies',
+  },
 ];
 
-const systems = ['SAP S/4HANA', 'SAP IBP', 'o9 Solutions', 'Kinaxis', 'Blue Yonder', 'Palantir'];
+const steps = [
+  {
+    number: '01',
+    title: 'Drop in existing ERP and EDI files',
+    text: 'Start with the SAP extracts, EDI 830 and 862 snapshots, and supplier sheets your planners already pull. Forward-deployed engineers handle the mapping with zero changes to your ERP.',
+  },
+  {
+    number: '02',
+    title: 'Verify results side by side',
+    text: 'Benchmark Ceres on one customer program, plant, or commodity group against your current spreadsheets and ERP dates so leadership sees exact proof before scaling.',
+  },
+  {
+    number: '03',
+    title: 'Expand across plants and teams',
+    text: 'Carry the same reconciled data layer into procurement, demand planning, trade compliance, and finance with live-formula Excel exports and automated stack sync.',
+  },
+];
+
+const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'EDI 830 / 862', 'SAP IBP', 'OEM Portals', 'Excel / CSV'];
+
+const relatedLinks = [
+  { label: 'Tier 1 procurement', href: procurementUrl },
+  { label: 'Tariffs and USMCA origin', href: tariffsUrl },
+  { label: 'How pilots and pricing work', href: pilotsUrl },
+  { label: 'Tier 1 case studies', href: caseStudiesUrl },
+];
 ---
 
-<Layout title="Tier 1 Automotive Supply Chain Planning Software | Ceres"
-description="Ceres helps Tier 1 automotive suppliers reconcile EDI, OEM releases, SAP snapshots, and actuals into one planning baseline, then forecast part-customer-plant demand and flag exceptions.">
+<Layout
+  title="Tier 1 Automotive Supply Chain Planning Software | Ceres"
+  description="Ceres sits above your ERP and OEM portals to reconcile rolling EDI releases against plant capacity, catch upstream component shortages, verify USMCA origin, and flag macro demand shocks."
+>
   <main id="main">
-
     <!-- Hero -->
-    <section class="section section-hero relative overflow-hidden">
-      <div class="absolute inset-0 opacity-20" aria-hidden="true">
-        <img width="512" height="512" class="h-full w-full object-cover grayscale" alt="" src={`${base}images/hero-automotive.jpg`} />
-        <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/60 to-transparent"></div>
-      </div>
-      <div class="relative mx-auto max-w-7xl">
-        <div class="max-w-3xl">
-          <p class="section-label">Tier 1 Automotive Supply Chain Planning</p>
-          <h1 class="mb-6">Your planners spend days doing what takes us minutes.</h1>
-          <p class="lead mb-10">
-            Ceres is the AI planning engine that sits between your ERP and your critical decisions, reconciling OEM forecasts with supplier reality in real-time.
-          </p>
-          <a href={demoUrl} class="btn-primary">Schedule a Demo</a>
+    <section class="section section-hero">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <p class="section-label">Tier 1 Automotive Supply Chain Planning</p>
+            <h1 class="mb-5">Reconcile OEM releases before swings hit your plant floor.</h1>
+            <p class="lead mb-8">
+              Ceres sits above your ERP to unify rolling EDI forecasts with confirmed sales, catch upstream component shortages, and verify USMCA exposure in minutes.
+            </p>
+            <a href={demoUrl} class="btn-primary">See it on your own files</a>
+          </div>
+          <div class="lg:col-span-7">
+            <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+              <img
+                decoding="async"
+                src={`${base}images/screens/forecast-waterfall.webp`}
+                alt="Ceres S&OP demand waterfall cascading confirmed monthly sales into rolling OEM EDI forecasts for an EV powertrain control module"
+                width="1600"
+                height="626"
+                class="block h-auto w-full rounded-[1px]"
+              />
+              <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
+                <span class="text-secondary">S&amp;OP demand waterfall cascading confirmed sales into rolling OEM EDI forecasts.</span>
+                <span class="font-mono text-label uppercase text-outline">Sample Tier 1 data</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Clients -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-8 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-12 gap-y-3">
+    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-12 gap-y-3">
         <span class="font-mono text-label uppercase text-outline">Clients</span>
         <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Bosch</span>
         <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Alps Alpine</span>
       </div>
     </section>
 
-    <!-- The challenge -->
+    <!-- Spreadsheets and OEM swings vs Ceres: editorial ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <p class="section-label">The Challenge</p>
-          <h2>Manual reconciliation doesn't scale across dozens of OEMs.</h2>
-        </div>
-        <div class="grid gap-4 md:grid-cols-2">
-          {challenges.map(({ icon, title, text }) => (
-            <div class="card p-8">
-              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
-              <h3 class="mb-2">{title}</h3>
-              <p class="text-on-surface-variant">{text}</p>
-            </div>
-          ))}
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2>OEM schedules shift weekly. Your ERP and spreadsheets fall behind.</h2>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {contrasts.map(({ before, after }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{before}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{after}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- The platform -->
+    <!-- Three capabilities with real anonymized UI screenshots -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <p class="section-label">Architectural Advantage</p>
-          <h2>Four layers that SAP and Excel don't give you.</h2>
+          <h2>One planning layer from OEM demand to part coverage and trade rules.</h2>
         </div>
-        <div class="space-y-14 lg:space-y-24">
-          {layers.map(({ title, image, alt, text }, index) => (
-            <div class="grid items-center gap-8 md:grid-cols-12 md:gap-12">
-              <div class={`md:col-span-5 ${index % 2 === 1 ? 'md:order-2' : ''}`}>
-                <p class="section-label">0{index + 1}</p>
-                <h3 class="mb-3">{title}</h3>
-                <p class="text-on-surface-variant">{text}</p>
+        <div class="space-y-20 lg:space-y-28">
+          {capabilities.map(({ index, title, image, width, height, alt, text, points, linkHref, linkLabel }, idx) => (
+            <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <span class="mb-2 block font-mono text-label text-primary">{index}</span>
+                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="mb-6 text-on-surface-variant">{text}</p>
+                <ul class="space-y-3 text-sm text-on-surface">
+                  {points.map((point) => (
+                    <li class="flex items-start gap-3">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        class="mt-1 h-4 w-4 shrink-0 text-primary"
+                      >
+                        <path
+                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="square"
+                        />
+                      </svg>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mt-6">
+                  <a href={linkHref} class="btn-tertiary text-sm">{linkLabel} &rarr;</a>
+                </div>
               </div>
-              <div class="md:col-span-7">
-                <div class="aspect-video overflow-hidden border border-outline-variant/40 bg-surface-container">
-                  <img loading="lazy" width="512" height="512" class="h-full w-full object-cover opacity-90" alt={alt} src={`${base}images/${image}`} />
+              <div class="lg:col-span-7">
+                <div class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+                  <img
+                    decoding="async"
+                    width={width}
+                    height={height}
+                    class="block h-auto w-full rounded-[1px]"
+                    alt={alt}
+                    src={`${base}images/${image}`}
+                  />
                 </div>
               </div>
             </div>
@@ -97,31 +225,64 @@ description="Ceres helps Tier 1 automotive suppliers reconcile EDI, OEM releases
       </div>
     </section>
 
-    <!-- Ecosystem -->
+    <!-- Auditability + Rollout ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="section-head text-center">
-          <p class="section-label">System Compatibility</p>
-          <h2>An intelligence layer that works alongside your stack</h2>
+        <div class="grid items-start gap-10 border-b border-on-surface/10 pb-14 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="mb-4">Math your planners, buyers, and leadership can audit.</h2>
+            <p class="text-on-surface-variant">
+              Every waterfall cell, shortage balance, and USMCA verdict traces back to source rows, and every download exports live-formula Excel workbooks so nobody has to trust a black box.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-label uppercase text-outline">Works alongside your existing stack</p>
+            <div class="rounded-sm bg-surface-container/60 px-5 py-5 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
+              <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface">
+                {systems.map((name) => (
+                  <span>{name}</span>
+                ))}
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">
+                Zero rip-and-replace. Drop ERP snapshots, OEM EDI releases, BOM exports, and supplier workbooks into one upload box or sync from connected storage. Ceres reconciles part and plant codes and highlights what moved since the prior run.
+              </p>
+            </div>
+          </div>
         </div>
-        <ul class="grid grid-cols-2 gap-px border border-outline-variant/30 bg-outline-variant/30 sm:grid-cols-3 lg:grid-cols-6">
-          {systems.map((name) => (
-            <li class="bg-surface px-4 py-6 text-center font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">{name}</li>
-          ))}
-        </ul>
-        <div class="card mx-auto mt-12 max-w-3xl p-8 text-center lg:p-10">
-          <h3 class="mb-3">Zero Rip-and-Replace</h3>
-          <p class="text-on-surface-variant">
-            Ceres doesn't replace your ERP. It fixes the messy data and complex forecasting logic that lives in spreadsheets, then feeds the optimized plan back into your system of record.
-          </p>
+
+        <div class="pt-14">
+          <h2 class="mb-10 max-w-2xl">Start with one customer program or plant. Prove results before you scale.</h2>
+          <div class="grid gap-10 md:grid-cols-3">
+            {steps.map(({ number, title, text }) => (
+              <div class="border-t border-on-surface/15 pt-5">
+                <span class="mb-2 block font-mono text-label text-primary">{number}</span>
+                <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="text-sm text-on-surface-variant">{text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-12 flex flex-wrap items-baseline gap-x-8 gap-y-3 border-t border-on-surface/10 pt-8">
+            <span class="font-mono text-label uppercase text-outline">Explore related</span>
+            {relatedLinks.map(({ label, href }) => (
+              <a href={href} class="btn-tertiary text-sm">{label} &rarr;</a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Final CTA -->
-    <section class="cta-section">
-      <h2>See how Ceres replaces the spreadsheet layer in 20 minutes.</h2>
-      <a href={demoUrl} class="btn-primary">Schedule a Demo</a>
+    <!-- Asymmetric editorial closing CTA -->
+    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 class="mb-4">Test Ceres on one OEM program or commodity group.</h2>
+          <p class="lead">
+            20 minutes on your own ERP snapshots and EDI releases shows your team what spreadsheets miss.
+          </p>
+        </div>
+        <a href={demoUrl} class="btn-primary shrink-0">See it on your own files</a>
+      </div>
     </section>
   </main>
 </Layout>

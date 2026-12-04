@@ -23,6 +23,8 @@ const COLUMNS = [
     title: 'Company',
     links: [
       { label: 'About Ceres', path: 'about/' },
+      { label: 'Case Studies', path: 'case-studies/' },
+      { label: 'Pilots & Pricing', path: 'pilots/' },
       { label: 'Book a Demo', path: 'book-a-demo/' },
       { label: 'Login', href: 'https://nxt.cerestech.co' },
     ],

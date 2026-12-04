@@ -4,174 +4,329 @@ import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
 
-const signals = [
-  { icon: 'factory', label: 'Supplier facility disruption' },
-  { icon: 'directions_boat', label: 'Port and logistics pressure' },
-  { icon: 'thunderstorm', label: 'Weather and natural disasters' },
-  { icon: 'timeline', label: 'Raw material and price movement' },
-  { icon: 'public', label: 'Geopolitical and trade risk' },
-  { icon: 'description', label: 'Public filings & recalls' },
+const inputs = [
+  'ERP Purchase Orders',
+  'NDC & Formulary Lists',
+  'API & Excipient BOMs',
+  'Supplier Allocations',
+  'Cold-Chain Feeds',
+  'HTS & Origin Files',
+];
+
+const contrasts = [
+  {
+    before: 'API and excipient bottlenecks stay hidden until orders slip',
+    after:
+      'Single-source active ingredients, sterile fill-finish capacity limits, and primary packaging resin delays rarely appear in ERP delivery dates before allocations tighten. Ceres ties upstream facility, recall, and raw material signals directly to affected NDCs and open purchase orders.',
+  },
+  {
+    before: 'Generic alerts give buyers no severity or recovery window',
+    after:
+      'A flat red flag puts every SKU into the same fire drill. Ceres scores disruption probability across short, moderate, and severe delay tiers, tracks allocation percentages, and follows supplier release schedules for clear recovery signs.',
+  },
+  {
+    before: 'Tariff, currency, and cold-chain risks live in separate files',
+    after:
+      'Country-of-origin shifts, HTS duty changes, currency moves against annual budget rates, and cold-chain carrier constraints hit both landed cost and patient continuity. Ceres layers every external signal onto your supplier and formulary records in one place.',
+  },
 ];
 
 const capabilities = [
-  { icon: 'query_stats', title: 'Monitor & Score', text: 'Assign a risk score to every supplier and SKU combination. Know which ones to watch before the ERP flags a problem.' },
-  { icon: 'price_change', title: 'Pricing Risk', text: 'Flag price volatility on APIs and raw materials, and surface contract and tariff risks before they escalate.' },
-  { icon: 'table_chart', title: 'Reduce Burden', text: 'Ceres AI surfaces changes when they matter.' },
+  {
+    index: '01',
+    title: 'API, excipient, currency, and vendor price watch',
+    image: 'procurement/market-watch.webp',
+    width: 1600,
+    height: 783,
+    alt: 'Ceres exchange rate comparison against annual budget rate alongside daily raw material price watch and shared supplier negotiation notes',
+    text: 'Track raw material and packaging feedstock price swings alongside foreign exchange movement against your fixed annual budget rates. Pair market feeds with shared buyer negotiation notes inside the same vendor brief before contract renewals or spot purchases.',
+    points: [
+      'Monitors API, excipient, and packaging input prices with saved threshold alerts',
+      'Compares 12-month exchange rate movement against fixed annual budget rates',
+      'Keeps shared buyer negotiation notes ready for supplier reviews and renewals',
+    ],
+  },
+  {
+    index: '02',
+    title: 'Trade policy, HTS origin, and external disruption overlays',
+    image: 'screens/external-risk-signals.webp',
+    width: 1600,
+    height: 800,
+    alt: 'Ceres external risk signal overlay showing trade policy uncertainty spikes aligned with two-month lagged forecast error',
+    text: 'Layer trade policy uncertainty, country-of-origin tariff shifts, port congestion, severe weather, and regulatory filings directly onto your active purchase orders. Catch external spikes weeks ahead so planners adjust buffers before forecast reliability breaks down.',
+    points: [
+      'Detects spikes in trade policy uncertainty linked to downstream forecast errors',
+      'Maps HTS codes and country-of-origin exposure across upstream APIs and finished SKUs',
+      'Surfaces the exact external signal behind every raised supplier or SKU risk flag',
+    ],
+  },
 ];
 
-const outcomes = [
-  'Score suppliers by disruption probability',
-  'Flag active purchase orders under pricing pressure',
-  'Surface the signal behind each risk flag',
-  'Push risk scores and decisions back to your ERP',
+const workflows = [
+  {
+    workflow: 'Shortage and recovery monitoring',
+    records: 'NDC allocations, sterile fill-finish capacity, packaging resin, carrier feeds',
+    output:
+      'Live status by product code and NDC with shortage drivers, next scheduled release dates, and estimated national recovery windows.',
+  },
+  {
+    workflow: 'Supplier delay and severity scoring',
+    records: 'ERP purchase order history, facility incidents, public filings, recalls',
+    output:
+      'Disruption probability and short, moderate, or severe delay tiers for every supplier and SKU pair, with the underlying signal named.',
+  },
+  {
+    workflow: 'API pricing and contract exposure',
+    records: 'Raw material indices, excipient markets, FX vs. annual budget rates',
+    output:
+      'Early warnings on active purchase orders under input cost pressure, paired with shared negotiation notes for supplier reviews.',
+  },
+  {
+    workflow: 'HTS, origin, and cold-chain risk',
+    records: 'Country-of-origin BOMs, HTS schedules, trade policy spikes, cold-chain lanes',
+    output:
+      'Visibility into tariff-exposed ingredients and temperature-controlled lane constraints before stock reaches critical safety levels.',
+  },
 ];
 
-const benefits = [
-  'Surface disruptions weeks earlier',
-  'Reduce emergency procurement spend',
-  'Prioritize patient-critical SKUs',
-  'Explain why each flag was raised',
+const connectedLinks = [
+  {
+    label: 'Tariffs & origin',
+    detail: 'Qualify HTS rules, track country-of-origin BOMs, and reconcile trade duties.',
+    href: `${base}tariffs/`,
+    cta: 'Explore Tariffs',
+  },
+  {
+    label: 'ERP & file integrations',
+    detail: 'Start from existing SAP, Oracle, EDI, or Excel exports with zero ERP rewrite.',
+    href: `${base}integrations/`,
+    cta: 'View Integrations',
+  },
+  {
+    label: 'Security & trust',
+    detail: 'Dedicated tenant databases, role-scoped access, and zero data sent to public LLMs.',
+    href: `${base}security-trust/`,
+    cta: 'Read Security & Trust',
+  },
+  {
+    label: 'Structured pilots',
+    detail: 'Validate Ceres side by side on one therapy class or supplier group before scaling.',
+    href: `${base}pilots/`,
+    cta: 'See How Pilots Work',
+  },
+];
+
+const steps = [
+  {
+    number: '01',
+    title: 'Connect existing supply records',
+    text: 'Start with the ERP purchase orders, NDC lists, supplier allocation sheets, and BOM exports your team already pulls. Our forward-deployed engineers map your fields without changing your ERP.',
+  },
+  {
+    number: '02',
+    title: 'Verify risk signals side by side',
+    text: 'Run Ceres on a focused set of critical SKUs or API suppliers alongside your current tracking spreadsheets so buyers can check every delay flag, shortage driver, and recovery estimate directly.',
+  },
+  {
+    number: '03',
+    title: 'Expand across portfolios and plants',
+    text: 'Extend coverage to additional dosage forms, cold-chain lanes, and tariff-exposed ingredients on top of the data already connected, with risk scores flowing back to your planning workflow.',
+  },
 ];
 ---
 
 <Layout
-  title="AI Pharmaceutical Supply Chain Planning Software | Ceres"
-  description="Monitor supplier delays, API pricing risk, shortage signals, and external market events with Ceres AI planning for pharmaceutical supply chains."
+  title="Pharmaceutical Supply Chain Risk & Planning Software | Ceres"
+  description="Monitor API and excipient sourcing, formulary NDC allocations, HTS country-of-origin tariff exposure, and cold-chain disruption risk with Ceres."
 >
   <main id="main">
-
     <!-- Hero -->
-    <section class="section section-hero relative overflow-hidden bg-gradient-to-br from-surface-container-high to-surface-container-lowest">
-      <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-1/2 opacity-10 lg:block" aria-hidden="true" style="background-image: repeating-linear-gradient(90deg, #5d7480 0px, #5d7480 1px, transparent 1px, transparent 40px), repeating-linear-gradient(0deg, #5d7480 0px, #5d7480 1px, transparent 1px, transparent 40px);"></div>
-      <div class="relative mx-auto max-w-7xl">
-        <div class="max-w-4xl">
-          <h1 class="mb-6">Improve pharmaceutical supply decisions by mapping external signals to your internal records</h1>
-          <p class="lead mb-10">
-            Your ERP shows what happened. Ceres shows what's coming — layering geopolitical risk, logistics disruption, raw material changes, and supplier signals onto your purchase orders and SKU records before delays become visible internally.
-          </p>
-          <a href={demoUrl} class="btn-primary">Book a Demo</a>
+    <section class="section section-hero">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <p class="section-label">Pharmaceutical Supply Chain</p>
+            <h1 class="mb-5">Catch pharmaceutical supply disruptions before your ERP flags a shortage.</h1>
+            <p class="lead mb-8">
+              Ceres links active pharmaceutical ingredient sourcing, formulary NDC records, supplier allocations, and external risk signals so your team sees shortages, pricing shifts, and trade exposure weeks earlier.
+            </p>
+            <a href={demoUrl} class="btn-primary">See it on your own files</a>
+          </div>
+          <div class="lg:col-span-7">
+            <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+              <img
+                decoding="async"
+                src={`${base}images/screens/pharma-supply.webp`}
+                alt="Ceres pharmaceutical supply status view listing product descriptions, National Drug Codes, allocation percentages, API and sterile fill-finish shortage reasons, next scheduled release dates, and estimated national recovery windows"
+                width="1600"
+                height="1149"
+                class="block h-auto w-full rounded-[1px]"
+              />
+              <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
+                <span class="text-secondary">SKU-level allocation status, API and packaging bottlenecks, and recovery tracking.</span>
+                <span class="font-mono text-label uppercase text-outline">Sample pharmaceutical data</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- The problem -->
+    <!-- Quiet input strip -->
+    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-6 gap-y-3">
+        <span class="font-mono text-label uppercase text-outline">Works with</span>
+        {inputs.map((name) => (
+          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
+            {name}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <!-- Editorial ledger: ERP vs Ceres -->
     <section class="section">
-      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-16">
-        <div class="lg:col-span-5">
-          <h2 class="mb-4">Internal supply data shows what happened. It does not always show what is coming.</h2>
-          <p class="lead">
-            The data your team already has — purchase orders, supplier records, SKU positions, delivery dates — tells you what's in the pipeline. It doesn't tell you which of those orders are at risk right now. That's the gap Ceres closes.
-          </p>
-        </div>
-        <div class="lg:col-span-7">
-          <p class="section-label">External Risk Signals</p>
-          <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {signals.map(({ icon, label }) => (
-              <li class="card flex items-center gap-3 p-4">
-                <span aria-hidden="true" class="material-symbols-outlined text-primary">{icon}</span>
-                <span class="text-on-surface">{label}</span>
-              </li>
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2>Internal ERP records show what shipped. They miss what is building upstream.</h2>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {contrasts.map(({ before, after }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{before}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{after}</p>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- How Ceres helps -->
+    <!-- Two capability showcases with verified UI screenshots -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Three things your team can do with Ceres that you can't do in a spreadsheet</h2>
+          <h2>Pair internal SKU and supplier records with live market and policy signals.</h2>
         </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map(({ icon, title, text }) => (
-            <div class="card p-6 sm:max-lg:last:col-span-2 lg:p-8">
-              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
-              <h3 class="mb-2">{title}</h3>
-              <p class="text-sm text-on-surface-variant">{text}</p>
+        <div class="space-y-20 lg:space-y-28">
+          {capabilities.map(({ index, title, image, width, height, alt, text, points }, idx) => (
+            <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <span class="mb-2 block font-mono text-label text-primary">{index}</span>
+                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="mb-6 text-on-surface-variant">{text}</p>
+                <ul class="space-y-3 text-sm text-on-surface">
+                  {points.map((point) => (
+                    <li class="flex items-start gap-3">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        class="mt-1 h-4 w-4 shrink-0 text-primary"
+                      >
+                        <path
+                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="square"
+                        />
+                      </svg>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="lg:col-span-7">
+                <div class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+                  <img
+                    decoding="async"
+                    width={width}
+                    height={height}
+                    class="block h-auto w-full rounded-[1px]"
+                    alt={alt}
+                    src={`${base}images/${image}`}
+                  />
+                </div>
+              </div>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Common workflows -->
+    <!-- Pharmaceutical workflows table + Connected architecture + Rollout -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Common Workflows</h2>
+        <div class="border-b border-on-surface/10 pb-16">
+          <div class="section-head">
+            <h2>Four daily workflows built for pharmaceutical supply teams.</h2>
+          </div>
+          <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+            <span class="lg:col-span-3">Workflow</span>
+            <span class="lg:col-span-4">Signals &amp; records</span>
+            <span class="lg:col-span-5">What your team gets</span>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+            {workflows.map(({ workflow, records, output }) => (
+              <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{workflow}</h3>
+                <p class="font-mono text-xs text-primary lg:col-span-4">{records}</p>
+                <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <div class="card p-6">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">troubleshoot</span>
-            <h3 class="mb-2">Delay Scoring</h3>
-            <p class="text-sm text-on-surface-variant">Use internal purchase order history and external signals to identify patterns before delays occur.</p>
+
+        <div class="grid items-start gap-10 border-b border-on-surface/10 py-14 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="mb-4">Explainable risk flags, isolated inside your own environment.</h2>
+            <p class="text-on-surface-variant">
+              Every delay score, allocation shift, and input cost alert cites the internal order line and external signal that triggered it. Decisions export cleanly back to your ERP or live-formula Excel workbooks so supply planners never rely on a black box.
+            </p>
           </div>
-          <div class="card p-6">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">warning</span>
-            <h3 class="mb-2">Delay Severity Forecasting</h3>
-            <p class="text-sm text-on-surface-variant">Move beyond yes-or-no; estimate short, moderate, severe delays.</p>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-label uppercase text-outline">Connected capabilities</p>
+            <div class="divide-y divide-on-surface/10 rounded-sm bg-surface-container/60 px-5 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
+              {connectedLinks.map(({ label, detail, href, cta }) => (
+                <div class="flex flex-col items-start justify-between gap-2 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                  <div>
+                    <span class="block font-medium text-on-surface">{label}</span>
+                    <span class="text-sm text-on-surface-variant">{detail}</span>
+                  </div>
+                  <a href={href} class="btn-tertiary shrink-0 text-sm">{cta} &rarr;</a>
+                </div>
+              ))}
+            </div>
           </div>
-          <div class="card p-6">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">inventory_2</span>
-            <h3 class="mb-2">Shortage &amp; Recovery Monitoring</h3>
-            <p class="text-sm text-on-surface-variant">Track ongoing shortages and monitor signals for recovery indicators.</p>
-          </div>
-          <div class="card p-6">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">visibility</span>
-            <h3 class="mb-2">Supplier &amp; SKU Risk Monitoring</h3>
-            <p class="text-sm text-on-surface-variant">Track active supplier and SKU risk across your portfolio. Updated automatically as conditions change.</p>
+        </div>
+
+        <div class="pt-14">
+          <h2 class="mb-10 max-w-2xl">Start with one formulary family or supplier group. Prove results before you scale.</h2>
+          <div class="grid gap-10 md:grid-cols-3">
+            {steps.map(({ number, title, text }) => (
+              <div class="border-t border-on-surface/15 pt-5">
+                <span class="mb-2 block font-mono text-label text-primary">{number}</span>
+                <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="text-sm text-on-surface-variant">{text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Proof -->
-    <section class="section bg-surface-container-lowest">
-      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 class="mb-4">Know which suppliers and SKUs are at risk before the ERP catches up.</h2>
+    <!-- Asymmetric editorial closing CTA -->
+    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 class="mb-4">Test Ceres on one critical SKU family or API supplier group.</h2>
           <p class="lead">
-            Your procurement team needs lead time — not a report confirming what already happened. Decisions feed back into your ERP. No separate workflow.
+            20 minutes on your own purchase orders, NDC allocations, and supplier sheets shows your team which disruptions are forming upstream.
           </p>
         </div>
-        <ul class="space-y-3">
-          {outcomes.map((outcome) => (
-            <li class="card flex items-center gap-4 p-4">
-              <span aria-hidden="true" class="material-symbols-outlined shrink-0 text-primary">check_circle</span>
-              <span class="text-on-surface">{outcome}</span>
-            </li>
-          ))}
-        </ul>
+        <a href={demoUrl} class="btn-primary shrink-0">Book a demo</a>
       </div>
     </section>
-
-    <!-- Result -->
-    <section class="section">
-      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 class="mb-4">Earlier visibility means more options.</h2>
-          <p class="lead">
-            One pharma client could only manage three weeks of forward visibility internally. Ceres extended that to six months — 8x further out. That gap is the difference between reacting to a shortage and having time to do something about it.
-          </p>
-        </div>
-        <ul class="grid content-start gap-x-8 gap-y-4 sm:grid-cols-2">
-          {benefits.map((benefit) => (
-            <li class="flex items-start gap-3 border-t border-outline-variant/40 pt-4 text-on-surface">
-              <span aria-hidden="true" class="material-symbols-outlined shrink-0 text-primary">arrow_forward</span>
-              {benefit}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-      <h2>See it in your environment.</h2>
-      <p class="lead">Schedule a walkthrough and we'll show you how it works against your suppliers, SKUs, and planning data.</p>
-      <a href={demoUrl} class="btn-primary">Book a Demo</a>
-    </section>
-
   </main>
 </Layout>

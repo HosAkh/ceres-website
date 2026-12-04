@@ -3,124 +3,300 @@ import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const procurementUrl = `${base}procurement/`;
+const tariffsUrl = `${base}tariffs/`;
+const scenariosUrl = `${base}scenarios/`;
+const integrationsUrl = `${base}integrations/`;
+const securityUrl = `${base}security-trust/`;
 
-const heroStats = [
-  { value: '2 days', label: '→ Seconds' },
-  { value: '11x', label: 'Forecast improvement' },
-  { value: 'Zero', label: 'Manual Reconciliation' },
+const impactSpecs = [
+  {
+    label: 'Cycle speed',
+    value: 'Reconciliation drops from 2 days of spreadsheet work to seconds',
+  },
+  {
+    label: 'Forecast lift',
+    value: '11x forecast improvement over traditional EDI-only planning',
+  },
+  {
+    label: 'Freight protection',
+    value: 'Flags anomalies early to prevent $30K avoidable air freight',
+  },
+  {
+    label: 'Manual effort',
+    value: 'Zero copy-paste stitching across customer releases and SAP',
+  },
+  {
+    label: 'Audit trail',
+    value: 'Row-level source links plus live-formula Excel exports',
+  },
+];
+
+const inputs = [
+  'SAP S/4HANA',
+  'EDI 830 / 862',
+  'Customer Releases',
+  'Historical Demand',
+  'Plant Schedules',
+  'Excel / CSV',
 ];
 
 const gaps = [
-  { title: 'Mismatched Data', text: 'Every customer sends demand in different formats, cadences, and time horizons.' },
-  { title: 'High-SKU Complexity', text: 'Managing thousands of part-customer-plant combinations crashes traditional spreadsheets.' },
-  { title: 'Constant Fire Drills', text: 'Unflagged demand shifts and missing data cause severe schedule volatility.' },
-];
-
-const steps = [
-  { icon: 'input', title: 'Ingest & Normalize', text: 'Automatically pull in EDI signals, customer releases, and SAP snapshots to create one unified baseline.', outcome: 'Outcome: stop manually reconciling files' },
-  { icon: 'warning', title: 'Catch Exceptions', text: 'Automatically detect new part numbers, double plannings, and anomalous demand shifts that human eyes miss.', outcome: 'Outcome: surface critical changes instantly' },
-  { icon: 'psychology', title: 'AI Forecasting', text: 'Build accurate forecasts across every active part, customer, and plant combination at massive scale.', outcome: 'Outcome: never skip a planning period' },
-  { icon: 'science', title: 'Test Scenarios', text: 'Model the exact operational impact of new tariffs, logistics disruptions, or material shortages.', outcome: 'Outcome: protect margins from chaos' },
+  {
+    title: 'Mismatched customer formats',
+    text: 'Every OEM sends releases in different file layouts, cadences, and planning horizons. Ceres maps each layout once into a single shared baseline.',
+  },
+  {
+    title: 'High-SKU complexity',
+    text: 'Managing thousands of active part, customer, and plant combinations crashes traditional spreadsheets. Ceres recalculates every combination in seconds.',
+  },
+  {
+    title: 'Constant fire drills',
+    text: 'New part numbers, double plannings, and sudden demand shifts hide in raw files until production locks in. Ceres surfaces critical exceptions automatically.',
+  },
 ];
 
 const results = [
-  { value: '2 days → 10 sec', title: 'Time Back to Planners', text: 'What used to take a planner two days to reconcile now runs in seconds — so your team works on decisions, not data wrangling.' },
-  { value: '11x', title: 'Forecast Improvement', text: 'Teams using Ceres have seen forecast accuracy improve 11x over traditional EDI-based planning — catching the gaps before production locks in.' },
-  { value: '$0', title: 'Avoidable Air Freight', text: 'Anomalies that used to cause $30K emergency air freight shipments get flagged automatically — before the damage is done.' },
+  {
+    stage: 'Data reconciliation',
+    shift: '2 days to 10 seconds',
+    detail: 'Replaces manual spreadsheet stitching across EDI releases and SAP snapshots so planners spend their day on supply decisions.',
+  },
+  {
+    stage: 'Exception detection',
+    shift: 'Zero missed shifts',
+    detail: 'Catches new part numbers, duplicate plans, and anomalous swings automatically before schedules freeze.',
+  },
+  {
+    stage: 'AI demand forecasting',
+    shift: '11x forecast lift',
+    detail: 'Delivers stronger forecasts than traditional EDI-only planning across every active part, customer, and plant combination.',
+  },
+  {
+    stage: 'Emergency freight',
+    shift: '$0 avoidable air freight',
+    detail: 'Flags demand and schedule anomalies early that previously triggered $30K emergency air shipments.',
+  },
+];
+
+const relatedLinks = [
+  { label: 'Tier 1 Procurement', href: procurementUrl },
+  { label: 'Scenario Studio', href: scenariosUrl },
+  { label: 'Tariffs & USMCA', href: tariffsUrl },
+  { label: 'Integrations', href: integrationsUrl },
+  { label: 'Security & Trust', href: securityUrl },
 ];
 ---
 
 <Layout
-  title="AI Demand Planning Software | Automate Supply Chain Planning | Ceres"
-  description="Replace fragile spreadsheet planning with AI-powered demand forecasting. Ceres normalizes ERP data, catches exceptions automatically, and frees your team to make decisions instead of fighting data."
+  title="AI Demand Planning Software | Automated Supply Chain Planning | Ceres"
+  description="Replace fragile spreadsheet planning with automated demand normalization, exception detection, and AI forecasting across every active part, customer, and plant."
   noindex={true}
 >
   <main id="main">
 
-    <!-- Hero -->
+    <!-- Editorial 2-column hero with elevated impact spec sheet -->
     <section class="section section-hero">
       <div class="mx-auto max-w-7xl">
-        <div class="max-w-4xl">
-          <h1 class="mb-6">Stop planning in spreadsheets. <span class="block text-primary">Start making decisions.</span></h1>
-          <p class="lead mb-10">
-            You have an ERP, but your planning still happens in fragile spreadsheets. Ceres normalizes messy customer data, catches exceptions automatically, and builds accurate AI forecasts — so you stop fighting Excel and start making decisions.
-          </p>
-          <a href={demoUrl} class="btn-primary">Book a Custom Demo</a>
-          <dl class="mt-12 grid grid-cols-1 gap-4 border-t border-outline-variant/30 pt-6 sm:grid-cols-3 sm:gap-6">
-            {heroStats.map(({ value, label }) => (
-              <div class="flex flex-col-reverse justify-end">
-                <dt class="stat-label">{label}</dt>
-                <dd class="stat">{value}</dd>
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="section-label">Automated Planning</p>
+            <h1 class="mb-5">Stop planning in spreadsheets. Start making decisions.</h1>
+            <p class="lead mb-8">
+              You run an ERP, yet demand planning still happens in fragile Excel workbooks. Ceres normalizes messy customer releases, catches exceptions automatically, and builds AI forecasts across every part, customer, and plant.
+            </p>
+            <div class="flex flex-wrap items-center gap-6">
+              <a href={demoUrl} class="btn-primary">Book a custom demo</a>
+              <a href={procurementUrl} class="btn-tertiary">Explore procurement workflow &rarr;</a>
+            </div>
+          </div>
+
+          <div class="rounded-sm border-t-2 border-t-primary bg-surface-container/75 px-6 py-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08),0_20px_44px_-12px_rgba(0,0,0,0.55)] lg:col-span-6">
+            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
+              <span class="font-mono text-label uppercase text-outline">Planning benchmark</span>
+              <span class="tag shrink-0 whitespace-nowrap">Multi-OEM scale</span>
+            </div>
+            <dl class="divide-y divide-on-surface/10">
+              {impactSpecs.map(({ label, value }) => (
+                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
+                  <dt class="font-mono text-label uppercase text-primary sm:col-span-4">{label}</dt>
+                  <dd class="text-sm text-on-surface sm:col-span-8">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet inputs strip -->
+    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-10 gap-y-3">
+        <span class="font-mono text-label uppercase text-outline">Planning inputs</span>
+        {inputs.map((name) => (
+          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
+            {name}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <!-- The planning gap: editorial ledger -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2 class="mb-4">Between your ERP and your decisions sits a costly gap.</h2>
+            <p class="text-on-surface-variant">
+              When you supply multiple OEMs, manual reconciliation breaks down. Teams spend days stitching spreadsheets instead of resolving supply risk.
+            </p>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {gaps.map(({ title, text }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{title}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{text}</p>
               </div>
             ))}
-          </dl>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- The problem -->
+    <!-- Automated planning workflow schematic + real coverage proof -->
     <section class="section bg-surface-container-lowest">
-      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 class="mb-4">The costly planning gap</h2>
-          <p class="lead">
-            Between your SAP system and your actual supply chain decisions lies a massive gap. Right now, your team fills that gap by stitching together data by hand. When you supply multiple OEMs, manual planning breaks down.
-          </p>
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2 class="mb-4">An automated planning layer on top of SAP and EDI.</h2>
+            <p class="text-on-surface-variant">
+              Ceres brings customer demand signals, ERP snapshots, and historical demand into one governed model without changing your core ERP.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="overflow-hidden rounded-sm bg-surface ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
+              <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+                <div class="p-6">
+                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Ingest &amp; Normalize</span>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Unified demand baseline</h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Pulls EDI signals, customer releases, and SAP snapshots into one consistent table so teams stop reconciling files by hand.
+                  </p>
+                </div>
+                <div class="border-t-2 border-t-primary bg-surface-container p-6">
+                  <span class="mb-2.5 block font-mono text-label uppercase text-primary">02 · Detect &amp; Forecast</span>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Exceptions &amp; AI models</h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Flags new part numbers, double plannings, and anomalous swings while forecasting every active part, customer, and plant.
+                  </p>
+                </div>
+                <div class="p-6">
+                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Stress Test</span>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Scenario modeling</h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Models the operational impact of tariff shifts, logistics disruptions, or material shortages before production locks in.
+                  </p>
+                </div>
+              </div>
+              <div class="border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-primary">
+                RUNS IN SECONDS ACROSS THOUSANDS OF PART-CUSTOMER-PLANT COMBINATIONS
+              </div>
+            </div>
+          </div>
         </div>
-        <ul class="space-y-4">
-          {gaps.map(({ title, text }) => (
-            <li class="card-featured p-6">
-              <h3 class="mb-1">{title}</h3>
-              <p class="text-sm text-on-surface-variant">{text}</p>
-            </li>
-          ))}
-        </ul>
+
+        <!-- Verified product screenshot pairing -->
+        <div class="mt-20 grid items-center gap-10 border-t border-on-surface/10 pt-16 lg:mt-24 lg:grid-cols-12 lg:gap-12 lg:pt-20">
+          <div class="lg:col-span-5">
+            <span class="mb-2 block font-mono text-label text-primary">01</span>
+            <h3 class="mb-3 normal-case tracking-normal text-on-surface">Weekly coverage tied directly to customer demand</h3>
+            <p class="mb-6 text-on-surface-variant">
+              Connect normalized customer releases, finished-goods stock, and bill-of-materials usage directly to upstream parts so planners catch shortages before schedules lock.
+            </p>
+            <ul class="space-y-3 text-sm text-on-surface">
+              <li class="flex items-start gap-3">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Nets finished-goods inventory before computing upstream part requirements</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Places ERP shortage dates side by side with Ceres calculated coverage</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Exports live-formula Excel workbooks planners can inspect row by row</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7">
+            <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+              <img
+                decoding="async"
+                src={`${base}images/procurement/supply-coverage.webp`}
+                alt="Ceres supply coverage table showing hard red, intermittent gap, and covered parts with weekly strips and live Excel formula export"
+                width="1600"
+                height="608"
+                class="block h-auto w-full rounded-[1px]"
+              />
+              <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
+                <span class="text-secondary">Weekly demand-to-supply coverage across active part families with live formula export.</span>
+                <span class="font-mono text-label uppercase text-outline">Sample Tier 1 data</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- The solution -->
+    <!-- Measurable outcomes table -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>An automated planning layer</h2>
-          <p class="lead">Ceres replaces your manual spreadsheets. We bring customer demand signals, ERP data, and historical demand into one intelligent system.</p>
+          <h2>Measurable outcomes across every planning cycle.</h2>
         </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {steps.map(({ icon, title, text, outcome }) => (
-            <div class="card flex flex-col p-6">
-              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
-              <h3 class="mb-2">{title}</h3>
-              <p class="mb-6 flex-grow text-sm text-on-surface-variant">{text}</p>
-              <p class="border-t border-outline-variant/30 pt-4 text-sm text-primary">{outcome}</p>
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Stage</span>
+          <span class="lg:col-span-3">Measured shift</span>
+          <span class="lg:col-span-6">Operational impact</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+          {results.map(({ stage, shift, detail }) => (
+            <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{stage}</h3>
+              <p class="font-mono text-xs text-primary lg:col-span-3">{shift}</p>
+              <p class="text-sm text-on-surface-variant lg:col-span-6">{detail}</p>
             </div>
+          ))}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-3">
+          <span class="font-mono text-label uppercase text-outline">Explore related</span>
+          {relatedLinks.map(({ label, href }) => (
+            <a href={href} class="btn-tertiary text-sm">{label} &rarr;</a>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- The outcomes -->
-    <section class="section bg-surface-container-lowest">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Measurable ROI</h2>
+    <!-- Asymmetric editorial closing CTA -->
+    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 class="mb-4">Close the gap between your ERP and your planning decisions.</h2>
+          <p class="lead">
+            Bring one customer release and ERP extract to see Ceres flag exceptions and reconcile coverage in 20 minutes.
+          </p>
         </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map(({ value, title, text }) => (
-            <div class="card p-6 sm:max-lg:last:col-span-2 lg:p-8">
-              <div class="stat mb-3">{value}</div>
-              <h3 class="mb-2">{title}</h3>
-              <p class="text-sm text-on-surface-variant">{text}</p>
-            </div>
-          ))}
-        </div>
+        <a href={demoUrl} class="btn-primary shrink-0">Book a custom demo</a>
       </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-      <h2>Close the gap between your ERP and your decisions.</h2>
-      <p class="lead">See how Ceres helps planning teams move faster, catch issues earlier, and make better decisions.</p>
-      <a href={demoUrl} class="btn-primary !whitespace-normal">See Ceres in action — Book a Demo</a>
     </section>
 
   </main>

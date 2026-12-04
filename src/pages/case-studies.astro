@@ -1,0 +1,486 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const demoUrl = `${base}book-a-demo/`;
+
+const proofPrinciples = [
+  {
+    label: 'Benchmark first',
+    detail:
+      'Compare Ceres side by side against your current spreadsheets and ERP dates on one supplier group, tariff workbook, or commodity before expanding.',
+  },
+  {
+    label: 'Live-formula Excel',
+    detail:
+      'Export working Excel workbooks with intact formulas so buyers, trade leads, and finance verify every balance and total cell by cell.',
+  },
+  {
+    label: 'Customer forecast bias',
+    detail:
+      'Accounts for over-forecasting and under-forecasting OEM release patterns instead of treating raw portal schedules as clean demand.',
+  },
+  {
+    label: 'Zero black-box claims',
+    detail:
+      'Every shortage flag, PO move, origin verdict, and risk driver traces straight back to its underlying source rows and supplier records.',
+  },
+];
+
+const visualCases = [
+  {
+    index: '01',
+    sector: 'Global Tier 1 Automotive Supplier',
+    title: 'Tier 1 semiconductor and PCB shortage control',
+    href: `${base}procurement/`,
+    linkLabel: 'Explore Procurement',
+    image: 'procurement/part-detail.webp',
+    width: 1600,
+    height: 942,
+    alt: 'Ceres part shortage detail showing weekly demand, incoming supply, balance curve, and recommended PO pull-in action',
+    caption: 'Weekly demand, supply, and balance curve paired with the recommended PO pull-in action.',
+    captionTag: 'Anonymized Tier 1 view',
+    problem:
+      'Buyers spent multiple days every week stitching SAP demand snapshots, EDI customer releases, and supplier backlog sheets across separate tabs. Received shipments got counted twice as incoming stock, and red spreadsheet cells gave no concrete next move.',
+    connected:
+      'SAP MRP demand, finished-goods stock, MB51 goods receipts, EDI customer schedules, and multi-tab distributor and chipmaker backlog files.',
+    changed:
+      'Buyers open one live weekly shortage view that nets finished-goods stock first, separates open, in-transit, overdue, and received orders, and names the exact PO pull-in, new order, volume adjustment, or ship-date confirmation.',
+    proof: [
+      'Places Ceres calculated shortage weeks directly beside your ERP dates',
+      'Exports live-formula Excel workbooks buyers audit cell by cell',
+      'Keeps versioned strategy cards, priorities, and buyer notes intact across uploads',
+    ],
+  },
+  {
+    index: '02',
+    sector: 'Multi-Plant Electronics Procurement Team',
+    title: 'Supplier spend, cost-down, and negotiation prep',
+    href: `${base}procurement/`,
+    linkLabel: 'Explore Procurement',
+    image: 'procurement/supplier-brief.webp',
+    width: 1600,
+    height: 1000,
+    alt: 'Ceres supplier one-pager brief showing verified spend, cost-down dollars and percentages, and linked manufacturers',
+    caption: 'Printable supplier brief with verified spend, cost-down totals, and linked manufacturers.',
+    captionTag: 'Anonymized vendor brief',
+    problem:
+      'Preparing for a quarterly vendor review meant pulling ERP purchasing reports, cost-down trackers, currency sheets, and distributor mappings by hand. Summary tabs often disagreed with raw transaction rows.',
+    connected:
+      'ERP purchasing history, annual budget exchange rates, cost-down workbooks, distributor-to-manufacturer tables, raw material feeds, and shared buyer notes.',
+    changed:
+      'Each vendor has one live, printable brief with verified spend, budget variance, cost-down dollars and percentages, 12-month exchange rate movement against budget, and linked underlying manufacturers.',
+    proof: [
+      'Recalculates raw transaction rows against Excel summary sheets to flag mismatches',
+      'Links distributors back to underlying manufacturers, plants, and materials',
+      'Pairs daily commodity price alerts with shared team negotiation notes',
+    ],
+  },
+];
+
+const structuredCases = [
+  {
+    index: '03',
+    sector: 'Trade & Customs Finance Team',
+    title: 'USMCA origin qualification and tariff refund recovery',
+    href: `${base}tariffs/`,
+    linkLabel: 'Explore Tariffs & USMCA',
+    problem:
+      'Origin checks stalled across SAP bills of materials and vendor PDFs. On the refund side, the same customs entry often appeared in both a Post Summary Correction and a protest file, distorting totals and delaying customer allocations.',
+    connected:
+      'SAP bills of materials, saved HTS tariff-shift and regional value content rules, annual supplier USMCA solicitation workbooks, CBP entry records, and broker PSC, Protest, and CAPE files.',
+    panelTitle: 'What changed on screen',
+    panelTag: 'Four-state recovery',
+    shifts: [
+      {
+        label: 'Repeatable origin verdicts',
+        detail:
+          'Applies saved HTS tariff-shift and RVC rules directly to uploaded SAP BOMs and flags missing annual supplier certificates.',
+      },
+      {
+        label: 'Four-state refund tracking',
+        detail:
+          'Separates every customs entry into booked unclaimed, claimed awaiting refund, recovered in suspense, or recovered allocated without overlap.',
+      },
+      {
+        label: 'Rule-to-rule comparison',
+        detail:
+          'Tests existing workbook allocation rules beside proposed customer rules and flags cleared PSC amounts while a related protest stays open.',
+      },
+    ],
+    proof: [
+      'Logs every SKU origin verdict alongside its BOM cost shares and saved HTS rule',
+      'Traces every recovered dollar back to customs entry number and filing channel',
+      'Exports finance reconciliation workbooks with live Excel formulas for sign-off',
+    ],
+  },
+  {
+    index: '04',
+    sector: 'Global Beverage & Commodity Sourcing Team',
+    title: 'Multi-region commodity and climate consequence modeling',
+    href: `${base}scenarios/`,
+    linkLabel: 'Explore Scenario Studio',
+    problem:
+      'Static headline weather updates and generic crop summaries could not show how compounding local events, such as a spring frost during flowering followed by a dry spell, affected contracted supply across multiple sourcing regions.',
+    connected:
+      'Internal sourcing regions, purchase orders, inventory positions, stage-specific weather and waterway monitors, USDA releases, and subscribed industry crop reports.',
+    panelTitle: 'What changed on screen',
+    panelTag: 'Observed, replay & 2030',
+    shifts: [
+      {
+        label: 'Regional driver attribution',
+        detail:
+          'Separates cultivated area, yield, and weather drivers by crop stage instead of collapsing everything into one headline average.',
+      },
+      {
+        label: 'Observed, replay, and 2030',
+        detail:
+          'Compares observed season conditions, historical shock replays, seasonal climate outlooks, and IPCC pathways through 2030 on the same footprint.',
+      },
+      {
+        label: 'Category and leadership views',
+        detail:
+          'Pairs regional drill-downs for category buyers with condensed supply-gap and origin-shift summaries for leadership reviews.',
+      },
+    ],
+    proof: [
+      'Attributes every projected supply and price shift to its specific region and physical driver',
+      'Combines public monitors, subscribed crop reports, and team assumptions with source labels',
+      'Links scenario outputs straight to open purchase orders and inventory buffers',
+    ],
+  },
+];
+
+const benchmarks = [
+  {
+    workflow: 'Shortage & backlog control',
+    baseline: 'ERP shortage dates, buyer spreadsheets, and prior manual backlog reconciliations',
+    verification:
+      'Compare calculated shortage weeks next to ERP dates, confirm double-counted receipts are removed, and audit every formula in exported Excel.',
+  },
+  {
+    workflow: 'Supplier spend & cost-downs',
+    baseline: 'Raw ERP purchasing extracts, cost-down summary tabs, and annual budget FX tables',
+    verification:
+      'Inspect flagged mismatches between raw rows and summary sheets, confirm distributor-to-manufacturer links, and verify FX variance against budget.',
+  },
+  {
+    workflow: 'USMCA origin & tariff refunds',
+    baseline: 'SAP BOM cost sheets, broker PSC and protest workbooks, and finance allocation files',
+    verification:
+      'Review saved HTS and RVC verdicts per SKU, confirm zero duplicate claims across states, and compare workbook rules against proposed rules.',
+  },
+  {
+    workflow: 'Commodity & climate scenarios',
+    baseline: 'Historical disruption seasons, subscribed crop reports, and regional sourcing plans',
+    verification:
+      'Replay past frost, drought, or low-water events against your current footprint and trace every projected gap back to its region and driver.',
+  },
+];
+---
+
+<Layout
+  title="Case Studies & Verified Supply Chain Proof | Ceres"
+  description="How Tier 1 manufacturing, procurement, trade finance, and commodity sourcing teams benchmark Ceres side by side on their own ERP exports and spreadsheets."
+>
+  <main id="main">
+    <!-- Hero -->
+    <section class="section section-hero">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="section-label">Case Studies & Proof</p>
+            <h1 class="mb-5">
+              Verified results across Tier 1 manufacturing, procurement, trade, and commodity supply.
+            </h1>
+            <p class="lead mb-8">
+              Teams do not buy on slide decks. Every deployment starts side by side against your current spreadsheets, ERP dates, and broker files so buyers and finance inspect every calculation before expanding.
+            </p>
+            <a href={demoUrl} class="btn-primary">See it on your own files</a>
+          </div>
+
+          <div class="rounded-sm border-t-2 border-t-primary bg-surface-container/75 px-6 py-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08),0_20px_44px_-12px_rgba(0,0,0,0.55)] lg:col-span-6">
+            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
+              <span class="font-mono text-label uppercase text-outline">How Ceres proves results</span>
+              <span class="tag shrink-0 whitespace-nowrap">Side-by-side</span>
+            </div>
+            <dl class="divide-y divide-on-surface/10">
+              {proofPrinciples.map(({ label, detail }) => (
+                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
+                  <dt class="font-mono text-label uppercase text-primary sm:col-span-4">{label}</dt>
+                  <dd class="text-sm text-on-surface sm:col-span-8">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients -->
+    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-12 gap-y-3">
+        <span class="font-mono text-label uppercase text-outline">Clients</span>
+        <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Bosch</span>
+        <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Alps Alpine</span>
+      </div>
+    </section>
+
+    <!-- Four Detailed Anonymized Case Studies -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <p class="section-label">Verified Workflows</p>
+          <h2>Four operational shifts built on real enterprise files.</h2>
+          <p class="lead">
+            Client details and part numbers stay private. Each case shows what was connected, what changed on screen, and how the team audits every output.
+          </p>
+        </div>
+
+        <div class="divide-y divide-on-surface/10 border-t border-on-surface/10">
+          {/* Cases 01 & 02 anchored by real anonymized UI screenshots */}
+          {visualCases.map(
+            (
+              {
+                index,
+                sector,
+                title,
+                href,
+                linkLabel,
+                image,
+                width,
+                height,
+                alt,
+                caption,
+                captionTag,
+                problem,
+                connected,
+                changed,
+                proof,
+              },
+              idx,
+            ) => (
+              <article class="py-14 first:pt-12 lg:py-20 lg:first:pt-14">
+                <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+                  <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                    <p class="mb-2 font-mono text-label uppercase text-primary">
+                      {index} · {sector}
+                    </p>
+                    <h3 class="mb-6 normal-case tracking-normal text-on-surface">{title}</h3>
+
+                    <dl class="divide-y divide-on-surface/10 border-t border-on-surface/10">
+                      <div class="py-4">
+                        <dt class="mb-1.5 font-mono text-label uppercase text-outline">Problem</dt>
+                        <dd class="text-sm text-on-surface-variant">{problem}</dd>
+                      </div>
+                      <div class="py-4">
+                        <dt class="mb-1.5 font-mono text-label uppercase text-outline">What Ceres connected</dt>
+                        <dd class="text-sm text-on-surface">{connected}</dd>
+                      </div>
+                      <div class="py-4">
+                        <dt class="mb-1.5 font-mono text-label uppercase text-outline">What changed on screen</dt>
+                        <dd class="text-sm text-on-surface-variant">{changed}</dd>
+                      </div>
+                    </dl>
+
+                    <div class="mt-6">
+                      <a href={href} class="btn-tertiary">
+                        <span>{linkLabel}</span>
+                        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="h-4 w-4 shrink-0">
+                          <path
+                            d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="square"
+                          />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="space-y-5 lg:col-span-7">
+                    <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+                      <img
+                        decoding="async"
+                        width={width}
+                        height={height}
+                        class="block h-auto w-full rounded-[1px]"
+                        alt={alt}
+                        src={`${base}images/${image}`}
+                      />
+                      <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
+                        <span class="text-secondary">{caption}</span>
+                        <span class="font-mono text-label uppercase text-outline">{captionTag}</span>
+                      </figcaption>
+                    </figure>
+
+                    <div class="rounded-sm bg-surface-container/75 px-6 py-5 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
+                      <p class="mb-3 font-mono text-label uppercase text-primary">Auditable proof</p>
+                      <ul class="space-y-2.5 text-sm text-on-surface">
+                        {proof.map((item) => (
+                          <li class="flex items-start gap-3">
+                            <svg
+                              aria-hidden="true"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              class="mt-1 h-4 w-4 shrink-0 text-primary"
+                            >
+                              <path
+                                d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="square"
+                              />
+                            </svg>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ),
+          )}
+
+          {/* Cases 03 & 04 anchored by elevated structured proof panels */}
+          {structuredCases.map(
+            (
+              {
+                index,
+                sector,
+                title,
+                href,
+                linkLabel,
+                problem,
+                connected,
+                panelTitle,
+                panelTag,
+                shifts,
+                proof,
+              },
+              idx,
+            ) => (
+              <article class="py-14 last:pb-0 lg:py-20 lg:last:pb-0">
+                <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+                  <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                    <p class="mb-2 font-mono text-label uppercase text-primary">
+                      {index} · {sector}
+                    </p>
+                    <h3 class="mb-6 normal-case tracking-normal text-on-surface">{title}</h3>
+
+                    <dl class="divide-y divide-on-surface/10 border-t border-on-surface/10">
+                      <div class="py-4">
+                        <dt class="mb-1.5 font-mono text-label uppercase text-outline">Problem</dt>
+                        <dd class="text-sm text-on-surface-variant">{problem}</dd>
+                      </div>
+                      <div class="py-4">
+                        <dt class="mb-1.5 font-mono text-label uppercase text-outline">What Ceres connected</dt>
+                        <dd class="text-sm text-on-surface">{connected}</dd>
+                      </div>
+                    </dl>
+
+                    <div class="mt-6">
+                      <a href={href} class="btn-tertiary">
+                        <span>{linkLabel}</span>
+                        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="h-4 w-4 shrink-0">
+                          <path
+                            d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="square"
+                          />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-7">
+                    <div class="overflow-hidden rounded-sm border-t-2 border-t-primary bg-surface-container/75 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
+                      <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-on-surface/10 px-6 py-3.5">
+                        <span class="font-mono text-label uppercase text-outline">{panelTitle}</span>
+                        <span class="font-mono text-label uppercase text-primary">{panelTag}</span>
+                      </div>
+                      <dl class="divide-y divide-on-surface/10 px-6">
+                        {shifts.map(({ label, detail }) => (
+                          <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
+                            <dt class="font-medium text-on-surface sm:col-span-4">{label}</dt>
+                            <dd class="text-sm text-on-surface-variant sm:col-span-8">{detail}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <div class="border-t border-on-surface/10 bg-surface-container-lowest/75 px-6 py-5">
+                        <p class="mb-3 font-mono text-label uppercase text-primary">Auditable proof</p>
+                        <ul class="space-y-2.5 text-sm text-on-surface">
+                          {proof.map((item) => (
+                            <li class="flex items-start gap-3">
+                              <svg
+                                aria-hidden="true"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                class="mt-1 h-4 w-4 shrink-0 text-primary"
+                              >
+                                <path
+                                  d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                                  stroke="currentColor"
+                                  stroke-width="1.75"
+                                  stroke-linecap="square"
+                                />
+                              </svg>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ),
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Structured Benchmarking Table -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <p class="section-label">Side-by-side Verification</p>
+          <h2>How we benchmark side by side.</h2>
+          <p class="lead">
+            Every evaluation runs on your historical and active files so buyers and finance compare Ceres directly against your existing baseline before expanding.
+          </p>
+        </div>
+
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Workflow</span>
+          <span class="lg:col-span-4">Baseline compared against</span>
+          <span class="lg:col-span-5">How your team verifies results</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+          {benchmarks.map(({ workflow, baseline, verification }) => (
+            <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{workflow}</h3>
+              <p class="font-mono text-xs text-primary lg:col-span-4">{baseline}</p>
+              <p class="text-sm text-on-surface-variant lg:col-span-5">{verification}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric editorial closing CTA -->
+    <section class="border-t border-on-surface/10 bg-surface bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 class="mb-4">Run a side-by-side test on your own files.</h2>
+          <p class="lead">
+            Bring one ERP export, supplier workbook, SAP bill of materials, or priority commodity and inspect every calculation with your team in 20 minutes.
+          </p>
+        </div>
+        <a href={demoUrl} class="btn-primary shrink-0">Book a side-by-side test</a>
+      </div>
+    </section>
+  </main>
+</Layout>

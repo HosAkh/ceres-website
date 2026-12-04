@@ -16,6 +16,8 @@ const CASE_LINKS = [
 ];
 
 const SITE_LINKS = [
+  { label: 'Case Studies', path: 'case-studies/' },
+  { label: 'Pilots & Pricing', path: 'pilots/' },
   { label: 'Security & Trust', path: 'security-trust/' },
   { label: 'Integrations', path: 'integrations/' },
   { label: 'Company', path: 'about/' },
@@ -144,7 +146,7 @@ export default function Navigation({ currentPath = '' }: Props) {
           </a>
 
           {/* Desktop links */}
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-5 xl:gap-7 lg:flex">
             <div
               ref={casesRef}
               className="relative"
