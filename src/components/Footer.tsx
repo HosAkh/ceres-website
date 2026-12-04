@@ -13,6 +13,8 @@ const COLUMNS = [
   {
     title: 'Platform',
     links: [
+      { label: 'Tariffs & USMCA', path: 'tariffs/' },
+      { label: 'Scenario Studio', path: 'scenarios/' },
       { label: 'Integrations', path: 'integrations/' },
       { label: 'Security', path: 'security-trust/' },
     ],

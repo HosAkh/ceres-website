@@ -1,0 +1,228 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const demoUrl = `${base}book-a-demo/`;
+
+const scenarioModes = [
+  {
+    mode: 'Observed to date',
+    detail: 'Current season or operating conditions measured against historical regional baselines.',
+  },
+  {
+    mode: 'Historical replay',
+    detail: 'Re-run past severe disruptions such as frosts, droughts, or low river levels against today\'s sourcing footprint.',
+  },
+  {
+    mode: 'Climate & seasonal outlooks',
+    detail: 'Test El Nino, La Nina, seasonal forecasts, and multi-year IPCC pathways through 2030.',
+  },
+  {
+    mode: 'Expert & custom assumptions',
+    detail: 'Layer in subscribed crop or market reports, tariff shifts, or stress tests defined by your category team.',
+  },
+];
+
+const signals = [
+  'Weather & Frost',
+  'Rivers & Water',
+  'USDA Reports',
+  'Commodity Prices',
+  'Ports & Logistics',
+  'POs & Inventory',
+];
+
+const contrasts = [
+  {
+    before: 'Isolate compounding drivers by region and stage',
+    after:
+      'Separate cultivated area, yield, and weather drivers instead of reading headline averages. Measure combined effects such as a spring frost during flowering followed by a dry spell during development.',
+  },
+  {
+    before: 'Combine public signals with reports you already trust',
+    after:
+      'Never rely on generic public feeds alone. Ingest subscribed industry reports, USDA crop-condition releases, and internal sourcing notes alongside live weather, waterway, and logistics monitors.',
+  },
+  {
+    before: 'Translate physical shocks into procurement moves',
+    after:
+      'Pair scenario outputs with your purchase orders, supplier allocations, and inventory levels to quantify expected supply gaps and evaluate building stock or shifting origins.',
+  },
+];
+
+const workflows = [
+  {
+    domain: 'Agricultural & Beverage Supply',
+    drivers: 'Frost during flowering, dry spells, heat thresholds, USDA & crop reports',
+    decisions: 'Estimate regional yield and quality shifts, quantify supply gaps, and plan forward coverage or origin shifts.',
+  },
+  {
+    domain: 'Waterways, Ports & Energy',
+    drivers: 'River water levels, port congestion, regional power and freight spikes',
+    decisions: 'Spot inbound shipping pressure early, reroute lanes, and build buffer inventory ahead of seasonal lows.',
+  },
+  {
+    domain: 'Tariffs & Origin Exposure',
+    drivers: 'Country-of-origin shifts, duty rate changes, regional policy moves',
+    decisions: 'Quantify landed-cost and margin exposure by SKU and supplier region before locking annual contracts.',
+  },
+  {
+    domain: 'Multi-Year Horizons (Through 2030)',
+    drivers: 'El Nino / La Nina cycles, IPCC warming scenarios, multi-year anomalies',
+    decisions: 'Guide 5-to-6-year sourcing diversification, supplier continuity, and leadership climate-risk reporting.',
+  },
+];
+---
+
+<Layout
+  title="Scenario Studio for Climate, Macro & Commodity Risk | Ceres"
+  description="Combine internal procurement and inventory data with climate indicators, river and port monitors, and expert reports to quantify supply and margin risk across scenarios."
+>
+  <main id="main">
+    <!-- Hero -->
+    <section class="section section-hero">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="section-label">Scenario Studio</p>
+            <h1 class="mb-5">Test supply and margin shocks before they hit your contracts.</h1>
+            <p class="lead mb-8">
+              Ceres pairs your sourcing regions, purchase orders, and inventory with climate drivers, logistics monitors, and trusted industry reports so teams quantify what happens when conditions shift.
+            </p>
+            <a href={demoUrl} class="btn-primary">See it on your commodities</a>
+          </div>
+
+          <div class="rounded-sm border-t-2 border-t-primary bg-surface-container/75 px-6 py-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08),0_20px_44px_-12px_rgba(0,0,0,0.55)] lg:col-span-6">
+            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
+              <span class="font-mono text-label uppercase text-outline">Four scenario modes</span>
+              <span class="tag shrink-0 whitespace-nowrap">Consequence modeling</span>
+            </div>
+            <dl class="divide-y divide-on-surface/10">
+              {scenarioModes.map(({ mode, detail }) => (
+                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
+                  <dt class="font-mono text-label uppercase text-primary sm:col-span-5">{mode}</dt>
+                  <dd class="text-sm text-on-surface sm:col-span-7">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet signal strip -->
+    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-8 gap-y-3">
+        <span class="font-mono text-label uppercase text-outline">Signals combined</span>
+        {signals.map((name) => (
+          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
+            {name}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <!-- Consequence modeling editorial ledger -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2>Forecasts tell you weather might shift. Scenario Studio shows what it does to your supply.</h2>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {contrasts.map(({ before, after }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{before}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{after}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three-stage architecture flow -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2 class="mb-4">From regional stressor to leadership decision.</h2>
+            <p class="text-on-surface-variant">
+              Every scenario traces from the underlying regional driver to production impact and supply exposure, giving category analysts full attribution and leadership one condensed summary.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="overflow-hidden rounded-sm bg-surface ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
+              <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+                <div class="p-6">
+                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Risk Inputs</span>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Signals & Reports</h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Stage-specific weather drivers, river and port monitors, subscribed expert reports, and your internal PO and inventory files.
+                  </p>
+                </div>
+                <div class="border-t-2 border-t-primary bg-surface-container p-6">
+                  <span class="mb-2.5 block font-mono text-label uppercase text-primary">02 · Scenario Engine</span>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Driver Attribution</h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Estimates production, volume, and price impact across historical replays, seasonal outlooks, or custom team assumptions.
+                  </p>
+                </div>
+                <div class="p-6">
+                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Action Views</span>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Category & Executive</h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Regional drill-downs for buyers alongside condensed supply-demand gap summaries and mitigation options for leadership.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-primary">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="h-4 w-4 shrink-0 text-primary">
+                  <path d="M2.5 11.5L6 8l3 2.5L13.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+                <span>ESTIMATES CONSEQUENCES IF CONDITIONS OCCUR, WITH ATTRIBUTION BY DRIVER AND REGION</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Structured scenario workflows table -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Four shock categories teams test in Scenario Studio.</h2>
+        </div>
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Risk domain</span>
+          <span class="lg:col-span-4">Drivers modeled</span>
+          <span class="lg:col-span-5">Decisions supported</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+          {workflows.map(({ domain, drivers, decisions }) => (
+            <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{domain}</h3>
+              <p class="font-mono text-xs text-primary lg:col-span-4">{drivers}</p>
+              <p class="text-sm text-on-surface-variant lg:col-span-5">{decisions}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric editorial closing CTA -->
+    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 class="mb-4">Run Scenario Studio on one priority commodity or sourcing region.</h2>
+          <p class="lead">
+            Bring one category or sourcing footprint and see how Ceres attributes risk across observed, historical, and custom scenarios in 20 minutes.
+          </p>
+        </div>
+        <a href={demoUrl} class="btn-primary shrink-0">See it on your commodities</a>
+      </div>
+    </section>
+  </main>
+</Layout>
