@@ -1,0 +1,266 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProcurementHeroPreview from '../components/ProcurementHeroPreview';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const demoUrl = `${base}book-a-demo/`;
+
+const contrasts = [
+  {
+    icon: 'visibility_off',
+    title: 'Spreadsheets hide real shortages',
+    text: 'Ceres nets finished stock first, stops received shipments from being counted twice, and puts your calculated shortage week right next to your ERP date.',
+  },
+  {
+    icon: 'bolt',
+    title: 'Red cells give buyers no next move',
+    text: 'Ceres names the root cause and the exact fix: pull in a PO, place a new order, adjust volume, or confirm an unscheduled ship date.',
+  },
+  {
+    icon: 'description',
+    title: 'Supplier prep takes days across files',
+    text: 'Ceres builds a live, printable brief per vendor with verified spend, cost-downs, currency shifts, raw material prices, and shared team notes.',
+  },
+];
+
+const capabilities = [
+  {
+    title: 'Supply coverage across every commodity',
+    image: 'procurement/supply-coverage.webp',
+    alt: 'Ceres supply coverage table showing hard red, intermittent gap, and covered parts with weekly strips and Excel formula export',
+    text: 'Connect customer demand, finished-goods inventory, and bill-of-materials usage directly to upstream parts and materials. Track week-by-week balances, weeks of coverage, and alternate suppliers across any part family.',
+    points: [
+      'Nets finished-goods inventory before calculating upstream part demand',
+      'Shows your ERP shortage date side by side against Ceres calculated dates',
+      'Exports plain spreadsheets or live-formula Excel workbooks buyers can audit',
+    ],
+  },
+  {
+    title: 'Supplier schedule and backlog reconciliation',
+    image: 'procurement/schedule-reconciliation.webp',
+    alt: 'Ceres supplier schedule reconciliation table listing shortage causes, recommended PO pull-in actions, and weeks of coverage',
+    text: 'Drop in ERP demand alongside supplier backlogs and open-order files in any layout. Ceres separates open, in-transit, overdue, and received orders automatically, separates hard shortages from temporary dips, and prioritizes the highest risks first.',
+    points: [
+      'Prevents received shipments from being double-counted as incoming supply',
+      'Applies supplier transit rules and pinpoints the root cause of every gap',
+      'Keeps versioned strategy cards, priorities, and buyer notes on every part',
+    ],
+  },
+  {
+    title: 'Live supplier briefs and cost-down proof',
+    image: 'procurement/supplier-brief.webp',
+    alt: 'Ceres supplier one-pager brief displaying verified spend, cost-down dollars and percentages, and linked manufacturers',
+    text: 'Turn ERP purchasing reports and cost-down files into one verified brief per vendor. Ceres recalculates raw rows against summary sheets to flag mismatches, maps distributors to underlying manufacturers and materials, and keeps shared negotiation notes in one place.',
+    points: [
+      'Tracks total spend, budget variance, and cost-down dollars and percentages',
+      'Verifies raw transaction rows against Excel summary sheets automatically',
+      'Links distributors back to underlying manufacturers, plants, and materials',
+    ],
+  },
+  {
+    title: 'Currency, raw material, and vendor watch',
+    image: 'procurement/market-watch.webp',
+    alt: 'Ceres exchange rate impact chart against annual budget rate alongside daily raw material price watch and shared negotiation notes',
+    text: 'Track exchange rates against your annual budget rates, monitor raw material prices with saved alerts, and view supplier and competitor profiles right inside the vendor brief.',
+    points: [
+      'Compares 12-month exchange rate movement against fixed annual budget rates',
+      'Tracks daily commodity prices with saved threshold alerts for buyers',
+      'Pairs market data with shared team negotiation notes ready to print or export',
+    ],
+  },
+];
+
+const steps = [
+  {
+    number: '01',
+    title: 'Connect existing files',
+    text: 'Start with the ERP exports and supplier reports your buyers already pull. Our forward-deployed engineers handle the mapping and supplier rules so nothing changes in your ERP.',
+  },
+  {
+    number: '02',
+    title: 'Prove results side by side',
+    text: 'Run Ceres on one commodity or supplier group against your current spreadsheets and ERP dates so your team sees exact results before expanding.',
+  },
+  {
+    number: '03',
+    title: 'Expand across procurement',
+    text: 'Add new commodities, plants, and vendor groups on top of the data already connected, with our engineers staying alongside your team.',
+  },
+];
+
+const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'Supplier Backlogs', 'Excel / CSV'];
+---
+
+<Layout
+  title="Tier 1 Manufacturing Procurement Software | Ceres"
+  description="Ceres sits on top of your ERP and supplier files to catch upcoming supply shortages, verify spend and cost-downs, and prep every Tier 1 supplier review in minutes."
+>
+  <main id="main">
+    <!-- Hero -->
+    <section class="section section-hero relative overflow-hidden">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <p class="section-label">Tier 1 Manufacturing Procurement</p>
+            <h1 class="mb-6">Stop running Tier 1 procurement on spreadsheets.</h1>
+            <p class="lead mb-8">
+              Ceres sits on top of your ERP and supplier files to catch upcoming shortages, verify spend and cost-downs, and prep every supplier review in minutes.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a href={demoUrl} class="btn-primary">See it on your own files</a>
+            </div>
+            <p class="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-outline">
+              20-minute walkthrough · No ERP replacement
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <ProcurementHeroPreview client:load baseUrl={base} />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof bar -->
+    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-8 lg:px-12">
+      <div class="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12">
+        <div class="flex flex-wrap items-center gap-x-10 gap-y-3 lg:col-span-5">
+          <span class="font-mono text-label uppercase text-outline">Trusted by Tier 1 teams</span>
+          <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Bosch</span>
+          <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Alps Alpine</span>
+        </div>
+        <dl class="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-7">
+          <div>
+            <dd class="stat">Zero</dd>
+            <dt class="stat-label">ERP replacement</dt>
+          </div>
+          <div>
+            <dd class="stat">Live Excel</dd>
+            <dt class="stat-label">Auditable formula exports</dt>
+          </div>
+          <div>
+            <dd class="stat">Weeks ahead</dd>
+            <dt class="stat-label">Shortage visibility</dt>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Spreadsheets vs Ceres -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <p class="section-label">Spreadsheets vs. Ceres</p>
+          <h2>Your ERP tracks purchase orders. It misses what happens between them.</h2>
+        </div>
+        <div class="grid gap-4 lg:grid-cols-3">
+          {contrasts.map(({ icon, title, text }) => (
+            <div class="card-featured p-8">
+              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
+              <h3 class="mb-3">{title}</h3>
+              <p class="text-sm text-on-surface-variant">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Four capabilities with real UI screenshots -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <p class="section-label">One layer across procurement</p>
+          <h2>Built for every commodity, supplier schedule, and negotiation.</h2>
+        </div>
+        <div class="space-y-16 lg:space-y-24">
+          {capabilities.map(({ title, image, alt, text, points }, index) => (
+            <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div class={`lg:col-span-5 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <p class="section-label">0{index + 1}</p>
+                <h3 class="mb-3">{title}</h3>
+                <p class="mb-5 text-on-surface-variant">{text}</p>
+                <ul class="space-y-2.5 border-t border-outline-variant/30 pt-4">
+                  {points.map((point) => (
+                    <li class="flex items-start gap-2.5 text-sm text-on-surface">
+                      <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-primary"></span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="lg:col-span-7">
+                <div class="overflow-hidden border border-outline-variant/40 bg-surface-container p-2 industrial-shadow">
+                  <img
+                    loading="lazy"
+                    width="1600"
+                    height="1000"
+                    class="block h-auto w-full"
+                    alt={alt}
+                    src={`${base}images/${image}`}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Auditability + System fit -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <p class="section-label">No black boxes</p>
+            <h2 class="mb-4">Math your buyers and leadership can verify.</h2>
+            <p class="text-on-surface-variant">
+              Every weekly balance and order line is explained in plain English, and exports include live Excel formulas so nobody has to trust a black box. Versioned strategy cards keep priorities, actions, and notes intact across updates.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <ul class="grid grid-cols-2 gap-px border border-outline-variant/30 bg-outline-variant/30 sm:grid-cols-3">
+              {systems.map((name) => (
+                <li class="bg-surface-container px-4 py-6 text-center font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
+                  {name}
+                </li>
+              ))}
+            </ul>
+            <div class="card mt-6 p-6 lg:p-8">
+              <h3 class="mb-2">Works with the files you already pull</h3>
+              <p class="text-sm text-on-surface-variant">
+                Drop multiple ERP exports, forecasts, and supplier workbooks into one upload box or pull from connected storage. Ceres recognizes files by their columns and highlights what moved since the prior run.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How you go live -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <p class="section-label">How you go live</p>
+          <h2>Start with one commodity or supplier group. Prove results before you scale.</h2>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          {steps.map(({ number, title, text }) => (
+            <div class="card p-8">
+              <p class="section-label">{number}</p>
+              <h3 class="mb-3">{title}</h3>
+              <p class="text-sm text-on-surface-variant">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+      <h2>Test Ceres on one supplier group or commodity family.</h2>
+      <p class="lead">
+        20 minutes on your own ERP exports and supplier sheets shows your team what spreadsheets miss.
+      </p>
+      <a href={demoUrl} class="btn-primary">See it on your own files</a>
+    </section>
+  </main>
+</Layout>

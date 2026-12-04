@@ -3,6 +3,7 @@ const COLUMNS = [
     title: 'Example Cases',
     links: [
       { label: 'Tier 1 Automotive', path: 'tier-one/' },
+      { label: 'Tier 1 Procurement', path: 'procurement/' },
       { label: 'Hospitals & Health Systems', path: 'hospitals/' },
       { label: 'Pharmaceutical Supply', path: 'pharma/' },
       { label: 'Consumer Packaged Goods', path: 'cpg/' },
