@@ -1,124 +1,232 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const pilotsUrl = `${base}pilots/`;
+const integrationsUrl = `${base}integrations/`;
+const securityUrl = `${base}security-trust/`;
+
+const results = [
+  {
+    figure: 'Millions saved',
+    title: 'On the same platform',
+    detail:
+      'Ceres customers have reduced excess inventory, prevented production stops, and recovered customs duties.',
+  },
+  {
+    figure: 'Every driver separated',
+    title: 'Margin impact by cause',
+    detail:
+      'Weather, freight, energy, currency, and duty effects are shown one by one, not combined into one average.',
+  },
+  {
+    figure: 'Before contracts',
+    title: 'Earlier purchasing decisions',
+    detail:
+      'Purchasing teams test supply and price risk before they commit to volume or price with suppliers.',
+  },
+];
+
+const howItWorks = [
+  {
+    step: '01',
+    title: 'Connect any ERP system or Excel spreadsheet',
+    body: 'We read your purchase orders, inventory, supplier contracts, and sourcing regions. Your ERP stays unchanged.',
+  },
+  {
+    step: '02',
+    title: 'Forward-deployed configuration',
+    body: 'Our engineers configure the drivers that matter to your categories, such as weather, waterways, freight, energy, currency, and duties.',
+  },
+  {
+    step: '03',
+    title: 'Verify and expand at your pace',
+    body: 'Start with one commodity or region, compare results with your current planning sheets, then expand across categories.',
+  },
+];
 
 const contrasts = [
   {
-    before: 'Isolate compounding regional drivers',
+    before: 'Separate each cause of a cost change',
     after:
-      'Separate planted area, yield, and weather instead of averages. Measure combined shocks like flowering frost plus drought.',
+      'Separate planted area, yield, and weather instead of using averages. Measure combined events, such as frost during flowering plus drought.',
   },
   {
-    before: 'Pair public signals with trusted reports',
+    before: 'Combine your records with trusted reports',
     after:
-      'Ingest subscribed industry reports, USDA releases, and sourcing notes beside live weather, river, and port feeds.',
+      'Place purchase orders, contracts, and sourcing notes beside subscribed industry reports, US Department of Agriculture (USDA) releases, and weather, river, and port data.',
   },
   {
-    before: 'Turn physical shocks into buying moves',
+    before: 'Turn physical events into purchasing actions',
     after:
-      'Pair scenarios with purchase orders and inventory to size supply gaps, buffer stock, or origin shifts.',
+      'Pair each scenario with orders and inventory to size supply gaps, safety stock, or a change of origin.',
   },
 ];
 
 const visuals = [
   {
-    title: 'Regional climate & crop health',
+    title: 'Regional climate and crop health',
+    span: 'lg:col-span-7',
     image: 'screens/climate-drivers.webp',
     width: 1600,
     height: 802,
-    alt: 'Ceres regional crop health monitor plotting Vegetation Health Index against a 10-year normal range with a cross-source disagreement alert comparing satellite greenness and NASA soil moisture',
-    text: 'Track satellite Vegetation Health Index (VHI) against its 10-year normal band and danger zone. Compare greenness against NASA soil moisture.',
+    alt: 'Ceres regional crop health monitor plotting the Vegetation Health Index against a 10-year normal range, with an alert where satellite greenness and NASA soil moisture disagree',
+    text: 'Compare satellite crop health with its 10-year normal range and check it against NASA soil moisture data for each sourcing region.',
     points: [
-      'Plots 10-day VHI against the 10-year normal range',
-      'Flags danger zones and deviations below seasonal norms',
-      'Alerts on disagreements between greenness and NASA soil moisture',
+      'Plots crop health every 10 days against the normal range',
+      'Alerts when satellite and soil moisture data disagree',
     ],
   },
   {
-    title: 'Macro & policy shock overlay',
+    title: 'Trade and policy changes',
+    span: 'lg:col-span-5',
     image: 'screens/external-risk-signals.webp',
     width: 1600,
     height: 800,
-    alt: 'Ceres external risk signal charts overlaying US policy uncertainty spikes in government spending and trade policy against 2-month lagged forecast error curves',
-    text: 'Overlay trade and spending policy spikes on lagged forecast error curves to catch volatility before locking contracts.',
+    alt: 'Ceres charts comparing US trade and spending policy uncertainty with forecast error two months later',
+    text: 'See how large changes in trade and spending policy affected past forecasts, before you sign contracts.',
     points: [
-      'Detects policy spikes two standard deviations above rolling means',
-      'Measures lagged forecast error from trade and spending shifts',
-      'Joins macro shocks with regional supply and cost scenarios',
+      'Flags policy changes far above their normal range',
+      'Connects policy changes to regional supply and cost scenarios',
     ],
   },
 ];
 
-const workflows = [
+const categories = [
   {
-    domain: 'Agricultural & beverage',
-    drivers: 'Flowering frost, drought, heat spikes, USDA reports',
-    decisions: 'Estimate yield shifts, size gaps, and plan forward coverage.',
+    domain: 'Agriculture and beverage',
+    drivers: 'Frost during flowering, drought, heat, USDA reports',
+    decisions: 'Estimate yield changes, size supply gaps, and plan forward coverage.',
   },
   {
-    domain: 'Waterways, ports & energy',
-    drivers: 'River levels, port queues, power and freight spikes',
-    decisions: 'Spot shipping pressure early, reroute lanes, and build buffers.',
+    domain: 'Waterways, ports, and energy',
+    drivers: 'River levels, port queues, power and freight prices',
+    decisions: 'See shipping pressure early, change routes, and build safety stock.',
   },
   {
-    domain: 'Tariffs & origin exposure',
-    drivers: 'Origin shifts, duty changes, regional policy moves',
-    decisions: 'Quantify landed-cost and margin exposure by SKU before contracts.',
+    domain: 'Tariffs and origin exposure',
+    drivers: 'Origin changes, duty changes, regional policy',
+    decisions: 'Measure landed cost and margin exposure by product before contracts.',
   },
   {
-    domain: 'Multi-year (through 2030)',
-    drivers: 'El Nino / La Nina, IPCC warming, multi-year anomalies',
-    decisions: 'Guide 5-to-6-year sourcing diversification and climate reporting.',
+    domain: 'Multi-year view (to 2030)',
+    drivers: 'El Nino and La Nina cycles, long-term warming, multi-year patterns',
+    decisions: 'Guide sourcing diversification and climate reporting for the next few years.',
   },
 ];
 ---
 
 <Layout
-  title="Scenario Studio for Climate, Macro & Commodity Risk | Ceres"
-  description="Pair internal procurement and inventory data with climate, waterway, port, and expert signals to quantify supply and margin risk."
+  title="Scenario Studio for Supply and Margin Risk | Ceres"
+  description="Ceres is a configurable platform that combines your orders, inventory, and contracts with weather, shipping, and policy data to measure supply and margin risk before you sign contracts."
 >
   <main id="main">
-    <!-- Hero -->
-    <section class="section section-hero">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-5">
-            <p class="section-label">Scenario Studio</p>
-            <h1 class="mb-5">Test supply and margin shocks before locking contracts.</h1>
-            <p class="lead mb-8">
-              Ceres pairs your sourcing regions, orders, and inventory with climate, logistics, and industry signals to quantify margin risk.
-            </p>
-            <a href={demoUrl} class="btn-primary">See it on your commodities</a>
-          </div>
+    <!-- Band 1: Hero Stage -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-10 lg:px-12 lg:pb-20 lg:pt-14">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
 
-          <div class="lg:col-span-7">
-            <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="mx-auto max-w-5xl text-center">
+          <h1 class="v3-headline mb-5">Test supply and margin risk before you sign contracts.</h1>
+          <p class="lead mx-auto mb-7 max-w-3xl">
+            Ceres is a configurable platform that combines your orders, inventory, and contracts with weather, shipping, and policy data to measure supply and margin risk. Our forward-deployed engineers configure it for your categories.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+          </div>
+        </div>
+
+        <div class="mt-9 lg:mt-11">
+          <figure class="v3-console-frame relative rounded-sm">
+            <div class="border-b border-on-surface/10 bg-[#04131b]/95 px-4 py-3">
+              <span class="font-mono text-label uppercase text-secondary">Scenario Studio</span>
+            </div>
+            <div class="bg-[#020f17] p-2 sm:p-3">
               <img
                 decoding="async"
                 src={`${base}images/screens/scenario-studio.webp`}
-                alt="Ceres Scenario Studio showing six adjustable cost, freight, energy, and input sliders alongside a live diverging driver breakdown chart"
+                alt="Ceres Scenario Studio showing six adjustable cost, freight, energy, and input sliders beside a chart that breaks margin impact down by driver"
                 width="1600"
                 height="1146"
-                class="block h-auto w-full rounded-[1px]"
+                class="block h-auto w-full rounded-[2px] ring-1 ring-on-surface/10"
               />
-              <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
-                <span class="text-secondary">Multi-driver sliders with live impact breakdown.</span>
-                <span class="font-mono text-label uppercase text-outline">Sample commodity data</span>
+              <figcaption class="px-2 pb-1 pt-3 text-sm text-secondary">
+                Adjust several drivers at once and see the margin impact of each one.
               </figcaption>
-            </figure>
-          </div>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Consequence modeling editorial ledger -->
+    <!-- Band 2: Clients -->
+    <ClientMarks showLink={true} />
+
+    <!-- Band 3: Results -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Clear answers for planning and purchasing teams.</h2>
+          <p class="lead">
+            See which cost drivers affect your margin, by how much, and what to do before you commit.
+          </p>
+        </div>
+
+        <dl class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {results.map(({ figure, title, detail }) => (
+            <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
+              <dd class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+                {figure}
+              </dd>
+              <dt class="mt-4 font-headline text-xl font-bold text-on-surface">{title}</dt>
+              <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- Band 4: Forward-deployed and configured -->
     <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2>Forward-deployed and configured to fit your business.</h2>
+          </div>
+          <p class="max-w-md text-on-surface-variant">
+            One proven platform, configured by our engineers around your categories, sourcing regions, and contracts. No ERP replacement.
+          </p>
+        </div>
+
+        <div class="grid gap-8 border-t border-on-surface/10 pt-8 lg:grid-cols-3 lg:gap-10">
+          {howItWorks.map(({ step, title, body }) => (
+            <div>
+              <div class="mb-4 flex items-center gap-3">
+                <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                <span aria-hidden="true" class="h-px flex-1 bg-on-surface/12"></span>
+              </div>
+              <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+              <p class="text-sm text-on-surface-variant">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: What Scenario Studio adds -->
+    <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2>Forecasts flag weather shifts. Scenario Studio prices the supply hit.</h2>
+            <h2>Scenario Studio shows the cost impact on your supply.</h2>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
             {contrasts.map(({ before, after }) => (
@@ -132,90 +240,94 @@ const workflows = [
       </div>
     </section>
 
-    <!-- Alternating 2-block real product visuals -->
-    <section class="section bg-surface-container-lowest">
+    <!-- Band 6: Example workflows -->
+    <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Climate, satellite, and policy signals behind every run.</h2>
+          <h2>Example scenario workflows configured on one platform.</h2>
+          <p class="lead">
+            Your orders and inventory, tested against outside events. If your team has another manual process, our forward-deployed engineers configure Ceres for that workflow too.
+          </p>
         </div>
-        <div class="space-y-20 lg:space-y-28">
-          {visuals.map(({ title, image, width, height, alt, text, points }, idx) => (
-            <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-              <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          {visuals.map(({ title, span, image, width, height, alt, text, points }) => (
+            <article class={`v3-showcase-card group relative flex flex-col justify-between overflow-hidden rounded-sm ${span}`}>
+              <div class="p-6 pb-5 sm:p-8 sm:pb-6">
                 <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
-                <p class="mb-6 text-on-surface-variant">{text}</p>
-                <ul class="space-y-3 text-sm text-on-surface">
+                <p class="mb-4 max-w-xl text-sm text-on-surface-variant">{text}</p>
+                <ul class="space-y-2 text-sm text-on-surface">
                   {points.map((point) => (
-                    <li class="flex items-start gap-3">
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        class="mt-1 h-4 w-4 shrink-0 text-primary"
-                      >
-                        <path
-                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                          stroke="currentColor"
-                          stroke-width="1.75"
-                          stroke-linecap="square"
-                        />
+                    <li class="flex items-start gap-2.5">
+                      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-3.5 w-3.5 shrink-0 text-primary">
+                        <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                       </svg>
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div class="lg:col-span-7">
-                <div class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+
+              <div class="px-5 pb-0 pt-1 sm:pl-7 sm:pr-0">
+                <div class="relative max-h-[340px] overflow-hidden rounded-tl-sm border-l border-t border-on-surface/15 bg-surface-container-lowest shadow-[0_-12px_36px_-12px_rgba(0,0,0,0.7)]">
                   <img
                     decoding="async"
                     width={width}
                     height={height}
-                    class="block h-auto w-full rounded-[1px]"
+                    class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                     alt={alt}
                     src={`${base}images/${image}`}
                   />
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#03131c]/85 to-transparent"></div>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Structured scenario workflows table -->
-    <section class="section">
+    <!-- Band 7: Risk categories -->
+    <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Four shock categories teams test.</h2>
+          <h2>Example risk categories teams test.</h2>
         </div>
         <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
-          <span class="lg:col-span-3">Risk domain</span>
+          <span class="lg:col-span-3">Risk area</span>
           <span class="lg:col-span-4">Drivers</span>
           <span class="lg:col-span-5">Decisions</span>
         </div>
-        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
-          {workflows.map(({ domain, drivers, decisions }) => (
-            <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+        <div class="divide-y divide-on-surface/10 border-b border-t border-on-surface/10 lg:border-t-0">
+          {categories.map(({ domain, drivers, decisions }) => (
+            <div class="grid gap-2.5 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{domain}</h3>
               <p class="text-sm text-secondary lg:col-span-4">{drivers}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-5">{decisions}</p>
             </div>
           ))}
         </div>
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <a href={integrationsUrl} class="btn-tertiary text-sm">Explore integrations &rarr;</a>
+          <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; trust &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <!-- Asymmetric editorial closing CTA -->
-    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
-      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-        <div class="max-w-2xl">
-          <h2 class="mb-4">Run Scenario Studio on one commodity or region.</h2>
-          <p class="lead">
-            Bring one category or sourcing footprint. See observed and custom risk attribution in 20 minutes.
-          </p>
+    <!-- Band 8: Closing CTA -->
+    <section class="px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">Start with a live product demo on sample data and real deployment results.</p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
-        <a href={demoUrl} class="btn-primary shrink-0">See it on your commodities</a>
       </div>
     </section>
   </main>

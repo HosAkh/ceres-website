@@ -3,89 +3,134 @@ import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const pilotsUrl = `${base}pilots/`;
+const securityUrl = `${base}security-trust/`;
 
-const systems = ['SAP S/4HANA', 'SAP ERP / IBP', 'Kinaxis', 'Blue Yonder', 'o9 Solutions', 'REST API / SFTP'];
+const systems = [
+  'SAP S/4HANA',
+  'SAP ERP / IBP',
+  'Oracle & NetSuite',
+  'Kinaxis',
+  'Blue Yonder',
+  'o9 Solutions',
+  'Excel / CSV',
+  'EDI 830 / 862',
+  'REST API / SFTP',
+];
+
+const impactStats = [
+  {
+    figure: 'Zero migration',
+    title: 'Your ERP stays unchanged',
+    detail:
+      'Ceres operates as a configurable layer above any ERP system or Excel spreadsheet. No system replacement required.',
+  },
+  {
+    figure: 'Configure once',
+    title: 'Handles real-world file layouts',
+    detail:
+      'Forward-deployed engineers map changing column headers, preserve leading zeros, merge multi-tab workbooks, and reconcile plant and part codes.',
+  },
+  {
+    figure: 'Excel & API',
+    title: 'Outputs match how teams work',
+    detail:
+      'Review plans in the Ceres console, export live-formula Excel workbooks, or push reconciled records back through authenticated APIs.',
+  },
+];
 
 const realWorld = [
   {
-    title: 'Map each layout once',
-    text: 'Plants and suppliers use different headers and columns. Map a layout once and Ceres recognizes every upload.',
+    title: 'Map each file layout once',
+    text: 'Plants, business units, and suppliers send exports with different columns and naming conventions. Our engineers configure each layout once so every future upload loads automatically.',
   },
   {
-    title: 'Built for ERP and Excel quirks',
-    text: 'Keeps leading zeros, strips trailing spaces, merges multi-tab workbooks, and tracks part handoffs cleanly.',
+    title: 'Built for ERP and Excel edge cases',
+    text: 'Preserves leading zeros on part numbers, removes trailing spaces, merges multi-tab spreadsheets, and tracks superseded part numbers without manual cleanup.',
   },
   {
-    title: 'Add manual team context',
-    text: 'Pair ERP records with team context: plant shutdowns, promotions, customer moves, or market reports.',
+    title: 'Combine internal records with team context',
+    text: 'Unify ERP transactions and Excel trackers with buyer notes, plant schedules, supplier agreements, and commercial updates inside one data source.',
   },
   {
-    title: 'Global feeds on source cadences',
-    text: 'Pairs internal records with external data across North America, Europe, Asia, and the Middle East on each source cadence.',
+    title: "Global external feeds refreshed on each source's schedule",
+    text: 'Where relevant to your workflow, pair internal operations data with trade, commodity, weather, or geospatial feeds across North America, Europe, Asia, and the Middle East.',
   },
 ];
 
 const paths = [
   {
-    path: 'ERP & planning',
-    formats: 'SAP S/4HANA, SAP MRP / MB51, Kinaxis, Blue Yonder, o9',
-    usage: 'Pull demand, inventory, and purchasing records, then send reconciled outputs back.',
+    path: 'Any ERP & planning system',
+    formats: 'SAP S/4HANA, SAP MRP / MB51, Oracle, NetSuite, Kinaxis, Blue Yonder, o9',
+    usage: 'Read demand, inventory, bills of materials, and purchasing records, then return reconciled outputs.',
   },
   {
-    path: 'Secure file drops',
-    formats: 'SFTP, Azure Storage, Couchdrop, Excel, CSV',
-    usage: 'Launch pilots in days from existing exports while IT reviews direct access.',
+    path: 'Excel spreadsheets & file drops',
+    formats: 'Excel workbooks, CSV, EDI 830/862, SFTP, Azure Storage, Couchdrop',
+    usage: 'Start rapidly from the spreadsheets and exports your team already maintains while IT reviews direct connections.',
   },
   {
-    path: 'Databases & warehouses',
-    formats: 'PostgreSQL, Snowflake, BigQuery, SQL Server, Data Lakes',
-    usage: 'Read historical tables directly without a data migration.',
+    path: 'Databases & data warehouses',
+    formats: 'PostgreSQL, Snowflake, BigQuery, SQL Server, cloud data lakes',
+    usage: 'Read historical operational tables directly without migrating your warehouse.',
   },
   {
-    path: 'REST APIs',
+    path: 'REST APIs & webhooks',
     formats: 'Authenticated JSON endpoints',
-    usage: 'Push forecasts, risk scores, and outputs straight into internal apps.',
+    usage: 'Deliver reconciled plans, exception alerts, and risk scores directly into internal tools and portals.',
   },
   {
-    path: 'Reports & PDFs',
-    formats: 'Supplier PDFs, contracts, market and crop reports',
-    usage: 'Pull structured signals from unstructured documents alongside numeric records.',
+    path: 'Documents, PDFs & GIS layers',
+    formats: 'Supplier PDFs, contracts, USMCA certificates, parcel and traffic GIS files',
+    usage: 'Extract structured records from documents and combine spatial layers with core operational tables.',
   },
 ];
 ---
 
 <Layout
-  title="Ceres Integrations for SAP, Kinaxis, Blue Yonder, o9 & Excel"
-  description="Start in days with the ERP exports and spreadsheets you already pull, then automate direct SAP, warehouse, and API sync when IT is ready."
+  title="Integrations | Connect Any ERP System or Excel Spreadsheet | Ceres"
+  description="Connect any ERP system, Excel spreadsheet, database, EDI feed, or API with no system replacement. Forward-deployed engineers configure Ceres around your existing data sources."
 >
   <main id="main">
+    <!-- Band 1: v3 Hero Stage with Two-Stage Connection Panel -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
 
-    <!-- 2-column hero: value prop on left, elevated two-stage connection path on right -->
-    <section class="section section-hero">
-      <div class="mx-auto max-w-7xl">
+      <div class="relative mx-auto max-w-7xl">
         <div class="grid items-start gap-12 lg:grid-cols-12">
           <div class="lg:col-span-6">
-            <p class="section-label">Integrations</p>
-            <h1 class="mb-5">Start with today's exports. Automate ERP sync when IT is ready.</h1>
+            <p class="section-label">Integrations &amp; Data</p>
+            <h1 class="v3-headline mb-5">Connect any ERP system or Excel spreadsheet.</h1>
             <p class="lead mb-8">
-              Works beside SAP, Kinaxis, Blue Yonder, o9, APIs, and your team's spreadsheets. No rip-and-replace.
+              Ceres works alongside your existing systems with no system replacement. Our forward-deployed engineers configure connections around your current files, databases, and workflows.
             </p>
-            <a href={demoUrl} class="btn-primary">See it on your files</a>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+              <a href={demoUrl} class="btn-primary v3-btn-luminous">
+                <span>Book a Demo</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+            </div>
           </div>
 
-          <div class="overflow-hidden rounded-sm ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.12),0_20px_44px_-12px_rgba(0,0,0,0.55)] lg:col-span-6">
-            <div class="border-b border-on-surface/10 border-l-2 border-l-primary bg-surface-container p-6 lg:p-7">
-              <span class="mb-2 block font-mono text-label uppercase text-primary">Stage 01 · Fast pilot</span>
-              <h2 class="heading-card mb-2.5 normal-case tracking-normal text-on-surface">Start with secure file drops</h2>
+          <div class="v3-console-frame relative overflow-hidden rounded-sm lg:col-span-6">
+            <div class="border-b border-on-surface/10 border-l-2 border-l-primary bg-surface-container/90 p-6 lg:p-7">
+              <span class="mb-2 block font-mono text-label uppercase text-primary">Stage 01 · Fast configuration</span>
+              <h2 class="heading-card mb-2.5 normal-case tracking-normal text-on-surface">
+                Start with existing exports or spreadsheets
+              </h2>
               <p class="text-sm text-on-surface-variant">
-                Drop in SAP extracts, EDI releases, or supplier sheets via Azure, SFTP, or Couchdrop. Our engineers map them so you see results fast.
+                Connect any Excel spreadsheet, CSV export, SAP extract, or EDI file through secure file transfer. Forward-deployed engineers configure your data model without disrupting IT.
               </p>
             </div>
-            <div class="bg-surface-container-low p-6 lg:p-7">
+            <div class="bg-[#04131b]/95 p-6 lg:p-7">
               <span class="mb-2 block font-mono text-label uppercase text-outline">Stage 02 · Automated sync</span>
-              <h2 class="heading-card mb-2.5 normal-case tracking-normal text-on-surface">Connect straight to your stack</h2>
+              <h2 class="heading-card mb-2.5 normal-case tracking-normal text-on-surface">
+                Connect directly to your systems
+              </h2>
               <p class="text-sm text-on-surface-variant">
-                Once IT approves access, connect Ceres to your ERP, SQL warehouse, or REST APIs for automatic refreshes and write-backs.
+                Once IT completes security approval, connect directly to any ERP, SQL database, cloud warehouse, or REST API for scheduled refreshes and write-backs.
               </p>
             </div>
           </div>
@@ -93,10 +138,10 @@ const paths = [
       </div>
     </section>
 
-    <!-- Quiet compatible stack bar -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-10 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">Compatible stack</span>
+    <!-- Band 2: Compatible Systems Strip -->
+    <section class="border-b border-on-surface/10 bg-surface-container-lowest px-6 py-7 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-9 gap-y-3">
+        <span class="font-mono text-label uppercase tracking-[0.14em] text-outline">Any ERP or Spreadsheet</span>
         {systems.map((name) => (
           <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
             {name}
@@ -105,12 +150,42 @@ const paths = [
       </div>
     </section>
 
-    <!-- Real-world messy data: editorial ledger -->
+    <!-- Band 3: Impact / Value Band -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>No system replacement. Forward-deployed around your data.</h2>
+          <p class="lead">
+            Operations teams should not spend months reformatting files for rigid software. Ceres adapts to any ERP system or Excel spreadsheet your teams already rely on.
+          </p>
+        </div>
+
+        <dl class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {impactStats.map(({ figure, title, detail }) => (
+            <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
+              <dd class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+                {figure}
+              </dd>
+              <dt class="mt-4 font-headline text-xl font-bold text-on-surface">
+                {title}
+              </dt>
+              <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- Band 4: Built for Real-World Operational Files -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2>Built for messy files, shifting codes, and global feeds.</h2>
+            <h2 class="mb-4">Configured for messy files and changing part codes.</h2>
+            <p class="text-on-surface-variant">
+              Forward-deployed engineers handle the data edge cases that slow down standard connectors, unifying internal records into one data source.
+            </p>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
             {realWorld.map(({ title, text }) => (
@@ -124,15 +199,18 @@ const paths = [
       </div>
     </section>
 
-    <!-- Supported input paths: structured technical specification table -->
+    <!-- Band 5: Five Ways Data Flows In and Out -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
           <h2>Five ways data flows in and out.</h2>
+          <p class="lead">
+            Connect any ERP system, Excel spreadsheet, database, API, or document set on one configurable platform.
+          </p>
         </div>
         <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
-          <span class="lg:col-span-3">Path</span>
-          <span class="lg:col-span-4">Systems & formats</span>
+          <span class="lg:col-span-3">Connection path</span>
+          <span class="lg:col-span-4">Systems &amp; formats</span>
           <span class="lg:col-span-5">How teams use it</span>
         </div>
         <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
@@ -144,19 +222,32 @@ const paths = [
             </div>
           ))}
         </div>
-      </div>
-    </section>
 
-    <!-- Asymmetric editorial closing CTA -->
-    <section class="border-t border-on-surface/10 bg-surface bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
-      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-        <div class="max-w-2xl">
-          <h2 class="mb-4">Test Ceres on your exports in 20 minutes.</h2>
-          <p class="lead">Bring one spreadsheet or ERP extract to see it mapped live.</p>
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; trust &rarr;</a>
+          <a href={pilotsUrl} class="btn-tertiary text-sm">See how pilots and rollout work &rarr;</a>
         </div>
-        <a href={demoUrl} class="btn-primary shrink-0">See it on your files</a>
       </div>
     </section>
 
+    <!-- Band 6: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product demo on sample data and real deployment results, and review how Ceres connects to your ERP and spreadsheets.
+            </p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>

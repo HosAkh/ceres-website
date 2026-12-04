@@ -5,169 +5,393 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
 const procurementUrl = `${base}procurement/`;
 const tariffsUrl = `${base}tariffs/`;
+const scenariosUrl = `${base}scenarios/`;
 const pilotsUrl = `${base}pilots/`;
 const caseStudiesUrl = `${base}case-studies/`;
+const integrationsUrl = `${base}integrations/`;
+const securityUrl = `${base}security-trust/`;
 
-const contrasts = [
+const heroTabs = [
   {
-    before: 'OEM EDI swings without warning',
-    after:
-      'Ceres cascades confirmed sales into rolling EDI 830/862 snapshots so planners catch call-off drift against plant capacity.',
-  },
-  {
-    before: 'Upstream shortages hide in ERP tables',
-    after:
-      'Nets finished-goods stock, stops double-counted receipts, and pairs each shortage week with the exact PO pull-in.',
-  },
-  {
-    before: 'Trade rules and shocks sit apart',
-    after:
-      'Checks USMCA origin from SAP BOMs and overlays trade policy shocks on SKU forecast error.',
-  },
-];
-
-const capabilities = [
-  {
-    title: 'Upstream shortage coverage and PO pull-ins',
+    label: 'Sales & Operations Planning',
     image: 'procurement/part-detail.webp',
     width: 1600,
     height: 942,
-    alt: 'Ceres part shortage detail showing weekly demand, incoming supply, balance curve, and exact PO pull-in action for an automotive safety MCU',
-    text: 'Connect OEM demand, plant capacity, and BOMs to upstream parts. Compare supplier backlogs against SAP POs on one weekly curve.',
-    points: [
-      'Nets finished-goods stock and stops double-counted receipts',
-      'Sets supplier backlogs beside SAP POs and coverage weeks',
-      'Names the exact PO pull-in, volume shift, or order',
-    ],
-    linkHref: procurementUrl,
-    linkLabel: 'Explore Tier 1 procurement',
+    alt: 'Ceres sales and operations planning console showing weekly demand, incoming supply, production line balance curve, and recommended order actions',
+    caption: 'Weekly demand, production coverage, and order actions before outages occur.',
+    badge: 'S&OP · Sample Tier 1 data',
+    linkLabel: 'Explore Procurement',
+    href: procurementUrl,
   },
   {
-    title: 'USMCA origin and HTS verification',
-    image: 'screens/usmca-origin.webp',
+    label: 'Tariffs & Duty Recovery',
+    image: 'screens/tariff-refunds.webp',
     width: 1600,
-    height: 1034,
-    alt: 'Ceres USMCA origin workspace showing automotive control modules with qualification verdicts, regional value content checks, HTS tariff-shift rules, and supplier certificate status',
-    text: 'Upload SAP BOMs to test assemblies against USMCA regional value content and HTS tariff-shift rules with team sign-off.',
-    points: [
-      'Checks net-cost RVC against the 75% automotive threshold',
-      'Verifies HTS shifts, de minimis limits, and China share',
-      'Tracks review verdicts beside valid Tier 2 certificates',
-    ],
-    linkHref: tariffsUrl,
-    linkLabel: 'Explore tariffs and USMCA origin',
+    height: 1063,
+    alt: 'Ceres duty recovery table tracking customs duties paid, refund claims filed, pending balances, and customer allocations',
+    caption: 'Automated customs duty refund tracking and financial audit totals.',
+    badge: 'Trade Finance · Sample Tier 1 data',
+    linkLabel: 'Explore Tariffs',
+    href: tariffsUrl,
   },
   {
-    title: 'Policy and macro shocks on forecast error',
+    label: 'External Risk & Policy',
     image: 'screens/external-risk-signals.webp',
     width: 1600,
     height: 800,
-    alt: 'Ceres external risk signal charts comparing US policy uncertainty spikes against lagged automotive forecast error percentage',
-    text: "OEM portals only show yesterday's release. Ceres overlays trade and policy uncertainty on forecast error to spot volatility early.",
+    alt: 'Ceres external risk charts comparing trade policy uncertainty against automotive forecast changes',
+    caption: 'External trade and policy signals linked directly to demand plans.',
+    badge: 'Risk Signals · Sample Tier 1 data',
+    linkLabel: 'Explore Scenario Studio',
+    href: scenariosUrl,
+  },
+];
+
+const results = [
+  {
+    figure: 'Millions saved',
+    title: 'Across sales, production, supply, and trade',
+    detail:
+      'Reduced excess inventory and unplanned overtime, prevented production outages, avoided $30K+ emergency air freight shipments, and recovered customs duties.',
+  },
+  {
+    figure: 'Thousands of hours',
+    title: 'Manual spreadsheet work eliminated',
+    detail:
+      'Replaced repetitive weekly matching across sales forecasts, production schedules, ERP exports, customer orders, and supplier reports.',
+  },
+  {
+    figure: '2 days → Seconds',
+    title: 'Faster planning and review cycles',
+    detail:
+      'Sales, production, and purchasing reconciliation that previously required two full days per planner now runs automatically with Excel formulas.',
+  },
+];
+
+const howItWorks = [
+  {
+    step: '01',
+    title: 'Connect your existing files',
+    body: 'We read your current ERP snapshots, sales forecasts, production schedules, customer EDI files, bills of materials, and supplier sheets. Your ERP stays unchanged.',
+  },
+  {
+    step: '02',
+    title: 'Forward-deployed configuration',
+    body: 'Our engineers deploy directly alongside your teams to configure one proven platform around your plants, sales channels, production rules, and approvals.',
+  },
+  {
+    step: '03',
+    title: 'Verify and expand at your pace',
+    body: 'Start with one high-cost manual process, verify every number side by side in Excel, and expand across sales, production, procurement, and trade.',
+  },
+];
+
+const workflows = [
+  {
+    title: 'Sales, Production & Demand Planning',
+    span: 'lg:col-span-7',
+    image: 'screens/forecast-waterfall.webp',
+    width: 1600,
+    height: 626,
+    alt: 'Ceres demand and sales planning waterfall aligning confirmed monthly sales with rolling customer EDI orders and export to Excel',
+    text: 'Align confirmed sales, rolling customer orders, and plant production schedules automatically to cut excess inventory and overtime.',
     points: [
-      'Flags policy spikes two standard deviations above rolling means',
-      'Measures lagged links between policy shocks and forecast error',
-      'Feeds external drivers into part-customer-plant forecasts',
+      'Unifies sales forecasts, customer EDI schedules, and plant plans in one baseline',
+      'Highlights demand changes early so sales and production teams adjust before costs rise',
     ],
-    linkHref: caseStudiesUrl,
-    linkLabel: 'Read Tier 1 case studies',
+    links: [
+      { label: 'See Case Studies', href: caseStudiesUrl },
+      { label: 'How Pilots Work', href: pilotsUrl },
+    ],
+  },
+  {
+    title: 'Tariffs, USMCA & Duty Recovery',
+    span: 'lg:col-span-5',
+    image: 'screens/usmca-origin.webp',
+    width: 1600,
+    height: 1034,
+    alt: 'Ceres USMCA origin table checking bills of materials against regional value content rules and supplier certificates',
+    text: 'Verify bill-of-material origin rules, track supplier certificates, and recover customs duties with complete audit records.',
+    points: [
+      'Applies origin rules directly to SAP bills of materials',
+      'Tracks every refund claim and dollar without duplicate entries',
+    ],
+    links: [{ label: 'Explore Tariffs', href: tariffsUrl }],
+  },
+  {
+    title: 'Supplier Spend & Cost Reduction',
+    span: 'lg:col-span-5',
+    image: 'procurement/supplier-brief.webp',
+    width: 1600,
+    height: 1000,
+    alt: 'Ceres supplier summary brief showing verified spend, cost reduction totals, currency variance, and linked manufacturers',
+    text: 'Prepare verified supplier summaries showing spend, cost reductions, currency impact, and linked manufacturers in one click.',
+    points: [
+      'Checks summary tables against raw purchasing records automatically',
+      'Links distributors back to underlying manufacturers and materials',
+    ],
+    links: [{ label: 'Explore Procurement', href: procurementUrl }],
+  },
+  {
+    title: 'Production & Supply Coverage',
+    span: 'lg:col-span-7',
+    image: 'procurement/supply-coverage.webp',
+    width: 1600,
+    height: 608,
+    alt: 'Ceres production and supply coverage matrix showing shortage status, weekly coverage bars, and live Excel export',
+    text: 'Combine finished inventory, production schedules, and supplier delivery dates in one view to prevent shortages before outages occur.',
+    points: [
+      'Matches incoming shipments against real plant production plans automatically',
+      'Identifies exact order changes needed weeks before outages occur',
+    ],
+    links: [{ label: 'Explore Procurement & Shortages', href: procurementUrl }],
   },
 ];
 
 const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'EDI 830 / 862', 'SAP IBP', 'OEM Portals', 'Excel / CSV'];
-
-const relatedLinks = [
-  { label: 'Tier 1 procurement', href: procurementUrl },
-  { label: 'Tariffs and USMCA origin', href: tariffsUrl },
-  { label: 'Tier 1 case studies', href: caseStudiesUrl },
-];
 ---
 
 <Layout
-  title="Tier 1 Automotive Supply Chain Planning Software | Ceres"
-  description="Ceres sits above your ERP to unify rolling EDI with confirmed sales, catch part shortages, verify USMCA, and flag macro shocks."
+  title="Automate Sales and Operations Planning | Tier 1 Automotive | Ceres"
+  description="Forward-deployed sales and operations planning platform configured for Tier 1 automotive suppliers. Save millions of dollars and eliminate thousands of hours of manual work."
 >
   <main id="main">
-    <!-- Hero -->
-    <section class="section section-hero">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-5">
-            <p class="section-label">Tier 1 Automotive Supply Chain Planning</p>
-            <h1 class="mb-5">Reconcile OEM releases before swings hit your plant.</h1>
-            <p class="lead mb-8">
-              Ceres sits above your ERP to unify rolling EDI with confirmed sales, catch part shortages, and verify USMCA in minutes.
-            </p>
-            <a href={demoUrl} class="btn-primary">See it on your own files</a>
+    <!-- Band 1: Commanding Full-Width Hero Stage -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
+
+      <div class="relative mx-auto max-w-7xl">
+        <div class="mx-auto max-w-5xl text-center">
+          <p class="section-label mb-3">Tier 1 Automotive</p>
+          <h1 class="v3-headline mb-4">
+            Automate Sales and Operations Planning.
+          </h1>
+          <p class="lead mx-auto mb-6 max-w-3xl">
+            Ceres connects to your ERP, sales, production, and supplier files to save millions of dollars and eliminate thousands of hours of manual work, forward-deployed and configured for your business.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
           </div>
-          <div class="lg:col-span-7">
-            <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
-              <img
-                decoding="async"
-                src={`${base}images/screens/forecast-waterfall.webp`}
-                alt="Ceres S&OP demand waterfall cascading confirmed monthly sales into rolling OEM EDI forecasts for an EV powertrain control module"
-                width="1600"
-                height="626"
-                class="block h-auto w-full rounded-[1px]"
-              />
-              <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
-                <span class="text-secondary">S&amp;OP waterfall cascading confirmed sales into rolling OEM EDI.</span>
-                <span class="font-mono text-label uppercase text-outline">Sample Tier 1 data</span>
-              </figcaption>
-            </figure>
+        </div>
+
+        <!-- Expansive 12-Column Interactive Console Stage -->
+        <div class="mt-8 lg:mt-10">
+          <div data-hero-console class="v3-console-frame relative rounded-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-on-surface/10 bg-[#04131b]/95 px-3 py-2.5 sm:px-4">
+              <div
+                role="tablist"
+                aria-label="Tier 1 Automotive Ceres views"
+                class="grid w-full grid-cols-1 gap-1 sm:flex sm:w-auto sm:flex-wrap sm:items-center"
+              >
+                {heroTabs.map(({ label }, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`t1-v3-tab-${idx}`}
+                    aria-controls={`t1-v3-panel-${idx}`}
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                    tabindex={idx === 0 ? 0 : -1}
+                    data-hero-tab={idx}
+                    class={`rounded-[2px] px-3 py-1.5 text-center font-mono text-label transition-all ${
+                      idx === 0
+                        ? 'bg-primary-container font-medium text-on-primary-fixed shadow-[inset_0_1px_0_rgba(255,226,208,0.45)]'
+                        : 'text-secondary hover:bg-on-surface/5 hover:text-on-surface'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <div class="hidden items-center gap-2.5 sm:flex">
+                <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-primary-container"></span>
+                <span data-hero-badge class="font-mono text-label uppercase text-secondary">
+                  {heroTabs[0].badge}
+                </span>
+              </div>
+            </div>
+
+            <div class="bg-[#020f17] p-2 sm:p-3">
+              {heroTabs.map(({ image, width, height, alt, caption, badge, linkLabel, href }, idx) => (
+                <figure
+                  id={`t1-v3-panel-${idx}`}
+                  role="tabpanel"
+                  aria-labelledby={`t1-v3-tab-${idx}`}
+                  data-hero-panel={idx}
+                  data-badge={badge}
+                  class={idx === 0 ? 'v3-tab-panel block' : 'v3-tab-panel hidden'}
+                >
+                  <div class="relative aspect-[16/9.2] w-full overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
+                    <img
+                      decoding="async"
+                      width={width}
+                      height={height}
+                      class="block h-full w-full object-contain"
+                      alt={alt}
+                      src={`${base}images/${image}`}
+                    />
+                  </div>
+                  <figcaption class="flex flex-wrap items-center justify-between gap-3 px-2 pb-1 pt-3 text-sm">
+                    <span class="text-secondary">{caption}</span>
+                    <a href={href} class="btn-tertiary text-sm">
+                      {linkLabel} &rarr;
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Clients -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-12 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">Clients</span>
-        <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Bosch</span>
-        <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Alps Alpine</span>
+    <!-- Band 2: Enterprise Client Marks Strip -->
+    <section class="border-b border-on-surface/10 bg-surface-container-lowest px-6 py-7 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-10 gap-y-5">
+        <div class="flex flex-wrap items-center gap-x-9 gap-y-4">
+          <span class="font-mono text-label uppercase tracking-[0.14em] text-outline">Clients</span>
+          <span aria-hidden="true" class="hidden h-5 w-px bg-on-surface/15 sm:block"></span>
+          <div class="flex flex-wrap items-center gap-x-10 gap-y-3">
+            <span
+              role="img"
+              aria-label="Bosch"
+              class="inline-flex items-center opacity-85 transition-opacity hover:opacity-100"
+            >
+              <svg
+                width="102"
+                height="20"
+                viewBox="0 1 106 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-[20px] w-auto"
+              >
+                <text
+                  x="0"
+                  y="20"
+                  fill="#d2e5f2"
+                  font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+                  font-size="25.5"
+                  font-weight="800"
+                  letter-spacing="2.2"
+                >
+                  BOSCH
+                </text>
+              </svg>
+            </span>
+
+            <img
+              src={`${base}images/clients/alps-alpine-wordmark.png`}
+              alt="Alps Alpine"
+              width="600"
+              height="71"
+              decoding="async"
+              class="h-[20px] w-auto opacity-85 transition-opacity hover:opacity-100"
+            />
+          </div>
+        </div>
+        <a href={caseStudiesUrl} class="btn-tertiary text-sm">View case studies &rarr;</a>
       </div>
     </section>
 
-    <!-- Spreadsheets and OEM swings vs Ceres: editorial ledger -->
+    <!-- Band 3: START WITH RESULTS (Dollars Saved & Hours Eliminated) -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Proven results for Tier 1 automotive suppliers.</h2>
+          <p class="lead">
+            Measured savings in direct cost and manual labor across sales, production, planning, procurement, and trade finance.
+          </p>
+        </div>
+
+        <dl class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {results.map(({ figure, title, detail }) => (
+            <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
+              <dd class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+                {figure}
+              </dd>
+              <dt class="mt-4 font-headline text-xl font-bold text-on-surface">
+                {title}
+              </dt>
+              <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- Band 4: HOW WE DO IT (Forward-Deployed & Configured) -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-4">
-            <h2>OEM schedules shift weekly. Spreadsheets fall behind.</h2>
+        <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2>Forward-deployed and configured to fit your business.</h2>
           </div>
-          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
-            {contrasts.map(({ before, after }) => (
-              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
-                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{before}</h3>
-                <p class="text-on-surface-variant sm:col-span-7">{after}</p>
+          <p class="max-w-md text-on-surface-variant">
+            One proven platform, configured by forward-deployed engineers around your ERP tables, sales forecasts, and plant rules. Zero ERP replacement.
+          </p>
+        </div>
+
+        <div class="grid gap-8 border-t border-on-surface/10 pt-8 lg:grid-cols-3 lg:gap-10">
+          {howItWorks.map(({ step, title, body }) => (
+            <div class="relative flex flex-col justify-between">
+              <div>
+                <div class="mb-4 flex items-center gap-3">
+                  <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                  <span aria-hidden="true" class="h-px flex-1 bg-on-surface/12"></span>
+                </div>
+                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="text-sm text-on-surface-variant">{body}</p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-on-surface/10 pt-7">
+          <a href={pilotsUrl} class="btn-tertiary text-sm">See how pilots and rollout work &rarr;</a>
+          <a href={integrationsUrl} class="btn-tertiary text-sm">Explore ERP and file integrations &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- Three capabilities with real anonymized UI screenshots -->
+    <!-- Band 5: EXAMPLE WORKFLOWS LINKING TO DEEP-DIVE SUBPAGES -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>One layer from OEM demand to coverage and trade.</h2>
+          <h2>Example workflows configured on the same platform.</h2>
+          <p class="lead">
+            Teams start with the workflow that saves the most money across sales, production, supply, or trade, then expand from there. If you have another manual process, our engineers configure Ceres for that workflow too.
+          </p>
         </div>
-        <div class="space-y-20 lg:space-y-28">
-          {capabilities.map(({ title, image, width, height, alt, text, points, linkHref, linkLabel }, idx) => (
-            <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-              <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
-                <p class="mb-6 text-on-surface-variant">{text}</p>
-                <ul class="space-y-3 text-sm text-on-surface">
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          {workflows.map(({ title, span, image, width, height, alt, text, points, links }) => (
+            <article class={`v3-showcase-card group relative flex flex-col justify-between overflow-hidden rounded-sm ${span}`}>
+              <div class="p-6 pb-5 sm:p-8 sm:pb-6">
+                <div class="mb-3 flex flex-wrap items-baseline justify-between gap-4">
+                  <h3 class="normal-case tracking-normal text-on-surface">{title}</h3>
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {links.map(({ label, href }) => (
+                      <a href={href} class="btn-tertiary text-sm">
+                        {label} &rarr;
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <p class="mb-4 max-w-xl text-sm text-on-surface-variant">{text}</p>
+                <ul class="space-y-2 text-sm text-on-surface">
                   {points.map((point) => (
-                    <li class="flex items-start gap-3">
+                    <li class="flex items-start gap-2.5">
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 16 16"
                         fill="none"
-                        class="mt-1 h-4 w-4 shrink-0 text-primary"
+                        class="mt-1 h-3.5 w-3.5 shrink-0 text-primary"
                       >
                         <path
                           d="M3.5 8.5L6.5 11.5L12.5 4.5"
@@ -180,76 +404,244 @@ const relatedLinks = [
                     </li>
                   ))}
                 </ul>
-                <div class="mt-6">
-                  <a href={linkHref} class="btn-tertiary text-sm">{linkLabel} &rarr;</a>
-                </div>
               </div>
-              <div class="lg:col-span-7">
-                <div class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+
+              <!-- Edge-bleeding real dashboard panel (full horizontal width, zero left/right clip) -->
+              <div class="px-5 pb-0 pt-1 sm:pl-7 sm:pr-0">
+                <div class="relative max-h-[340px] overflow-hidden rounded-tl-sm border-l border-t border-on-surface/15 bg-surface-container-lowest shadow-[0_-12px_36px_-12px_rgba(0,0,0,0.7)]">
                   <img
                     decoding="async"
                     width={width}
                     height={height}
-                    class="block h-auto w-full rounded-[1px]"
+                    class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                     alt={alt}
                     src={`${base}images/${image}`}
                   />
+                  <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#03131c]/85 to-transparent"
+                  ></div>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Auditability -->
+    <!-- Band 6: Existing Systems & Private Auditability -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
-            <h2 class="mb-4">Math planners, buyers, and leadership can audit.</h2>
+            <h2 class="mb-4">Works with your existing systems. Fully auditable.</h2>
             <p class="text-on-surface-variant">
-              Every waterfall cell, shortage balance, and USMCA verdict traces to source rows with live-formula Excel exports.
+              Every calculation traces directly to your source rows and exports to Excel with live formulas. Dedicated private database per customer with deterministic calculations and a full audit trail.
             </p>
-            <div class="mt-6">
-              <a href={pilotsUrl} class="btn-tertiary text-sm">How pilots work &rarr;</a>
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={integrationsUrl} class="btn-tertiary text-sm">Explore integrations &rarr;</a>
+              <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; trust &rarr;</a>
             </div>
           </div>
           <div class="lg:col-span-7">
-            <p class="mb-3 font-mono text-label uppercase text-outline">Existing stack</p>
-            <div class="rounded-sm bg-surface-container/60 px-5 py-5 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
+            <p class="mb-3 font-mono text-label uppercase text-outline">Connected systems</p>
+            <div class="rounded-sm bg-surface-container/60 px-6 py-6 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
               <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface">
                 {systems.map((name) => (
                   <span>{name}</span>
                 ))}
               </div>
               <p class="mt-4 text-sm text-on-surface-variant">
-                No migration. Drop ERP snapshots, EDI releases, BOMs, and supplier files into one box to match part codes and flag changes.
+                No ERP migration required. Start by uploading existing files, then connect automated data feeds when your team is ready.
               </p>
             </div>
           </div>
         </div>
-
-        <div class="mt-12 flex flex-wrap items-baseline gap-x-8 gap-y-3 border-t border-on-surface/10 pt-8">
-          <span class="font-mono text-label uppercase text-outline">Explore related</span>
-          {relatedLinks.map(({ label, href }) => (
-            <a href={href} class="btn-tertiary text-sm">{label} &rarr;</a>
-          ))}
-        </div>
       </div>
     </section>
 
-    <!-- Asymmetric editorial closing CTA -->
-    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
-      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-        <div class="max-w-2xl">
-          <h2 class="mb-4">Test Ceres on one OEM program or commodity.</h2>
-          <p class="lead">
-            Bring one ERP snapshot and EDI release. See what spreadsheets miss in 20 minutes.
-          </p>
+    <!-- Band 7: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product walkthrough on sample data and real deployment results.
+            </p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
-        <a href={demoUrl} class="btn-primary shrink-0">See it on your own files</a>
       </div>
     </section>
   </main>
+
+  <style>
+    .v3-hero-stage {
+      background: linear-gradient(180deg, #010d14 0%, #03151e 55%, #021119 100%);
+    }
+
+    .v3-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(210, 229, 242, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(210, 229, 242, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 84% 68% at 50% 24%, #000 18%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 84% 68% at 50% 24%, #000 18%, transparent 78%);
+    }
+
+    .v3-hero-glow {
+      background:
+        radial-gradient(ellipse 68% 44% at 50% 56%, rgba(243, 114, 33, 0.19), rgba(243, 114, 33, 0.05) 46%, transparent 72%),
+        radial-gradient(ellipse 52% 28% at 50% 0%, rgba(172, 204, 213, 0.1), transparent 68%);
+    }
+
+    .v3-headline {
+      font-size: clamp(2.45rem, 3.8vw + 1rem, 4.1rem);
+      line-height: 1;
+      letter-spacing: -0.015em;
+      background: linear-gradient(180deg, #f3f9fc 18%, #bfd8e6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .v3-btn-luminous {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 226, 208, 0.45),
+        0 12px 30px -8px rgba(243, 114, 33, 0.48);
+    }
+
+    .v3-btn-luminous:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 236, 224, 0.55),
+        0 16px 38px -8px rgba(243, 114, 33, 0.62);
+    }
+
+    .v3-console-frame {
+      background: linear-gradient(180deg, rgba(16, 36, 47, 0.96) 0%, rgba(5, 21, 30, 0.98) 100%);
+      border: 1px solid rgba(210, 229, 242, 0.15);
+      box-shadow:
+        inset 0 1px 0 rgba(210, 229, 242, 0.16),
+        0 38px 90px -22px rgba(0, 0, 0, 0.85),
+        0 0 80px -26px rgba(243, 114, 33, 0.24);
+    }
+
+    .v3-console-frame::before {
+      content: '';
+      position: absolute;
+      inset: -1px 8% auto 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 182, 145, 0.65), transparent);
+      pointer-events: none;
+    }
+
+    .v3-tab-panel {
+      animation: v3PanelReveal 240ms ease-out;
+    }
+
+    @keyframes v3PanelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .v3-results-glow {
+      background: radial-gradient(ellipse 46% 62% at 22% 50%, rgba(243, 114, 33, 0.09), transparent 70%);
+    }
+
+    .v3-showcase-card {
+      background: linear-gradient(180deg, #0f2430 0%, #061720 100%);
+      border: 1px solid rgba(210, 229, 242, 0.12);
+      box-shadow:
+        inset 0 1px 0 rgba(210, 229, 242, 0.14),
+        0 24px 50px -20px rgba(0, 0, 0, 0.72);
+      transition: border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .v3-showcase-card:hover {
+      border-color: rgba(255, 182, 145, 0.38);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 182, 145, 0.32),
+        0 28px 60px -20px rgba(0, 0, 0, 0.8),
+        0 0 42px -24px rgba(243, 114, 33, 0.26);
+    }
+
+    .v3-cta-frame {
+      background: linear-gradient(135deg, #0d232e 0%, #051620 62%, #081c26 100%);
+      border: 1px solid rgba(210, 229, 242, 0.14);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 182, 145, 0.36),
+        0 30px 70px -24px rgba(0, 0, 0, 0.8);
+    }
+
+    .v3-cta-glow {
+      background: radial-gradient(circle at 86% 42%, rgba(243, 114, 33, 0.22), transparent 48%);
+    }
+  </style>
+
+  <script is:inline data-keep-offline>
+    (() => {
+      const root = document.querySelector('[data-hero-console]');
+      if (!root) return;
+      const tabs = Array.from(root.querySelectorAll('[data-hero-tab]'));
+      const panels = Array.from(root.querySelectorAll('[data-hero-panel]'));
+      const badgeEl = root.querySelector('[data-hero-badge]');
+      const activeClasses = [
+        'bg-primary-container',
+        'font-medium',
+        'text-on-primary-fixed',
+        'shadow-[inset_0_1px_0_rgba(255,226,208,0.45)]',
+      ];
+      const inactiveClasses = ['text-secondary', 'hover:bg-on-surface/5', 'hover:text-on-surface'];
+
+      const activate = (nextIndex, moveFocus) => {
+        const idx = ((nextIndex % tabs.length) + tabs.length) % tabs.length;
+        tabs.forEach((tab, i) => {
+          const isActive = i === idx;
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          tab.setAttribute('tabindex', isActive ? '0' : '-1');
+          activeClasses.forEach((cls) => tab.classList.toggle(cls, isActive));
+          inactiveClasses.forEach((cls) => tab.classList.toggle(cls, !isActive));
+        });
+        panels.forEach((panel, i) => {
+          panel.classList.toggle('hidden', i !== idx);
+          panel.classList.toggle('block', i === idx);
+        });
+        if (badgeEl && panels[idx]) {
+          badgeEl.textContent = panels[idx].getAttribute('data-badge') || '';
+        }
+        if (moveFocus) tabs[idx].focus();
+      };
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => activate(i, false));
+        tab.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            activate(i + 1, true);
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            activate(i - 1, true);
+          } else if (event.key === 'Home') {
+            event.preventDefault();
+            activate(0, true);
+          } else if (event.key === 'End') {
+            event.preventDefault();
+            activate(tabs.length - 1, true);
+          }
+        });
+      });
+    })();
+  </script>
 </Layout>

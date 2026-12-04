@@ -5,20 +5,20 @@ interface Props {
 }
 
 const PLATFORM_LINKS = [
-  { label: 'Procurement & Shortages', detail: 'Stock netting, PO pull-ins, supplier briefs', path: 'procurement/' },
-  { label: 'Tariffs & USMCA', detail: 'BOM origin rules and four-state duty refunds', path: 'tariffs/' },
-  { label: 'Scenario Studio & Climate', detail: 'Crop health, waterways, and macro shocks', path: 'scenarios/' },
-  { label: 'Integrations & Data', detail: 'ERP, EDI, GIS, market feeds, and file drops', path: 'integrations/' },
-  { label: 'Security & Trust', detail: 'Private DB per client, HIPAA-ready, zero shared AI', path: 'security-trust/' },
+  { label: 'Procurement & Shortages', detail: 'Supply coverage, order actions, supplier reviews', path: 'procurement/' },
+  { label: 'Tariffs & USMCA', detail: 'BOM origin rules and customs duty recovery', path: 'tariffs/' },
+  { label: 'Scenario Studio & Climate', detail: 'Crop health, waterways, and margin scenarios', path: 'scenarios/' },
+  { label: 'Integrations & Data', detail: 'Any ERP, spreadsheet, EDI, GIS, or API feed', path: 'integrations/' },
+  { label: 'Security & Trust', detail: 'Dedicated private database and audit controls', path: 'security-trust/' },
 ];
 
 const INDUSTRY_LINKS = [
-  { label: 'Tier 1 Automotive', detail: 'OEM EDI waterfalls, shortages, and USMCA BOMs', path: 'tier-one/' },
-  { label: 'Food, Beverage & CPG', detail: 'Crop stress, river and port risk, COGS scenarios', path: 'cpg/' },
-  { label: 'Hospitals & Health Systems', detail: 'IV fluids, injectables, and formulary backorders', path: 'hospitals/' },
-  { label: 'Pharmaceutical Supply', detail: 'API bottlenecks, fill-finish delays, cold-chain', path: 'pharma/' },
-  { label: 'Out-of-Home & Location', detail: 'Parcel GIS, traffic, vacancy heatmaps, leasing', path: 'location-intelligence/' },
-  { label: 'Investment Firms', detail: 'Diligence, portfolio exposure, policy shocks', path: 'investment-firms/' },
+  { label: 'Tier 1 Automotive', detail: 'Sales and operations planning, shortages, and duties', path: 'tier-one/' },
+  { label: 'Food, Beverage & CPG', detail: 'Crop health, waterway risk, and margin scenarios', path: 'cpg/' },
+  { label: 'Hospitals & Health Systems', detail: 'IV fluids, injectables, and formulary risk', path: 'hospitals/' },
+  { label: 'Pharmaceutical Supply', detail: 'Active ingredients, fill-finish, cold-chain', path: 'pharma/' },
+  { label: 'Billboards & Location', detail: 'Parcels, traffic, vacancy heatmaps, and leasing', path: 'location-intelligence/' },
+  { label: 'Investment Firms', detail: 'Portfolio supply exposure and policy analysis', path: 'investment-firms/' },
 ];
 
 const SITE_LINKS = [
@@ -269,7 +269,7 @@ export default function Navigation({ currentPath = '' }: Props) {
                 menuOpen ? '!hidden lg:!inline-flex' : '!hidden min-[360px]:!inline-flex'
               }`}
             >
-              Request Demo
+              Book a Demo
             </a>
             <button
               ref={menuButtonRef}
@@ -314,7 +314,7 @@ export default function Navigation({ currentPath = '' }: Props) {
               Login
             </a>
             <a href={withBase('book-a-demo/')} className="btn-primary mt-8 w-full" onClick={() => setMenuOpen(false)}>
-              Request Demo
+              Book a Demo
             </a>
           </div>
         </div>

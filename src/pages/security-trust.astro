@@ -1,69 +1,103 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const integrationsUrl = `${base}integrations/`;
+const pilotsUrl = `${base}pilots/`;
 
 const specRows = [
-  { label: 'Isolation', value: 'Dedicated private database per customer, never pooled' },
-  { label: 'AI training', value: 'Customer data never goes to public LLMs or trains shared models' },
-  { label: 'Compliance', value: 'HIPAA-ready architecture and vendor security review support' },
-  { label: 'Permissions', value: 'Role- and department-scoped access for views, uploads, and exports' },
-  { label: 'Auditability', value: 'Source row links on every output plus live-formula Excel exports' },
+  {
+    label: 'Isolation',
+    value: 'Dedicated private database per customer, never pooled with other accounts',
+  },
+  {
+    label: 'Deterministic math',
+    value: 'Supply, cost, and origin calculations use deterministic rules, not generative AI',
+  },
+  {
+    label: 'Optional AI',
+    value: 'Runs through enterprise API agreements, reviewed with your security team before activation',
+  },
+  {
+    label: 'Encryption',
+    value: 'Encrypted in transit and at rest',
+  },
+  {
+    label: 'Access control',
+    value: 'Role- and department-scoped permissions across views, uploads, and exports',
+  },
+  {
+    label: 'Compliance',
+    value: 'HIPAA-ready deployment options and direct vendor security review support',
+  },
 ];
 
 const securityFaqs = [
   {
-    question: 'Does our data touch public LLMs or train shared models?',
+    question: 'Do you use AI on our data?',
     answer:
-      'No. Your data stays in your private database and never goes to public LLMs or shared training sets.',
+      'Supply, cost, and origin calculations use deterministic rules, not generative AI. AI assistance is optional; when enabled it runs through enterprise API agreements, and we review the exact setup with your security team before it is switched on.',
   },
   {
-    question: 'Do we need an ERP migration or full database access?',
+    question: 'Do we need an ERP migration or direct database access to begin?',
     answer:
-      'No. Ceres reads only scoped exports or read-only tables above your existing stack.',
+      'No. Ceres operates alongside any ERP system or Excel spreadsheet, reading only scoped exports or read-only connections approved by your IT team.',
   },
   {
-    question: 'How do teams audit AI outputs and math?',
+    question: 'How do finance, trade, and operations teams audit every number?',
     answer:
-      'Every forecast, shortage flag, and risk score links to its source rows and external signals, with live-formula Excel exports.',
+      'Every shortage alert, supplier total, origin verdict, and duty calculation links directly to its underlying source rows and exports to Excel with live formulas.',
   },
   {
-    question: 'Can we call Ceres through a private API?',
+    question: 'Can we connect Ceres through a private API or existing data warehouse?',
     answer:
-      'Yes. Outputs run in the Ceres console, export to Excel, or sync through authenticated API endpoints.',
+      'Yes. Teams can work in the Ceres console, download live-formula Excel workbooks, or exchange records through authenticated REST APIs, SFTP, or read-only SQL connections.',
   },
   {
-    question: 'Are you ready for healthcare and enterprise reviews?',
+    question: 'Do you support HIPAA deployments and enterprise security reviews?',
     answer:
-      'Yes. Ceres supports HIPAA deployments and joins your team on security reviews and questionnaires.',
+      'Yes. Ceres offers HIPAA-ready deployment options and works directly with your security, legal, and IT teams on architecture reviews and vendor questionnaires.',
   },
 ];
 ---
 
 <Layout
-  title="Security & Trust for Enterprise AI | Ceres"
-  description="Dedicated private databases, zero cross-client AI training, HIPAA-ready architecture, and fully auditable outputs for enterprise teams."
+  title="Security & Trust | Enterprise Data Isolation & Audit Controls | Ceres"
+  description="Dedicated private database per customer, encrypted transit and storage, role-based access, deterministic calculations with full audit trail, and HIPAA-ready deployment options."
 >
   <main id="main">
+    <!-- Band 1: v3 Hero Stage with Security Profile Panel -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
 
-    <!-- Editorial 2-column hero with elevated technical spec sheet -->
-    <section class="section section-hero">
-      <div class="mx-auto max-w-7xl">
+      <div class="relative mx-auto max-w-7xl">
         <div class="grid items-start gap-12 lg:grid-cols-12">
           <div class="lg:col-span-6">
             <p class="section-label">Security &amp; Trust</p>
-            <h1 class="mb-5">Your data stays private. Every output is auditable.</h1>
+            <h1 class="v3-headline mb-5">Dedicated private isolation. Fully auditable calculations.</h1>
             <p class="lead mb-8">
-              Ceres joins internal records with external signals inside private environments for manufacturing, healthcare, and finance.
+              Each customer runs on a dedicated private database with role-based access, encryption, and a full audit trail.
             </p>
-            <a href={demoUrl} class="btn-primary">Book a security review</a>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+              <a href={demoUrl} class="btn-primary v3-btn-luminous">
+                <span>Book a Demo</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href={integrationsUrl} class="btn-tertiary">Explore integrations &rarr;</a>
+            </div>
           </div>
 
-          <div class="rounded-sm border-t-2 border-t-primary bg-surface-container/75 px-6 py-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08),0_20px_44px_-12px_rgba(0,0,0,0.55)] lg:col-span-6">
+          <div class="v3-console-frame relative rounded-sm px-6 py-2 lg:col-span-6">
+            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
+              <span class="font-mono text-label uppercase text-outline">Enterprise security profile</span>
+              <span class="tag shrink-0 whitespace-nowrap">Single-tenant</span>
+            </div>
             <dl class="divide-y divide-on-surface/10">
               {specRows.map(({ label, value }) => (
-                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
                   <dt class="font-mono text-label uppercase text-primary sm:col-span-4">{label}</dt>
                   <dd class="text-sm text-on-surface sm:col-span-8">{value}</dd>
                 </div>
@@ -74,43 +108,49 @@ const securityFaqs = [
       </div>
     </section>
 
-    <!-- Architecture boundary schematic -->
-    <section class="section bg-surface-container-lowest">
+    <!-- Band 2: Enterprise Client Marks Strip -->
+    <ClientMarks showLink={true} />
+
+    <!-- Band 3: Architecture Boundary Schematic -->
+    <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2 class="mb-4">Isolated above your existing stack.</h2>
+            <h2 class="mb-4">Isolated above your existing systems.</h2>
             <p class="text-on-surface-variant">
-              Ceres copies only required records into a dedicated database. Core systems stay untouched.
+              Ceres loads only the records required for your workflows into a dedicated private database. Your core ERP and internal databases stay untouched.
             </p>
+            <div class="mt-6">
+              <a href={pilotsUrl} class="btn-tertiary text-sm">See how pilots and security reviews work &rarr;</a>
+            </div>
           </div>
 
           <div class="lg:col-span-8">
-            <div class="overflow-hidden rounded-sm bg-surface ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
+            <div class="v3-console-frame relative overflow-hidden rounded-sm">
               <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
                 <div class="p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Your Stack</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">ERP &amp; storage</h3>
+                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Your Systems</span>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">ERP, spreadsheets &amp; storage</h3>
                   <p class="text-sm text-on-surface-variant">
-                    Scoped SAP extracts, SQL reads, or file drops. No core migration.
+                    Connects to any ERP system, Excel spreadsheet, SQL database, or secure file transfer. No core system migration.
                   </p>
                 </div>
                 <div class="border-t-2 border-t-primary bg-surface-container p-6">
                   <span class="mb-2.5 block font-mono text-label uppercase text-primary">02 · Private Tenant</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Isolated database &amp; engine</h3>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Dedicated database &amp; rules engine</h3>
                   <p class="text-sm text-on-surface-variant">
-                    Private database, role-scoped access, and vetted external signals merged in place.
+                    Single-tenant private database, encrypted transit and storage, role-based access, and deterministic calculations.
                   </p>
                 </div>
                 <div class="p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Verified Outputs</span>
+                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Auditable Outputs</span>
                   <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Console, Excel &amp; API</h3>
                   <p class="text-sm text-on-surface-variant">
-                    Source-traced views, live-formula Excel files, or private API sync.
+                    Source-linked views, live-formula Excel workbooks, or authenticated API sync back to internal teams.
                   </p>
                 </div>
               </div>
-              <div class="flex items-center gap-3 border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-primary">
+              <div class="flex items-center gap-3 border-t border-on-surface/10 bg-[#020f17] px-6 py-3.5 font-mono text-xs text-primary">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"
@@ -124,7 +164,7 @@ const securityFaqs = [
                     stroke-linecap="square"
                   />
                 </svg>
-                <span>HARD BOUNDARY: ZERO DATA SENT TO PUBLIC LLM CLOUDS OR SHARED TRAINING SETS</span>
+                <span>DEDICATED PRIVATE DATABASE PER CUSTOMER · DETERMINISTIC CALCULATIONS WITH FULL AUDIT TRAIL</span>
               </div>
             </div>
           </div>
@@ -132,7 +172,70 @@ const securityFaqs = [
       </div>
     </section>
 
-    <!-- Single-column editorial Q&A ledger -->
+    <!-- Band 4: Clear Boundary Between Deterministic Math and Optional AI -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Clear controls for math, documents, and AI governance.</h2>
+          <p class="lead">
+            Enterprise buyers expect clear answers on how numbers are calculated and how documents are handled. Ceres separates deterministic calculations from optional AI assistance.
+          </p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          <article class="v3-showcase-card rounded-sm p-6 sm:p-8">
+            <span class="mb-3 block font-mono text-label uppercase text-primary">Core Operational Math</span>
+            <h3 class="mb-3 normal-case tracking-normal text-on-surface">
+              Deterministic calculations for financial, supply, and origin logic
+            </h3>
+            <p class="mb-5 text-sm text-on-surface-variant">
+              Supply coverage, purchase order recommendations, supplier spend totals, USMCA origin qualification, and duty recovery run on deterministic rules rather than generative AI.
+            </p>
+            <ul class="space-y-2.5 text-sm text-on-surface">
+              <li class="flex items-start gap-2.5">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-3.5 w-3.5 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Every figure traces directly to its source rows and business rule</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-3.5 w-3.5 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Exports to Excel with live formulas for independent finance and audit review</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="v3-showcase-card rounded-sm p-6 sm:p-8">
+            <span class="mb-3 block font-mono text-label uppercase text-primary">Optional AI Assistance</span>
+            <h3 class="mb-3 normal-case tracking-normal text-on-surface">
+              Enterprise API agreements reviewed with your security team first
+            </h3>
+            <p class="mb-5 text-sm text-on-surface-variant">
+              AI assistance for unstructured supplier PDFs, contract parsing, or note classification is optional. When enabled, it runs through enterprise API agreements reviewed with your security team before activation.
+            </p>
+            <ul class="space-y-2.5 text-sm text-on-surface">
+              <li class="flex items-start gap-2.5">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-3.5 w-3.5 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Your IT team decides whether optional AI assistance is enabled</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-3.5 w-3.5 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Full architecture review and vendor security documentation shared before go-live</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Plain Answers for IT and Security Teams -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
@@ -149,16 +252,24 @@ const securityFaqs = [
       </div>
     </section>
 
-    <!-- Asymmetric editorial closing CTA -->
-    <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
-      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-        <div class="max-w-2xl">
-          <h2 class="mb-4">Need a technical security walkthrough?</h2>
-          <p class="lead">We walk through isolation, architecture, and questionnaires directly with your engineers.</p>
+    <!-- Band 6: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product demo on sample data and real deployment results, plus a security architecture walkthrough with our engineers.
+            </p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
-        <a href={demoUrl} class="btn-primary shrink-0">Book a security review</a>
       </div>
     </section>
-
   </main>
 </Layout>

@@ -6,7 +6,7 @@ const COLUMNS = [
       { label: 'Food, Beverage & CPG', path: 'cpg/' },
       { label: 'Hospitals & Health Systems', path: 'hospitals/' },
       { label: 'Pharmaceutical Supply', path: 'pharma/' },
-      { label: 'Out-of-Home & Location', path: 'location-intelligence/' },
+      { label: 'Billboards & Location', path: 'location-intelligence/' },
       { label: 'Investment Firms', path: 'investment-firms/' },
     ],
   },
@@ -47,9 +47,9 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:grid-cols-12">
           {/* Brand */}
           <div className="col-span-2 flex flex-col items-start gap-5 md:col-span-4 lg:col-span-5">
-            <img alt="Ceres Technology" className="h-10 w-auto" width="179" height="70" loading="lazy" src={`${baseUrl}images/logo.png`} />
+            <img alt="Ceres Technology" className="h-10 w-auto" width="179" height="70" decoding="async" src={`${baseUrl}images/logo.png`} />
             <p className="max-w-xs text-[0.9375rem] text-secondary">
-              External-signal decision intelligence for supply chains, trade, and physical operations.
+              Configurable operations and planning platform for manufacturing, supply chain, trade, and physical operations.
             </p>
             <a className={`${linkClass} group inline-flex min-h-[2.75rem] items-center gap-3`} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
               <span className="flex h-9 w-9 items-center justify-center bg-surface-container-high transition-colors group-hover:bg-primary-container">
