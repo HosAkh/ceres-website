@@ -8,22 +8,22 @@ const proofPrinciples = [
   {
     label: 'Benchmark first',
     detail:
-      'Compare Ceres side by side against your current spreadsheets, ERP dates, and map layers on one supplier group, tariff workbook, commodity, or market corridor before expanding.',
+      'Compare Ceres against your spreadsheets, ERP dates, and map layers on one workflow before expanding.',
   },
   {
     label: 'Live-formula Excel',
     detail:
-      'Export working Excel workbooks with intact formulas so buyers, trade leads, and finance verify every balance and total cell by cell.',
+      'Export live-formula Excel workbooks so buyers, trade leads, and finance audit every total cell by cell.',
   },
   {
     label: 'Customer forecast bias',
     detail:
-      'Accounts for over-forecasting and under-forecasting OEM release patterns instead of treating raw portal schedules as clean demand.',
+      'Adjusts for over- and under-forecasting OEM release patterns instead of trusting raw portal schedules.',
   },
   {
     label: 'Zero black-box claims',
     detail:
-      'Every shortage flag, PO move, origin verdict, risk driver, and site check traces straight back to its underlying source rows, supplier records, or GIS parcels.',
+      'Every shortage flag, PO move, origin verdict, and site check traces straight to source rows or GIS parcels.',
   },
 ];
 
@@ -42,15 +42,15 @@ const visualCases = [
     caption: 'Weekly demand, supply, and balance curve paired with the recommended PO pull-in action.',
     captionTag: 'Anonymized Tier 1 view',
     problem:
-      'Buyers spent multiple days every week stitching SAP demand snapshots, EDI customer releases, and supplier backlog sheets across separate tabs. Received shipments got counted twice as incoming stock, and red spreadsheet cells gave no concrete next move.',
+      'Buyers spent days stitching SAP snapshots, EDI releases, and supplier backlogs across tabs. Received shipments double-counted as incoming stock, and red cells gave no next move.',
     connected:
-      'SAP MRP demand, finished-goods stock, MB51 goods receipts, EDI customer schedules, and multi-tab distributor and chipmaker backlog files.',
+      'SAP MRP demand, finished-goods stock, MB51 receipts, EDI schedules, and distributor and chipmaker backlogs.',
     changed:
-      'Buyers open one live weekly shortage view that nets finished-goods stock first, separates open, in-transit, overdue, and received orders, and names the exact PO pull-in, new order, volume adjustment, or ship-date confirmation.',
+      'One weekly shortage view nets finished goods first, separates open, in-transit, overdue, and received orders, and names the exact PO pull-in, new order, or ship-date check.',
     proof: [
-      'Places Ceres calculated shortage weeks directly beside your ERP dates',
+      'Places calculated shortage weeks directly beside your ERP dates',
       'Exports live-formula Excel workbooks buyers audit cell by cell',
-      'Keeps versioned strategy cards, priorities, and buyer notes intact across uploads',
+      'Keeps versioned strategy cards, priorities, and notes across uploads',
     ],
   },
   {
@@ -67,15 +67,15 @@ const visualCases = [
     caption: 'Printable supplier brief with verified spend, cost-down totals, and linked manufacturers.',
     captionTag: 'Anonymized vendor brief',
     problem:
-      'Preparing for a quarterly vendor review meant pulling ERP purchasing reports, cost-down trackers, currency sheets, and distributor mappings by hand. Summary tabs often disagreed with raw transaction rows.',
+      'Quarterly vendor reviews meant pulling ERP reports, cost-down sheets, FX tables, and distributor maps by hand. Summary tabs often clashed with raw rows.',
     connected:
-      'ERP purchasing history, annual budget exchange rates, cost-down workbooks, distributor-to-manufacturer tables, raw material feeds, and shared buyer notes.',
+      'ERP purchasing history, budget FX rates, cost-down sheets, distributor-to-manufacturer maps, commodity feeds, and buyer notes.',
     changed:
-      'Each vendor has one live, printable brief with verified spend, budget variance, cost-down dollars and percentages, 12-month exchange rate movement against budget, and linked underlying manufacturers.',
+      'Each vendor gets one printable brief with verified spend, budget variance, cost-down totals, 12-month FX vs. budget, and linked manufacturers.',
     proof: [
-      'Recalculates raw transaction rows against Excel summary sheets to flag mismatches',
+      'Reconciles raw transaction rows against Excel summaries to flag mismatches',
       'Links distributors back to underlying manufacturers, plants, and materials',
-      'Pairs daily commodity price alerts with shared team negotiation notes',
+      'Pairs daily commodity price alerts with shared negotiation notes',
     ],
   },
 ];
@@ -89,32 +89,32 @@ const structuredCases = [
     href: `${base}tariffs/`,
     linkLabel: 'Explore Tariffs & USMCA',
     problem:
-      'Origin checks stalled across SAP bills of materials and vendor PDFs. On the refund side, the same customs entry often appeared in both a Post Summary Correction and a protest file, distorting totals and delaying customer allocations.',
+      'Origin checks stalled across SAP BOMs and vendor PDFs. On refunds, duplicate entries across Post Summary Corrections and protests distorted totals and delayed allocations.',
     connected:
-      'SAP bills of materials, saved HTS tariff-shift and regional value content rules, annual supplier USMCA solicitation workbooks, CBP entry records, and broker PSC, Protest, and CAPE files.',
+      'SAP BOMs, saved HTS tariff-shift and RVC rules, supplier USMCA sheets, CBP entries, and PSC, Protest, and CAPE files.',
     panelTitle: 'What changed on screen',
     panelTag: 'Four-state recovery',
     shifts: [
       {
         label: 'Repeatable origin verdicts',
         detail:
-          'Applies saved HTS tariff-shift and RVC rules directly to uploaded SAP BOMs and flags missing annual supplier certificates.',
+          'Applies saved HTS tariff-shift and RVC rules to SAP BOMs and flags missing supplier certificates.',
       },
       {
         label: 'Four-state refund tracking',
         detail:
-          'Separates every customs entry into booked unclaimed, claimed awaiting refund, recovered in suspense, or recovered allocated without overlap.',
+          'Tracks every entry across booked unclaimed, claimed, recovered in suspense, and recovered allocated without overlap.',
       },
       {
         label: 'Rule-to-rule comparison',
         detail:
-          'Tests existing workbook allocation rules beside proposed customer rules and flags cleared PSC amounts while a related protest stays open.',
+          'Compares existing and proposed allocation rules and flags cleared PSC amounts while protests stay open.',
       },
     ],
     proof: [
-      'Logs every SKU origin verdict alongside its BOM cost shares and saved HTS rule',
-      'Traces every recovered dollar back to customs entry number and filing channel',
-      'Exports finance reconciliation workbooks with live Excel formulas for sign-off',
+      'Logs every SKU origin verdict with BOM shares and HTS rule',
+      'Traces every recovered dollar to entry number and filing channel',
+      'Exports live-formula finance reconciliation workbooks for sign-off',
     ],
   },
   {
@@ -125,32 +125,32 @@ const structuredCases = [
     href: `${base}scenarios/`,
     linkLabel: 'Explore Scenario Studio',
     problem:
-      'Static headline weather updates and generic crop summaries could not show how compounding local events, such as a spring frost during flowering followed by a dry spell, affected contracted supply across multiple sourcing regions.',
+      'Headline weather and crop summaries could not show how compounding events, like spring frost followed by drought, hit contracted supply across sourcing regions.',
     connected:
-      'Internal sourcing regions, purchase orders, inventory positions, stage-specific weather and waterway monitors, USDA releases, and subscribed industry crop reports.',
+      'Sourcing regions, purchase orders, inventory, stage-specific weather and waterway monitors, USDA releases, and crop reports.',
     panelTitle: 'What changed on screen',
     panelTag: 'Observed, replay & 2030',
     shifts: [
       {
         label: 'Regional driver attribution',
         detail:
-          'Separates cultivated area, yield, and weather drivers by crop stage instead of collapsing everything into one headline average.',
+          'Separates cultivated area, yield, and weather drivers by crop stage instead of one headline average.',
       },
       {
         label: 'Observed, replay, and 2030',
         detail:
-          'Compares observed season conditions, historical shock replays, seasonal climate outlooks, and IPCC pathways through 2030 on the same footprint.',
+          'Compares observed conditions, past shock replays, seasonal outlooks, and IPCC pathways through 2030.',
       },
       {
         label: 'Category and leadership views',
         detail:
-          'Pairs regional drill-downs for category buyers with condensed supply-gap and origin-shift summaries for leadership reviews.',
+          'Pairs regional drill-downs for buyers with supply-gap and origin-shift summaries for leadership.',
       },
     ],
     proof: [
-      'Attributes every projected supply and price shift to its specific region and physical driver',
-      'Combines public monitors, subscribed crop reports, and team assumptions with source labels',
-      'Links scenario outputs straight to open purchase orders and inventory buffers',
+      'Attributes every supply and price shift to region and driver',
+      'Tags public monitors, crop reports, and team assumptions by source',
+      'Links scenario outputs straight to open POs and inventory buffers',
     ],
   },
   {
@@ -161,32 +161,32 @@ const structuredCases = [
     href: `${base}location-intelligence/`,
     linkLabel: 'Explore Location Intelligence',
     problem:
-      'Sales, real estate, and operations teams split billboard inventory, county parcel records, highway traffic counts, and proof-of-performance logs across disconnected GIS tools and spreadsheets. Checking spacing regulations, spotting corridor vacancy, or prospecting nearby businesses took days of manual lookup.',
+      'Sales, real estate, and ops split billboard inventory, parcels, traffic counts, and proof-of-performance across separate GIS tools and sheets. Checking spacing or corridor vacancy took days.',
     connected:
-      'County parcel boundaries and billboard GIS overlays, face vacancy heatmaps, highway corridor traffic and collision monitors, territory business registries, and leasing and POP verification logs.',
+      'County parcels, billboard GIS layers, vacancy heatmaps, highway traffic and collision feeds, business registries, and POP logs.',
     panelTitle: 'What changed on screen',
     panelTag: 'Parcel to POP',
     shifts: [
       {
         label: 'Parcel and billboard GIS overlays',
         detail:
-          'Combines parcel boundaries, structure coordinates, spacing buffers, and vacancy heatmaps on one interactive territory map.',
+          'Combines parcel boundaries, coordinates, spacing buffers, and vacancy heatmaps on one interactive territory map.',
       },
       {
         label: 'Corridor traffic and collisions',
         detail:
-          'Overlays highway traffic counts and collision monitors beside active and open faces to quantify corridor exposure and site risk.',
+          'Overlays highway traffic counts and collisions beside open faces to quantify corridor exposure.',
       },
       {
         label: 'Prospecting and POP verification',
         detail:
-          'Matches open faces to nearby territory business prospects and tracks leasing milestones and proof-of-performance verification in one workspace.',
+          'Matches open faces to nearby business prospects and tracks leasing and POP verification together.',
       },
     ],
     proof: [
-      'Checks distance and regulatory spacing rules directly against live parcel and billboard geometry',
-      'Traces corridor traffic counts, collision records, and face vacancy to dated source feeds',
-      'Connects every face from territory prospecting through leasing and POP verification',
+      'Checks spacing rules directly against live parcel and billboard geometry',
+      'Traces traffic counts, collisions, and vacancy to dated source feeds',
+      'Connects each face from prospecting through leasing and POP verification',
     ],
   },
 ];
@@ -194,33 +194,33 @@ const structuredCases = [
 const benchmarks = [
   {
     workflow: 'Shortage & backlog control',
-    baseline: 'ERP shortage dates, buyer spreadsheets, and prior manual backlog reconciliations',
+    baseline: 'ERP shortage dates, buyer sheets, prior backlog reconciliations',
     verification:
-      'Compare calculated shortage weeks next to ERP dates, confirm double-counted receipts are removed, and audit every formula in exported Excel.',
+      'Compare calculated shortage weeks beside ERP dates, confirm zero double-counted receipts, and audit exported Excel formulas.',
   },
   {
     workflow: 'Supplier spend & cost-downs',
-    baseline: 'Raw ERP purchasing extracts, cost-down summary tabs, and annual budget FX tables',
+    baseline: 'Raw ERP purchasing extracts, cost-down tabs, budget FX tables',
     verification:
-      'Inspect flagged mismatches between raw rows and summary sheets, confirm distributor-to-manufacturer links, and verify FX variance against budget.',
+      'Inspect row-vs-summary mismatches, confirm distributor-to-manufacturer links, and verify FX variance against budget.',
   },
   {
     workflow: 'USMCA origin & tariff refunds',
-    baseline: 'SAP BOM cost sheets, broker PSC and protest workbooks, and finance allocation files',
+    baseline: 'SAP BOM cost sheets, broker PSC/protest workbooks, finance files',
     verification:
-      'Review saved HTS and RVC verdicts per SKU, confirm zero duplicate claims across states, and compare workbook rules against proposed rules.',
+      'Review saved HTS and RVC verdicts per SKU, confirm zero duplicate claims, and compare allocation rules.',
   },
   {
     workflow: 'Commodity & climate scenarios',
-    baseline: 'Historical disruption seasons, subscribed crop reports, and regional sourcing plans',
+    baseline: 'Past disruption seasons, crop reports, regional sourcing plans',
     verification:
-      'Replay past frost, drought, or low-water events against your current footprint and trace every projected gap back to its region and driver.',
+      'Replay frost, drought, or low-water shocks on your footprint and trace gaps to each driver.',
   },
   {
     workflow: 'Location & out-of-home intelligence',
     baseline: 'Parcel maps, traffic feeds, and vacancy layers',
     verification:
-      'Verify distance/regulatory checks, corridor traffic counts, and face vacancy side by side.',
+      'Verify distance and regulatory checks, corridor traffic counts, and face vacancy side by side.',
   },
 ];
 ---
@@ -240,7 +240,7 @@ const benchmarks = [
               Verified workflows across manufacturing, procurement, trade, commodities, and location operations.
             </h1>
             <p class="lead mb-8">
-              Teams do not buy on slide decks. Every evaluation starts side by side against your current spreadsheets, ERP dates, broker files, or GIS parcel layers so operators and finance inspect every calculation before expanding.
+              Teams do not buy on slide decks. Every evaluation runs side by side against your spreadsheets, ERP dates, broker files, or GIS layers so teams inspect every calculation first.
             </p>
             <a href={demoUrl} class="btn-primary">See it on your own files</a>
           </div>
@@ -278,7 +278,7 @@ const benchmarks = [
         <div class="section-head">
           <h2>Five operational workflows across production deployments and live modules.</h2>
           <p class="lead">
-            Client details and part numbers stay private. Each workflow is labeled In Production for active customer deployments or Live Module for live scenario builds, showing what connects, what changes on screen, and how teams audit every output.
+            Client names and part numbers stay private. Each workflow is labeled In Production or Live Module, showing what connects, what changes, and how teams audit outputs.
           </p>
         </div>
 
@@ -513,7 +513,7 @@ const benchmarks = [
         <div class="section-head">
           <h2>How we benchmark side by side.</h2>
           <p class="lead">
-            Every evaluation runs on your historical and active files so buyers and finance compare Ceres directly against your existing baseline before expanding.
+            Every evaluation runs on your files so buyers and finance compare Ceres directly against your baseline before expanding.
           </p>
         </div>
 
@@ -526,7 +526,7 @@ const benchmarks = [
           {benchmarks.map(({ workflow, baseline, verification }) => (
             <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{workflow}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-4">{baseline}</p>
+              <p class="text-sm text-secondary lg:col-span-4">{baseline}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-5">{verification}</p>
             </div>
           ))}
@@ -540,7 +540,7 @@ const benchmarks = [
         <div class="max-w-2xl">
           <h2 class="mb-4">Run a side-by-side test on your own files.</h2>
           <p class="lead">
-            Bring one ERP export, supplier workbook, SAP bill of materials, priority commodity, or parcel layer and inspect every calculation with your team in 20 minutes.
+            Bring one ERP export, supplier workbook, SAP BOM, commodity, or parcel layer and inspect every calculation in 20 minutes.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">Book a side-by-side test</a>

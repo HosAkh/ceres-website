@@ -9,17 +9,17 @@ const contrasts = [
   {
     before: 'API and excipient bottlenecks stay hidden until orders slip',
     after:
-      'Single-source active ingredients, sterile fill-finish capacity limits, and primary packaging resin delays rarely appear in ERP delivery dates before allocations tighten. Ceres ties upstream facility, recall, and raw material signals directly to affected NDCs and open purchase orders.',
+      'Single-source APIs, sterile fill-finish limits, and resin delays rarely appear in ERP dates before allocations tighten. Ceres ties facility, recall, and raw material signals straight to NDCs and open POs.',
   },
   {
     before: 'Generic alerts give buyers no severity or recovery window',
     after:
-      'A flat red flag puts every SKU into the same fire drill. Ceres scores disruption probability across short, moderate, and severe delay tiers, tracks allocation percentages, and follows supplier release schedules for clear recovery signs.',
+      'Flat red flags treat every SKU as the same fire drill. Ceres scores short, moderate, and severe delay tiers, tracks allocation shares, and monitors release schedules for recovery signs.',
   },
   {
     before: 'Tariff, currency, and cold-chain risks live in separate files',
     after:
-      'Country-of-origin shifts, HTS duty changes, currency moves against annual budget rates, and cold-chain carrier constraints hit both landed cost and patient continuity. Ceres layers every external signal onto your supplier and formulary records in one place.',
+      'Origin shifts, HTS duties, currency swings against budget, and cold-chain delays hit landed cost and patient continuity. Ceres layers every external signal onto supplier and formulary records.',
   },
 ];
 
@@ -30,11 +30,11 @@ const capabilities = [
     width: 1600,
     height: 783,
     alt: 'Ceres exchange rate comparison against annual budget rate alongside daily raw material price watch and shared supplier negotiation notes',
-    text: 'Track raw material and packaging feedstock price swings alongside foreign exchange movement against your fixed annual budget rates. Pair market feeds with shared buyer negotiation notes inside the same vendor brief before contract renewals or spot purchases.',
+    text: 'Track raw material and packaging prices alongside FX moves against fixed annual budget rates. Keep shared buyer negotiation notes inside the same vendor brief before renewals or spot buys.',
     points: [
-      'Monitors API, excipient, and packaging input prices with saved threshold alerts',
-      'Compares 12-month exchange rate movement against fixed annual budget rates',
-      'Keeps shared buyer negotiation notes ready for supplier reviews and renewals',
+      'Monitors API, excipient, and packaging prices with threshold alerts',
+      'Compares 12-month FX movement against fixed annual budget rates',
+      'Keeps shared buyer negotiation notes ready for supplier reviews',
     ],
   },
   {
@@ -43,11 +43,11 @@ const capabilities = [
     width: 1600,
     height: 800,
     alt: 'Ceres external risk signal overlay showing trade policy uncertainty spikes aligned with two-month lagged forecast error',
-    text: 'Layer trade policy uncertainty, country-of-origin tariff shifts, port congestion, severe weather, and regulatory filings directly onto your active purchase orders. Catch external spikes weeks ahead so planners adjust buffers before forecast reliability breaks down.',
+    text: 'Layer trade policy, tariff shifts, port delays, weather, and filings onto active purchase orders. Catch external spikes weeks early so planners adjust buffers before forecasts break.',
     points: [
-      'Detects spikes in trade policy uncertainty linked to downstream forecast errors',
-      'Maps HTS codes and country-of-origin exposure across upstream APIs and finished SKUs',
-      'Surfaces the exact external signal behind every raised supplier or SKU risk flag',
+      'Detects trade policy spikes linked to downstream forecast errors',
+      'Maps HTS codes and origin exposure across APIs and SKUs',
+      'Names the exact external signal behind every risk flag',
     ],
   },
 ];
@@ -57,50 +57,50 @@ const workflows = [
     workflow: 'Shortage and recovery monitoring',
     records: 'NDC allocations, sterile fill-finish capacity, packaging resin, carrier feeds',
     output:
-      'Live status by product code and NDC with shortage drivers, next scheduled release dates, and estimated national recovery windows.',
+      'Live NDC status with shortage drivers, release dates, and national recovery windows.',
   },
   {
     workflow: 'Supplier delay and severity scoring',
-    records: 'ERP purchase order history, facility incidents, public filings, recalls',
+    records: 'ERP PO history, facility incidents, public filings, recalls',
     output:
-      'Disruption probability and short, moderate, or severe delay tiers for every supplier and SKU pair, with the underlying signal named.',
+      'Disruption probability and delay severity tiers per supplier and SKU, citing the underlying signal.',
   },
   {
     workflow: 'API pricing and contract exposure',
-    records: 'Raw material indices, excipient markets, FX vs. annual budget rates',
+    records: 'Raw material indices, excipient markets, FX vs. annual budget',
     output:
-      'Early warnings on active purchase orders under input cost pressure, paired with shared negotiation notes for supplier reviews.',
+      'Early alerts on POs under input cost pressure, paired with shared negotiation notes.',
   },
   {
     workflow: 'HTS, origin, and cold-chain risk',
-    records: 'Country-of-origin BOMs, HTS schedules, trade policy spikes, cold-chain lanes',
+    records: 'Country-of-origin BOMs, HTS schedules, policy spikes, cold-chain lanes',
     output:
-      'Visibility into tariff-exposed ingredients and temperature-controlled lane constraints before stock reaches critical safety levels.',
+      'Visibility into tariff-exposed ingredients and cold-chain constraints before safety stock drops.',
   },
 ];
 
 const connectedLinks = [
   {
     label: 'Tariffs & origin',
-    detail: 'Qualify HTS rules, track country-of-origin BOMs, and reconcile trade duties.',
+    detail: 'Qualify HTS rules, track origin BOMs, and reconcile duties.',
     href: `${base}tariffs/`,
     cta: 'Explore Tariffs',
   },
   {
     label: 'ERP & file integrations',
-    detail: 'Start from existing SAP, Oracle, EDI, or Excel exports with zero ERP rewrite.',
+    detail: 'Start from SAP, Oracle, EDI, or Excel exports with no ERP rewrite.',
     href: `${base}integrations/`,
     cta: 'View Integrations',
   },
   {
     label: 'Security & trust',
-    detail: 'Dedicated tenant databases, role-scoped access, and zero data sent to public LLMs.',
+    detail: 'Dedicated tenant databases, role-scoped access, and zero public LLM sharing.',
     href: `${base}security-trust/`,
     cta: 'Read Security & Trust',
   },
   {
     label: 'Structured pilots',
-    detail: 'Validate Ceres side by side on one therapy class or supplier group before scaling.',
+    detail: 'Validate Ceres side by side on one therapy class before scaling.',
     href: pilotsUrl,
     cta: 'See How Pilots Work',
   },
@@ -120,7 +120,7 @@ const connectedLinks = [
             <p class="section-label">Pharmaceutical Supply Chain</p>
             <h1 class="mb-5">Catch pharmaceutical supply disruptions before your ERP flags a shortage.</h1>
             <p class="lead mb-8">
-              Ceres links active pharmaceutical ingredient sourcing, formulary NDC records, supplier allocations, and external risk signals so your team sees shortages, pricing shifts, and trade exposure weeks earlier.
+              Ceres links API sourcing, NDC records, supplier allocations, and external signals so teams spot shortages, price shifts, and trade risk weeks earlier.
             </p>
             <a href={demoUrl} class="btn-primary">See it on your own files</a>
           </div>
@@ -230,7 +230,7 @@ const connectedLinks = [
             {workflows.map(({ workflow, records, output }) => (
               <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
                 <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{workflow}</h3>
-                <p class="font-mono text-xs text-primary lg:col-span-4">{records}</p>
+                <p class="text-sm text-secondary lg:col-span-4">{records}</p>
                 <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
               </div>
             ))}
@@ -241,7 +241,7 @@ const connectedLinks = [
           <div class="lg:col-span-5">
             <h2 class="mb-4">Explainable risk flags, isolated inside your own environment.</h2>
             <p class="text-on-surface-variant">
-              Every delay score, allocation shift, and input cost alert cites the internal order line and external signal that triggered it. Decisions export cleanly back to your ERP or live-formula Excel workbooks so supply planners never rely on a black box.
+              Every delay score, allocation shift, and cost alert cites the order line and signal behind it. Export cleanly to your ERP or live-formula Excel with zero black boxes.
             </p>
           </div>
           <div class="lg:col-span-7">
@@ -268,7 +268,7 @@ const connectedLinks = [
         <div class="max-w-2xl">
           <h2 class="mb-4">Test Ceres on one critical SKU family or API supplier group.</h2>
           <p class="lead">
-            20 minutes on your own purchase orders, NDC allocations, and supplier sheets shows your team which disruptions are forming upstream.
+            20 minutes on your purchase orders, NDC allocations, and supplier sheets shows which disruptions are forming upstream.
           </p>
         </div>
         <div class="flex shrink-0 flex-wrap items-center gap-6">

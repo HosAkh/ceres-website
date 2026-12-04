@@ -9,19 +9,19 @@ const heroPhases = [
     phase: 'Phase 01 · Days to live',
     name: 'File-drop pilot',
     detail:
-      'Upload existing ERP exports, EDI files, or supplier sheets for one workflow. Forward-deployed engineers map layouts and benchmark results side by side.',
+      'Upload existing ERP exports, EDI files, or supplier sheets for one workflow. Forward-deployed engineers map layouts and benchmark side by side.',
   },
   {
     phase: 'Phase 02 · Automated sync',
     name: 'Live workspace & department expansion',
     detail:
-      'Carry your exact Phase 1 model into daily cycles, connect automated SAP, warehouse, or API feeds, and onboard adjacent teams.',
+      'Carry your Phase 1 model into daily cycles, automate SAP, warehouse, or API feeds, and onboard adjacent teams.',
   },
   {
     phase: 'Phase 03 · Cross-enterprise',
     name: 'Shared operating layer',
     detail:
-      'Scale across plants, regions, and planning, procurement, sales, and finance teams on one reconciled data layer with role-based access.',
+      'Scale across plants, regions, and planning, procurement, sales, and finance on one reconciled layer with role-based access.',
   },
 ];
 
@@ -30,39 +30,39 @@ const rolloutPhases = [
     step: '01 · File-Drop Pilot',
     title: 'Prove results on one workflow',
     summary:
-      'Test Ceres on one supplier group, customer line, or two to three product areas using the exports you already pull.',
+      'Test Ceres on one supplier group or product area using exports you already pull.',
     points: [
-      'Ingest ERP snapshots, EDI 830 and 862 files, or Excel workbooks as they are',
-      'Reconcile part numbers, plants, and missing fields into one isolated data model',
-      'Benchmark Ceres side by side against actuals and your existing baseline',
+      'Ingest SAP extracts, EDI 830/862 files, or Excel as-is',
+      'Reconcile part numbers, plants, and gaps into one isolated model',
+      'Benchmark side by side against actuals and your current baseline',
     ],
-    exit: 'Exit proof: verified results on your own records plus a clean data model ready for daily use.',
+    exit: 'Exit proof: verified results on your records and a production-ready data model.',
     focal: false,
   },
   {
     step: '02 · Automated Stack Sync',
     title: 'Move into live operations',
     summary:
-      'Carry your exact Phase 1 foundation into active planning and procurement cycles while automating data feeds with IT.',
+      'Move your Phase 1 model into daily cycles while automating feeds with IT.',
     points: [
-      'Configure comparison views, exception alerts, and interactive what-if scenarios',
-      'Replace manual drops with automated SAP, warehouse, SFTP, or REST API sync',
-      'Add versioned team notes and live-formula Excel exports with full audit trails',
+      'Set up comparison views, exception alerts, and what-if scenarios',
+      'Replace manual uploads with automated SAP, warehouse, SFTP, or API sync',
+      'Add versioned team notes and auditable live-formula Excel exports',
     ],
-    exit: 'Exit proof: teams run live review cycles in minutes on automated feeds with leadership sign-off.',
+    exit: 'Exit proof: teams run live reviews in minutes on automated feeds.',
     focal: true,
   },
   {
     step: '03 · Enterprise Operating Layer',
     title: 'Expand across plants and teams',
     summary:
-      'Bring adjacent departments and regions onto the same reconciled foundation so every new rollout moves faster.',
+      'Bring adjacent teams and regions onto the same reconciled foundation.',
     points: [
-      'Extend shared data to procurement, demand planning, sales, and finance',
-      'Apply role- and department-scoped permissions that mirror ERP access',
-      'Add new plants, customers, or spreadsheets without rebuilding core mappings',
+      'Share reconciled data across procurement, planning, sales, and finance',
+      'Apply role- and department-scoped permissions matching ERP access',
+      'Add plants, customers, or sheets without rebuilding core mappings',
     ],
-    exit: 'Outcome: one operating layer across departments and regions that compounds with each addition.',
+    exit: 'Outcome: one shared operating layer that compounds with every new team.',
     focal: false,
   },
 ];
@@ -70,50 +70,50 @@ const rolloutPhases = [
 const phaseOneMatrix = [
   {
     track: 'Scope & starting path',
-    team: 'Pick one workflow, supplier group, or two to three product areas. Choose benchmark-first validation or pair live reconciliation with forecasting.',
-    ceres: 'Locks scope, metrics, and measurable exit checkpoints before work begins so leadership knows what proves Phase 1 worked.',
+    team: 'Pick one workflow, supplier group, or two to three product areas.',
+    ceres: 'Locks scope, metrics, and exit checkpoints upfront so leadership knows what proves Phase 1.',
   },
   {
     track: 'Files & messy data',
-    team: 'Drop existing SAP extracts, EDI 830 and 862 files, or Excel workbooks as they are today. No cleanup required beforehand.',
-    ceres: 'Maps shifting column layouts once, preserves leading zeros, reconciles part and plant codes, and flags missing fields automatically.',
+    team: 'Drop existing SAP extracts, EDI 830/862 files, or Excel workbooks as-is. Zero pre-cleanup.',
+    ceres: 'Maps shifting columns once, keeps leading zeros, reconciles part and plant codes, and flags missing fields.',
   },
   {
     track: 'Side-by-side proof',
-    team: 'Join brief weekly check-ins with the planners or buyers who run the workflow today, plus share SOP and EOP lifecycle dates where relevant.',
-    ceres: 'Trains your dedicated model with external signals, compares results side by side against actuals and your current baseline, and delivers live-formula Excel workbooks.',
+    team: 'Join brief weekly check-ins with planners or buyers and share SOP/EOP lifecycle dates.',
+    ceres: 'Trains your dedicated model with external signals, benchmarks against actuals, and delivers live-formula Excel workbooks.',
   },
   {
     track: 'IT & security path',
-    team: 'Zero ERP modifications or direct system credentials required to start the file-drop pilot.',
-    ceres: 'Provisions a dedicated private database per customer and completes architecture reviews and vendor security questionnaires in parallel for Phase 2.',
+    team: 'No ERP changes or direct system credentials needed to start.',
+    ceres: 'Provisions a dedicated private database and runs architecture and security reviews in parallel for Phase 2.',
   },
 ];
 
 const pricingItems = [
   {
     title: 'Scoped pilot that converts into production',
-    text: 'Every pilot runs as a fixed, clearly scoped engagement tied to one workflow or product group and agreed exit checkpoints. When you move into a production subscription, every mapping, business rule, and trained model carries straight over with zero rebuild cost.',
+    text: 'Fixed-scope pilot tied to one workflow and agreed exit checkpoints. Every mapping, rule, and trained model carries into production with zero rebuild.',
   },
   {
     title: 'Department and workflow subscriptions',
-    text: 'Subscriptions scale by the departments, workflows, and data footprint you activate rather than forcing an enterprise-wide commitment up front. Start in procurement or demand planning and add plants, regions, or adjacent teams once results are verified.',
+    text: 'Subscriptions scale by active departments, workflows, and data footprint. Start in procurement or planning, then add plants or teams once results hold.',
   },
   {
     title: 'Forward-deployed engineering included',
-    text: 'Dedicated forward-deployed engineers work alongside your team from day one. They handle messy spreadsheets, encode supplier and planning rules, and adapt views to your cadence so you do not need external system integrators or extra data engineers.',
+    text: 'Forward-deployed engineers join from day one to handle messy files, encode rules, and tailor views with no external integrators required.',
   },
   {
     title: 'Minimum historical data needed',
-    text: 'Around 24 months of historical demand, shipment, or purchasing records gives models a strong seasonal baseline. Teams with shorter histories or new product launches can still run by pairing available records with SOP and EOP dates and external market signals.',
+    text: '24 months of demand, shipment, or purchasing history gives a solid seasonal baseline. Shorter histories run by pairing records with SOP/EOP dates and market signals.',
   },
   {
     title: 'Light onboarding effort for your team',
-    text: 'Ceres fits around the files and review cadence your team already runs. Plan on a short kickoff, dropping in existing exports, and brief weekly checkpoints with our engineers rather than months of workshops or workflow redesign.',
+    text: 'Ceres fits your existing files and cadence: a short kickoff, standard exports, and brief weekly checkpoints instead of months of workshops.',
   },
   {
     title: 'Console, Excel, API, and white-label delivery',
-    text: 'Work inside the Ceres console, download auditable live-formula Excel workbooks, or stream model outputs into internal systems through authenticated REST APIs. Enterprise and white-label options support customer-facing or embedded workflows.',
+    text: 'Work in the Ceres console, export live-formula Excel, or stream outputs via REST API. White-label options support customer-facing workflows.',
   },
 ];
 
@@ -121,27 +121,27 @@ const pilotFaqs = [
   {
     question: 'How fast can a pilot go live?',
     answer:
-      'Initial mapped files and reconciled views go live in days once your team shares its first exports. Full side-by-side validation across one workflow or product group completes in weeks rather than quarters.',
+      'Mapped files and reconciled views go live in days. Full side-by-side validation on one workflow wraps up in weeks, not quarters.',
   },
   {
     question: 'How much historical data do we need?',
     answer:
-      'Two years of historical demand, orders, or shipments works best for capturing seasonal cycles. Shorter histories and new part launches still run by combining your available records with SOP and EOP dates plus external market signals.',
+      'Two years of demand, order, or shipment history captures seasonality best. Shorter histories and new launches run using SOP/EOP dates plus external signals.',
   },
   {
     question: 'How much effort does our team spend on onboarding?',
     answer:
-      'Minimal. Your planners or buyers pick the initial scope, share the ERP extracts or spreadsheets they already pull, and join brief weekly review sessions with our forward-deployed engineers. No pre-cleaning or ERP changes are required.',
+      'Light. Your team picks scope, drops existing exports, and joins brief weekly checkpoints with our engineers. No pre-cleaning or ERP changes.',
   },
   {
     question: 'How does pricing scale as we add plants or departments?',
     answer:
-      'Subscriptions scale with active departments, workflows, and data scope. Because each new plant, commodity, or team builds on the reconciled data layer already running in production, every expansion deploys faster and requires less setup than the first.',
+      'Subscriptions scale with active departments, workflows, and data scope. Each new plant or team builds on your live data layer, so expansions deploy faster.',
   },
   {
     question: 'Can we test without IT opening SAP first?',
     answer:
-      'Yes. Phase 1 runs on the SAP exports, EDI files, or spreadsheets your team already pulls. Direct SAP, warehouse, SFTP, or API sync starts in Phase 2 after results are verified and IT completes its standard security review.',
+      'Yes. Phase 1 uses the SAP exports, EDI files, or spreadsheets you already pull. Direct SAP, warehouse, SFTP, or API sync starts in Phase 2 after security sign-off.',
   },
 ];
 ---
@@ -160,7 +160,7 @@ const pilotFaqs = [
             <p class="section-label">Pilots, Onboarding &amp; Pricing</p>
             <h1 class="mb-5">Prove results on your own files in weeks, before committing to an ERP project.</h1>
             <p class="lead mb-8">
-              Start narrow on the ERP exports and spreadsheets your team already pulls. Verify results side by side against your current baseline, then expand across plants and departments without rebuilding anything.
+              Start on the ERP exports and spreadsheets you already pull. Benchmark side by side against your baseline, then scale across plants with zero rebuild.
             </p>
             <a href={demoUrl} class="btn-primary">Scope a pilot</a>
           </div>
@@ -192,7 +192,7 @@ const pilotFaqs = [
         <div class="section-head">
           <h2>Start narrow. Carry everything into production.</h2>
           <p class="lead">
-            Every phase ends with concrete numbers on your own records. You open the next phase after the current one proves itself, and nothing built in Phase 1 is thrown away.
+            Each phase ends with verified numbers on your records. Move to the next phase only after results hold, keeping everything built in Phase 1.
           </p>
         </div>
 
@@ -236,7 +236,7 @@ const pilotFaqs = [
                   </ul>
                 </div>
                 <p
-                  class={`mt-6 border-t border-on-surface/10 pt-4 font-mono text-xs ${
+                  class={`mt-6 border-t border-on-surface/10 pt-4 text-sm font-medium ${
                     focal ? 'text-primary' : 'text-secondary'
                   }`}
                 >
@@ -284,7 +284,7 @@ const pilotFaqs = [
           <div class="lg:col-span-4">
             <h2 class="mb-4">Pricing and scope tied to verified results.</h2>
             <p class="text-on-surface-variant">
-              We price around active departments, workflows, and forward-deployed engineering so teams start lean and expand only after the numbers hold up.
+              Pricing follows active departments, workflows, and forward-deployed engineering so teams start lean and expand on proof.
             </p>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
@@ -322,7 +322,7 @@ const pilotFaqs = [
         <div class="max-w-2xl">
           <h2 class="mb-4">Start with one workflow and one export.</h2>
           <p class="lead">
-            Bring one ERP extract or supplier workbook to a 20-minute walkthrough and we will map your Phase 1 scope, data inputs, and exit criteria.
+            Bring one ERP extract or supplier sheet to a 20-minute call to map your Phase 1 scope and exit criteria.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">Scope a pilot</a>

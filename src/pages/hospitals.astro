@@ -11,57 +11,57 @@ const contrasts = [
   {
     before: 'Vendor shortage calls arrive after stock is gone',
     after:
-      'Severe weather, sterile fill constraints, and line maintenance disrupt IV fluids and injectables weeks before distributors send a notice. Ceres flags facility-level risk early so pharmacy and supply teams can secure alternates before GPO backorders hit.',
+      'Weather, sterile fill limits, and line maintenance disrupt IV fluids and injectables weeks before distributor notices. Ceres flags plant risk early so teams secure alternates before GPO backorders.',
   },
   {
     before: 'Single-site concentration hides behind GPO catalogs',
     after:
-      'Multiple SKUs and distributor item numbers often trace back to one manufacturing plant or one packaging line. Ceres maps every formulary item past the distributor to its underlying plant and upstream dependencies.',
+      'Multiple SKUs often trace to one plant or packaging line. Ceres maps every formulary item past the distributor to its underlying plant and upstream dependencies.',
   },
   {
     before: 'Tariff and origin checks stall in spreadsheets and PDFs',
     after:
-      'Tracing country of origin and HTS tariff exposure product by product drains analyst capacity. Ceres classifies origin and duty exposure across your formulary automatically and flags policy shifts at the SKU level.',
+      'Tracing country of origin and HTS duties by hand drains analysts. Ceres classifies origin and tariff exposure across your formulary and flags policy shifts at the SKU level.',
   },
 ];
 
 const coverageRows = [
   {
     area: 'IV fluids & injectables',
-    tracks: 'NDC allocation percentages, sterile fill constraints, facility outages, cold-chain carrier delays',
+    tracks: 'NDC allocations, sterile fill limits, plant outages, cold-chain delays',
     output:
-      'Early shortage warnings ahead of GPO backorders, paired with root causes, next scheduled release dates, and estimated national recovery windows.',
+      'Early shortage warnings ahead of GPO backorders, with root causes, release dates, and recovery windows.',
   },
   {
     area: 'Formulary risk scoring',
-    tracks: 'Single-site manufacturing concentration, regional weather exposure, upstream disruption history',
+    tracks: 'Single-site concentration, regional weather, upstream disruption history',
     output:
-      'Prioritized risk queue across thousands of active SKUs so buyers focus immediately on the narrow set of clinical items exposed today.',
+      'Prioritized risk queue across active SKUs so buyers focus on exposed clinical items today.',
   },
   {
     area: 'OR & surgical supply',
-    tracks: 'Procedural supply dependencies, multi-tier supplier paths, distributor allocation shifts',
+    tracks: 'Procedural supply paths, multi-tier suppliers, distributor allocation shifts',
     output:
-      'Structured, auditable supply visibility for high-criticality service lines that cannot afford a stockout, instead of scattered spreadsheets and vendor emails.',
+      'Auditable supply visibility for high-criticality service lines, replacing scattered spreadsheets and vendor emails.',
   },
   {
     area: 'Tariff & country of origin',
-    tracks: 'HTS classifications, country-of-origin mappings, active trade policy and tariff spikes',
+    tracks: 'HTS classifications, country-of-origin mappings, active tariff spikes',
     output:
-      'SKU-level origin and cost exposure across medical supplies without analysts sorting manually through boxes and supplier PDFs.',
+      'SKU-level origin and duty exposure across medical supplies without sorting through boxes and PDFs.',
   },
 ];
 
 const signalPoints = [
-  'Tracks policy, trade, weather, and plant disruption spikes against supplier locations',
-  'Maps HTS codes, countries of origin, and duty exposure at the SKU level',
-  'Filters macro market noise down to the specific formulary items at risk',
+  'Tracks policy, trade, weather, and plant spikes against supplier locations',
+  'Maps HTS codes, countries of origin, and SKU duty exposure',
+  'Filters macro noise down to exposed formulary items',
 ];
 
 const hipaaPoints = [
   'Dedicated private database per health system with role-scoped access',
-  'Customer data never goes to public LLMs or trains models for other accounts',
-  'Full source traceability and live-formula Excel exports for clinical and audit review',
+  'Zero customer data sent to public LLMs or shared training',
+  'Full source traceability and live-formula Excel exports for audit review',
 ];
 ---
 
@@ -78,7 +78,7 @@ const hipaaPoints = [
             <p class="section-label">Hospitals &amp; Health Systems</p>
             <h1 class="mb-5">Catch formulary shortages before your vendor calls.</h1>
             <p class="lead mb-8">
-              Ceres links every critical SKU and NDC in your formulary to its manufacturing plant, distributor path, and upstream risk signals so hospital teams act before GPO backorders hit.
+              Ceres links critical SKUs and NDCs to manufacturing plants, distributors, and upstream risk signals so hospital teams act before GPO backorders.
             </p>
             <div class="flex flex-wrap items-center gap-6">
               <a href={demoUrl} class="btn-primary">See it on your formulary</a>
@@ -115,7 +115,7 @@ const hipaaPoints = [
           <div class="lg:col-span-4">
             <h2 class="mb-4">Your ERP tracks what you ordered. It misses what breaks upstream.</h2>
             <p class="text-on-surface-variant">
-              The signals that point to a clinical supply shortage appear outside your four walls long before an allocation email lands.
+              Clinical supply risk shows up outside your four walls long before an allocation email arrives.
             </p>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
@@ -145,7 +145,7 @@ const hipaaPoints = [
                 External shock overlays and formulary tariff exposure
               </h3>
               <p class="mb-6 text-on-surface-variant">
-                Link policy uncertainty, tariff shifts, severe weather, and logistics bottlenecks directly to exposed NDCs and medical supplies. Spot upstream shocks weeks before vendor allocations tighten.
+                Link policy shifts, tariffs, severe weather, and freight bottlenecks to exposed NDCs and medical supplies. Spot upstream shocks weeks before allocations tighten.
               </p>
               <ul class="space-y-3 text-sm text-on-surface">
                 {signalPoints.map((point) => (
@@ -197,7 +197,7 @@ const hipaaPoints = [
                 HIPAA-protected dedicated databases with zero shared AI training
               </h3>
               <p class="text-on-surface-variant">
-                Every health system operates inside its own private database on top of existing purchasing systems. Internal formulary records never cross customer boundaries or leave your dedicated tenant.
+                Each health system runs in its own private database over existing purchasing tools. Internal formulary records never cross customer boundaries.
               </p>
               <a href={securityUrl} class="btn-tertiary mt-6">Review security &amp; HIPAA readiness &rarr;</a>
             </div>
@@ -242,7 +242,7 @@ const hipaaPoints = [
           {coverageRows.map(({ area, tracks, output }) => (
             <div class="-mx-3 grid gap-2.5 rounded-sm px-3 py-6 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{area}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-4">{tracks}</p>
+              <p class="text-sm text-secondary lg:col-span-4">{tracks}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
             </div>
           ))}
@@ -256,7 +256,7 @@ const hipaaPoints = [
         <div class="max-w-2xl">
           <h2 class="mb-4">Test Ceres on one critical formulary category.</h2>
           <p class="lead">
-            Bring an anonymized IV fluid, injectable, or surgical supply export and see exposed plants, allocations, and origin risks in 20 minutes.
+            Bring an anonymized IV fluid, injectable, or surgical export and see exposed plants, allocations, and origin risks in 20 minutes.
           </p>
         </div>
         <div class="flex shrink-0 flex-wrap items-center gap-6">

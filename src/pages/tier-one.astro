@@ -10,64 +10,64 @@ const caseStudiesUrl = `${base}case-studies/`;
 
 const contrasts = [
   {
-    before: 'OEM EDI releases swing without warning',
+    before: 'OEM EDI swings without warning',
     after:
-      'Ceres cascades confirmed sales into rolling EDI 830 and 862 snapshots by file date so planners spot customer call-off drift against ERP schedules and plant capacity right away.',
+      'Ceres cascades confirmed sales into rolling EDI 830/862 snapshots so planners catch call-off drift against plant capacity.',
   },
   {
-    before: 'Upstream part shortages stay hidden in ERP tables',
+    before: 'Upstream shortages hide in ERP tables',
     after:
-      'Ceres nets finished-goods stock first, stops received shipments from being counted twice, and pairs each shortage week with the exact purchase order to pull in.',
+      'Nets finished-goods stock, stops double-counted receipts, and pairs each shortage week with the exact PO pull-in.',
   },
   {
-    before: 'Trade rules and external shocks sit in separate files',
+    before: 'Trade rules and shocks sit apart',
     after:
-      'Ceres runs USMCA origin checks directly from SAP bills of materials and overlays trade policy shocks against SKU forecast error before margins erode.',
+      'Checks USMCA origin from SAP BOMs and overlays trade policy shocks on SKU forecast error.',
   },
 ];
 
 const capabilities = [
   {
-    title: 'Upstream shortage coverage and PO pull-in actions',
+    title: 'Upstream shortage coverage and PO pull-ins',
     image: 'procurement/part-detail.webp',
     width: 1600,
     height: 942,
     alt: 'Ceres part shortage detail showing weekly demand, incoming supply, balance curve, and exact PO pull-in action for an automotive safety MCU',
-    text: 'Connect OEM demand, plant capacity, and bill-of-materials usage directly to upstream chips and components. Compare supplier backlog dates against SAP PO dates on one weekly balance curve so planners and buyers share the exact next move.',
+    text: 'Connect OEM demand, plant capacity, and BOMs to upstream parts. Compare supplier backlogs against SAP POs on one weekly curve.',
     points: [
-      'Nets finished-goods stock and stops received shipments from being counted twice',
-      'Places supplier backlog dates side by side against SAP PO dates and coverage weeks',
-      'Names the exact PO pull-in, volume adjustment, or new order required per part',
+      'Nets finished-goods stock and stops double-counted receipts',
+      'Sets supplier backlogs beside SAP POs and coverage weeks',
+      'Names the exact PO pull-in, volume shift, or order',
     ],
     linkHref: procurementUrl,
     linkLabel: 'Explore Tier 1 procurement',
   },
   {
-    title: 'USMCA origin qualification and HTS rule verification',
+    title: 'USMCA origin and HTS verification',
     image: 'screens/usmca-origin.webp',
     width: 1600,
     height: 1034,
     alt: 'Ceres USMCA origin workspace showing automotive control modules with qualification verdicts, regional value content checks, HTS tariff-shift rules, and supplier certificate status',
-    text: 'Upload SAP bills of materials to test automotive assemblies against USMCA regional value content and HTS tariff-shift rules. Track non-originating content, annual Tier 2 supplier certificates, and team review sign-off without rebuilding spreadsheets.',
+    text: 'Upload SAP BOMs to test assemblies against USMCA regional value content and HTS tariff-shift rules with team sign-off.',
     points: [
-      'Checks net-cost regional value content against the 75% USMCA automotive core threshold',
-      'Verifies HTS tariff shifts, de minimis limits, and China cost share per assembly',
-      'Tracks team review verdicts alongside valid annual Tier 2 supplier blanket certificates',
+      'Checks net-cost RVC against the 75% automotive threshold',
+      'Verifies HTS shifts, de minimis limits, and China share',
+      'Tracks review verdicts beside valid Tier 2 certificates',
     ],
     linkHref: tariffsUrl,
     linkLabel: 'Explore tariffs and USMCA origin',
   },
   {
-    title: 'External policy and macro shock overlay against forecast error',
+    title: 'Policy and macro shocks on forecast error',
     image: 'screens/external-risk-signals.webp',
     width: 1600,
     height: 800,
     alt: 'Ceres external risk signal charts comparing US policy uncertainty spikes against lagged automotive forecast error percentage',
-    text: 'Customer portals only reflect what an OEM posted yesterday. Ceres tracks external macro, tariff, and trade policy uncertainty indices against your historical forecast error so S&OP teams spot volatility shifts months ahead of schedule cuts.',
+    text: "OEM portals only show yesterday's release. Ceres overlays trade and policy uncertainty on forecast error to spot volatility early.",
     points: [
-      'Detects policy uncertainty spikes above two standard deviations from rolling averages',
-      'Quantifies lagged links between trade policy shocks and SKU forecast error',
-      'Feeds external drivers directly into part-customer-plant forecasts and scenario runs',
+      'Flags policy spikes two standard deviations above rolling means',
+      'Measures lagged links between policy shocks and forecast error',
+      'Feeds external drivers into part-customer-plant forecasts',
     ],
     linkHref: caseStudiesUrl,
     linkLabel: 'Read Tier 1 case studies',
@@ -85,7 +85,7 @@ const relatedLinks = [
 
 <Layout
   title="Tier 1 Automotive Supply Chain Planning Software | Ceres"
-  description="Ceres sits above your ERP and OEM portals to reconcile rolling EDI releases against plant capacity, catch upstream component shortages, verify USMCA origin, and flag macro demand shocks."
+  description="Ceres sits above your ERP to unify rolling EDI with confirmed sales, catch part shortages, verify USMCA, and flag macro shocks."
 >
   <main id="main">
     <!-- Hero -->
@@ -94,9 +94,9 @@ const relatedLinks = [
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
             <p class="section-label">Tier 1 Automotive Supply Chain Planning</p>
-            <h1 class="mb-5">Reconcile OEM releases before swings hit your plant floor.</h1>
+            <h1 class="mb-5">Reconcile OEM releases before swings hit your plant.</h1>
             <p class="lead mb-8">
-              Ceres sits above your ERP to unify rolling EDI forecasts with confirmed sales, catch upstream component shortages, and verify USMCA exposure in minutes.
+              Ceres sits above your ERP to unify rolling EDI with confirmed sales, catch part shortages, and verify USMCA in minutes.
             </p>
             <a href={demoUrl} class="btn-primary">See it on your own files</a>
           </div>
@@ -111,7 +111,7 @@ const relatedLinks = [
                 class="block h-auto w-full rounded-[1px]"
               />
               <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
-                <span class="text-secondary">S&amp;OP demand waterfall cascading confirmed sales into rolling OEM EDI forecasts.</span>
+                <span class="text-secondary">S&amp;OP waterfall cascading confirmed sales into rolling OEM EDI.</span>
                 <span class="font-mono text-label uppercase text-outline">Sample Tier 1 data</span>
               </figcaption>
             </figure>
@@ -134,7 +134,7 @@ const relatedLinks = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2>OEM schedules shift weekly. Your ERP and spreadsheets fall behind.</h2>
+            <h2>OEM schedules shift weekly. Spreadsheets fall behind.</h2>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
             {contrasts.map(({ before, after }) => (
@@ -152,7 +152,7 @@ const relatedLinks = [
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>One planning layer from OEM demand to part coverage and trade rules.</h2>
+          <h2>One layer from OEM demand to coverage and trade.</h2>
         </div>
         <div class="space-y-20 lg:space-y-28">
           {capabilities.map(({ title, image, width, height, alt, text, points, linkHref, linkLabel }, idx) => (
@@ -207,16 +207,16 @@ const relatedLinks = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
-            <h2 class="mb-4">Math your planners, buyers, and leadership can audit.</h2>
+            <h2 class="mb-4">Math planners, buyers, and leadership can audit.</h2>
             <p class="text-on-surface-variant">
-              Every waterfall cell, shortage balance, and USMCA verdict traces back to source rows, and every download exports live-formula Excel workbooks so nobody has to trust a black box.
+              Every waterfall cell, shortage balance, and USMCA verdict traces to source rows with live-formula Excel exports.
             </p>
             <div class="mt-6">
               <a href={pilotsUrl} class="btn-tertiary text-sm">How pilots work &rarr;</a>
             </div>
           </div>
           <div class="lg:col-span-7">
-            <p class="mb-3 font-mono text-label uppercase text-outline">Works alongside your existing stack</p>
+            <p class="mb-3 font-mono text-label uppercase text-outline">Existing stack</p>
             <div class="rounded-sm bg-surface-container/60 px-5 py-5 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
               <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface">
                 {systems.map((name) => (
@@ -224,7 +224,7 @@ const relatedLinks = [
                 ))}
               </div>
               <p class="mt-4 text-sm text-on-surface-variant">
-                Zero rip-and-replace. Drop ERP snapshots, OEM EDI releases, BOM exports, and supplier workbooks into one upload box or sync from connected storage. Ceres reconciles part and plant codes and highlights what moved since the prior run.
+                No migration. Drop ERP snapshots, EDI releases, BOMs, and supplier files into one box to match part codes and flag changes.
               </p>
             </div>
           </div>
@@ -243,9 +243,9 @@ const relatedLinks = [
     <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
-          <h2 class="mb-4">Test Ceres on one OEM program or commodity group.</h2>
+          <h2 class="mb-4">Test Ceres on one OEM program or commodity.</h2>
           <p class="lead">
-            20 minutes on your own ERP snapshots and EDI releases shows your team what spreadsheets miss.
+            Bring one ERP snapshot and EDI release. See what spreadsheets miss in 20 minutes.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">See it on your own files</a>

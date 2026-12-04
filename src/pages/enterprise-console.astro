@@ -11,16 +11,16 @@ const securityUrl = `${base}security-trust/`;
 
 const contrasts = [
   {
-    title: 'Global order visibility without blind spots',
-    text: 'Unites SAP snapshots, EDI releases, open purchase orders, and supplier backlogs into one live operational picture across every customer and plant.',
+    title: 'Order visibility without blind spots',
+    text: 'Unites SAP snapshots, EDI releases, open POs, and supplier backlogs into one live view across plants.',
   },
   {
-    title: 'Automated exception handling at SKU scale',
-    text: 'Separates hard shortages, double plannings, and unscheduled shipments from routine noise so operations teams resolve the highest-impact risks first.',
+    title: 'Exception handling at SKU scale',
+    text: 'Separates hard shortages, double plannings, and unscheduled shipments from noise so teams fix top risks first.',
   },
   {
-    title: 'Built specifically for supplier-side complexity',
-    text: 'Not a generic BI layer. Designed from day one for manufacturers managing multiple large OEMs, unpredictable demand formats, and extreme part-count complexity.',
+    title: 'Built for supplier-side complexity',
+    text: 'Made for manufacturers managing multiple OEMs, varied formats, and high part counts, not generic BI charts.',
   },
 ];
 
@@ -28,35 +28,35 @@ const modules = [
   {
     module: 'Procurement & Coverage',
     audience: 'Buyers, commodity managers',
-    summary: 'Shortage detection, PO pull-in guidance, supplier backlog reconciliation, and live vendor briefs.',
+    summary: 'Shortage detection, PO pull-ins, backlog checks, and vendor briefs.',
     href: procurementUrl,
     linkLabel: 'Open Procurement',
   },
   {
     module: 'Tariffs & Trade Recovery',
     audience: 'Trade compliance, finance',
-    summary: 'SAP BOM origin qualification, annual supplier certificates, and refund reconciliation across filings.',
+    summary: 'SAP BOM origin checks, supplier certificates, and refund tracking.',
     href: tariffsUrl,
     linkLabel: 'Open Tariffs',
   },
   {
     module: 'Scenario Studio',
     audience: 'Category leads, executives',
-    summary: 'Consequence modeling across climate drivers, logistics disruptions, tariffs, and custom stress tests.',
+    summary: 'Stress tests across climate, logistics, tariffs, and custom shocks.',
     href: scenariosUrl,
     linkLabel: 'Open Scenarios',
   },
   {
     module: 'Integrations & Rollout',
     audience: 'IT, data engineering',
-    summary: 'Start in days from existing ERP exports and spreadsheets, then automate direct ERP and API sync.',
+    summary: 'Start from ERP exports in days, then automate direct sync.',
     href: integrationsUrl,
     linkLabel: 'Open Integrations',
   },
   {
-    module: 'Security & Private Isolation',
+    module: 'Security & Isolation',
     audience: 'Security, compliance',
-    summary: 'Dedicated private database per customer, role-scoped permissions, and zero public LLM exposure.',
+    summary: 'Private database per customer, role-scoped access, zero public LLM use.',
     href: securityUrl,
     linkLabel: 'Open Security',
   },
@@ -76,9 +76,9 @@ const modules = [
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
             <p class="section-label">Enterprise Decision Console</p>
-            <h1 class="mb-5">One command center for multi-OEM supply chain decisions.</h1>
+            <h1 class="mb-5">One command center for multi-OEM supply chains.</h1>
             <p class="lead mb-8">
-              Your ERP records transactions, yet daily firefighting still spans dozens of spreadsheets. The Ceres Console unifies exception handling, global order visibility, supplier briefs, and AI forecasting in one auditable workspace.
+              ERPs log transactions, yet firefighting still lives in spreadsheets. The Console puts exceptions, order visibility, supplier briefs, and AI forecasts in one workspace.
             </p>
             <div class="flex flex-wrap items-center gap-6">
               <a href={demoUrl} class="btn-primary">Book a custom demo</a>
@@ -97,7 +97,7 @@ const modules = [
                 class="block h-auto w-full rounded-[1px]"
               />
               <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
-                <span class="text-secondary">Part-level demand, supply balance, and exact PO action inside the Ceres Console.</span>
+                <span class="text-secondary">Part-level demand, supply balance, and recommended PO action.</span>
                 <span class="font-mono text-label uppercase text-outline">Sample Tier 1 data</span>
               </figcaption>
             </figure>
@@ -111,9 +111,9 @@ const modules = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2 class="mb-4">Built for multi-OEM operational complexity.</h2>
+            <h2 class="mb-4">Built for multi-OEM complexity.</h2>
             <p class="text-on-surface-variant">
-              When customer demand shifts weekly across thousands of active part numbers, passive dashboards fall behind. The Console surfaces what changed and what to do next.
+              When demand shifts weekly across thousands of parts, passive dashboards lag. The Console flags what changed and what to do next.
             </p>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
@@ -132,35 +132,35 @@ const modules = [
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Every workspace built for decisions, not passive charts.</h2>
+          <h2>Workspaces built for decisions, not passive charts.</h2>
         </div>
 
         <div class="space-y-20 lg:space-y-28">
           <!-- Exception queue workspace -->
           <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-5">
-              <h3 class="mb-3 normal-case tracking-normal text-on-surface">Prioritized exception queue and backlog reconciliation</h3>
+              <h3 class="mb-3 normal-case tracking-normal text-on-surface">Prioritized exception queue and backlog checks</h3>
               <p class="mb-6 text-on-surface-variant">
-                Review open supply gaps ordered by impact and root cause. Ceres separates open, in-transit, overdue, and received orders automatically so teams catch real shortages before production stalls.
+                Review supply gaps ranked by impact. Ceres separates open, in-transit, overdue, and received orders so teams catch shortages early.
               </p>
               <ul class="space-y-3 text-sm text-on-surface">
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Flags anomalies early that previously triggered $30K emergency air freight</span>
+                  <span>Flags anomalies that once triggered $30K air freight</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Names the concrete next move: pull in a PO, adjust volume, or confirm ship dates</span>
+                  <span>Names the exact move: pull in a PO, adjust volume, or confirm dates</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Keeps versioned strategy cards, priorities, and buyer notes intact across updates</span>
+                  <span>Keeps strategy cards, priorities, and buyer notes intact across updates</span>
                 </li>
               </ul>
             </div>
@@ -184,26 +184,26 @@ const modules = [
             <div class="lg:order-2 lg:col-span-5">
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">Verified supplier briefs and leadership views</h3>
               <p class="mb-6 text-on-surface-variant">
-                Move from plant-wide exposure to a printable supplier brief in one click. Every spend figure, cost-down total, and linked manufacturer reconciles directly back to raw ERP rows.
+                Jump from plant exposure to a printable supplier brief in one click. Every spend figure and cost-down total traces to ERP rows.
               </p>
               <ul class="space-y-3 text-sm text-on-surface">
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Reconciles raw transaction lines against summary sheets automatically</span>
+                  <span>Matches raw transaction lines to summary sheets automatically</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Maps distributors back to underlying manufacturers, plants, and materials</span>
+                  <span>Maps distributors back to manufacturers, plants, and materials</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Exports live-formula Excel workbooks for finance and leadership sign-off</span>
+                  <span>Exports live-formula Excel workbooks for finance sign-off</span>
                 </li>
               </ul>
             </div>
@@ -229,9 +229,9 @@ const modules = [
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Explore every module inside the Ceres Console.</h2>
+          <h2>Every module inside the Ceres Console.</h2>
           <p class="text-on-surface-variant">
-            Every customer runs inside a dedicated private database with role-scoped access, traceable calculations, and clean exports back to SAP, Excel, or internal APIs.
+            Every customer gets a private database, role-scoped access, and clean exports back to SAP, Excel, or APIs.
           </p>
         </div>
         <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
@@ -243,7 +243,7 @@ const modules = [
           {modules.map(({ module, audience, summary, href, linkLabel }) => (
             <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{module}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-3">{audience}</p>
+              <p class="text-sm text-secondary lg:col-span-3">{audience}</p>
               <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-baseline sm:gap-6 lg:col-span-6">
                 <p class="text-sm text-on-surface-variant">{summary}</p>
                 <a href={href} class="btn-tertiary shrink-0 text-sm">{linkLabel} &rarr;</a>
@@ -258,9 +258,9 @@ const modules = [
     <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
-          <h2 class="mb-4">See the Ceres Enterprise Console on your own files.</h2>
+          <h2 class="mb-4">See the Console on your own files.</h2>
           <p class="lead">
-            Walk through exception queues, supplier briefs, and private deployment architecture with our engineers in 20 minutes.
+            Walk through exception queues, supplier briefs, and private isolation with our engineers in 20 minutes.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">Book a custom demo</a>

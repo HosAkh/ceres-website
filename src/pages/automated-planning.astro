@@ -12,38 +12,38 @@ const securityUrl = `${base}security-trust/`;
 const impactSpecs = [
   {
     label: 'Cycle speed',
-    value: 'Reconciliation drops from 2 days of spreadsheet work to seconds',
+    value: 'Reconciliation drops from 2 days to seconds',
   },
   {
     label: 'Forecast lift',
-    value: '11x forecast improvement over traditional EDI-only planning',
+    value: '11x forecast lift over EDI-only planning',
   },
   {
     label: 'Freight protection',
-    value: 'Flags anomalies early to prevent $30K avoidable air freight',
+    value: 'Flags anomalies early to prevent $30K air freight',
   },
   {
     label: 'Manual effort',
-    value: 'Zero copy-paste stitching across customer releases and SAP',
+    value: 'Zero copy-paste across customer releases and SAP',
   },
   {
     label: 'Audit trail',
-    value: 'Row-level source links plus live-formula Excel exports',
+    value: 'Row-level source links and live-formula Excel exports',
   },
 ];
 
 const gaps = [
   {
     title: 'Mismatched customer formats',
-    text: 'Every OEM sends releases in different file layouts, cadences, and planning horizons. Ceres maps each layout once into a single shared baseline.',
+    text: 'Each OEM sends releases in different layouts and cadences. Ceres maps each format once into one baseline.',
   },
   {
     title: 'High-SKU complexity',
-    text: 'Managing thousands of active part, customer, and plant combinations crashes traditional spreadsheets. Ceres recalculates every combination in seconds.',
+    text: 'Thousands of part, customer, and plant combinations break Excel. Ceres recalculates them in seconds.',
   },
   {
     title: 'Constant fire drills',
-    text: 'New part numbers, double plannings, and sudden demand shifts hide in raw files until production locks in. Ceres surfaces critical exceptions automatically.',
+    text: 'New part numbers, double plannings, and demand swings hide until schedules lock. Ceres flags them automatically.',
   },
 ];
 
@@ -51,22 +51,22 @@ const results = [
   {
     stage: 'Data reconciliation',
     shift: '2 days to 10 seconds',
-    detail: 'Replaces manual spreadsheet stitching across EDI releases and SAP snapshots so planners spend their day on supply decisions.',
+    detail: 'Replaces manual stitching across EDI releases and SAP snapshots.',
   },
   {
     stage: 'Exception detection',
     shift: 'Zero missed shifts',
-    detail: 'Catches new part numbers, duplicate plans, and anomalous swings automatically before schedules freeze.',
+    detail: 'Catches new parts, duplicate plans, and demand swings before schedules lock.',
   },
   {
     stage: 'AI demand forecasting',
     shift: '11x forecast lift',
-    detail: 'Delivers stronger forecasts than traditional EDI-only planning across every active part, customer, and plant combination.',
+    detail: 'Outperforms EDI-only planning across every active part, customer, and plant.',
   },
   {
     stage: 'Emergency freight',
     shift: '$0 avoidable air freight',
-    detail: 'Flags demand and schedule anomalies early that previously triggered $30K emergency air shipments.',
+    detail: 'Flags schedule anomalies early that once triggered $30K air shipments.',
   },
 ];
 
@@ -94,7 +94,7 @@ const relatedLinks = [
             <p class="section-label">Automated Planning</p>
             <h1 class="mb-5">Stop planning in spreadsheets. Start making decisions.</h1>
             <p class="lead mb-8">
-              You run an ERP, yet demand planning still happens in fragile Excel workbooks. Ceres normalizes messy customer releases, catches exceptions automatically, and builds AI forecasts across every part, customer, and plant.
+              You run an ERP, yet planning still lives in fragile Excel files. Ceres normalizes releases, flags exceptions, and forecasts across every part and plant.
             </p>
             <div class="flex flex-wrap items-center gap-6">
               <a href={demoUrl} class="btn-primary">Book a custom demo</a>
@@ -125,9 +125,9 @@ const relatedLinks = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2 class="mb-4">Between your ERP and your decisions sits a costly gap.</h2>
+            <h2 class="mb-4">A costly gap sits between your ERP and your decisions.</h2>
             <p class="text-on-surface-variant">
-              When you supply multiple OEMs, manual reconciliation breaks down. Teams spend days stitching spreadsheets instead of resolving supply risk.
+              Across multiple OEMs, manual reconciliation breaks down. Teams spend days stitching sheets instead of fixing supply risk.
             </p>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
@@ -147,28 +147,28 @@ const relatedLinks = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
-            <h2 class="mb-4">Weekly coverage tied directly to customer demand.</h2>
+            <h2 class="mb-4">Weekly coverage tied to customer demand.</h2>
             <p class="mb-6 text-on-surface-variant">
-              Ceres connects normalized customer releases, ERP snapshots, finished-goods stock, and bill-of-materials usage directly to upstream parts without changing your core ERP, so planners catch shortages before schedules lock.
+              Ceres links releases, ERP stock, and BOM usage directly to upstream parts so planners catch shortages early.
             </p>
             <ul class="space-y-3 text-sm text-on-surface">
               <li class="flex items-start gap-3">
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                   <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                 </svg>
-                <span>Nets finished-goods inventory before computing upstream part requirements</span>
+                <span>Nets finished-goods stock before computing part requirements</span>
               </li>
               <li class="flex items-start gap-3">
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                   <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                 </svg>
-                <span>Places ERP shortage dates side by side with Ceres calculated coverage</span>
+                <span>Shows ERP shortage dates beside Ceres coverage</span>
               </li>
               <li class="flex items-start gap-3">
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                   <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                 </svg>
-                <span>Exports live-formula Excel workbooks planners can inspect row by row</span>
+                <span>Exports live-formula Excel workbooks for row-by-row checks</span>
               </li>
             </ul>
           </div>
@@ -184,7 +184,7 @@ const relatedLinks = [
                 class="block h-auto w-full rounded-[1px]"
               />
               <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
-                <span class="text-secondary">Weekly demand-to-supply coverage across active part families with live formula export.</span>
+                <span class="text-secondary">Weekly demand-to-supply coverage with live formula export.</span>
                 <span class="font-mono text-label uppercase text-outline">Sample Tier 1 data</span>
               </figcaption>
             </figure>
@@ -197,7 +197,7 @@ const relatedLinks = [
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Measurable outcomes across every planning cycle.</h2>
+          <h2>Measured outcomes every planning cycle.</h2>
         </div>
         <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
           <span class="lg:col-span-3">Stage</span>
@@ -208,7 +208,7 @@ const relatedLinks = [
           {results.map(({ stage, shift, detail }) => (
             <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{stage}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-3">{shift}</p>
+              <p class="text-sm text-secondary lg:col-span-3">{shift}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-6">{detail}</p>
             </div>
           ))}
@@ -227,9 +227,9 @@ const relatedLinks = [
     <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
-          <h2 class="mb-4">Close the gap between your ERP and your planning decisions.</h2>
+          <h2 class="mb-4">Close the gap between your ERP and planning.</h2>
           <p class="lead">
-            Bring one customer release and ERP extract to see Ceres flag exceptions and reconcile coverage in 20 minutes.
+            Bring one customer release and ERP extract to see coverage reconciled in 20 minutes.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">Book a custom demo</a>

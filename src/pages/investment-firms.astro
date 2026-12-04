@@ -12,17 +12,17 @@ const contrasts = [
   {
     before: 'Manual macro reconciliation slows every research cycle',
     after:
-      'Analysts lose days pulling commodity series, currency feeds, and policy updates into disconnected spreadsheets. Ceres feeds structured external drivers straight into your research models so teams focus on conviction and sizing.',
+      'Analysts lose days pulling commodities, FX, and policy feeds into sheets. Ceres feeds structured drivers into your models so teams focus on sizing.',
   },
   {
     before: 'Portfolio supply exposure hides below headline financials',
     after:
-      'Quarterly filings rarely show where portfolio companies rely on concentrated raw materials, fragile freight corridors, or tariff-sensitive origins. Ceres maps holdings and target footprints against upstream commodity and policy drivers.',
+      'Filings hide concentrated raw materials, fragile lanes, and tariff-sensitive origins. Ceres maps holdings and targets to upstream commodity and policy drivers.',
   },
   {
     before: 'Diligence memos stay locked to static snapshots',
     after:
-      'Point-in-date spreadsheets break as soon as trade rules, freight rates, or input prices shift. Ceres pairs automated target screening with interactive scenario stress tests so deal teams quantify margin risk before signing.',
+      'Static sheets break once trade rules, freight, or input costs shift. Ceres pairs target screening with interactive stress tests to size margin risk.',
   },
 ];
 
@@ -35,11 +35,11 @@ const capabilities = [
     alt: 'Ceres policy uncertainty view overlaying US trade policy and government spending uncertainty spikes above two standard deviations against two-month lagged forecast error curves',
     caption: 'Policy uncertainty spikes overlaid against two-month lagged forecast error curves.',
     tag: 'Sample policy data',
-    text: 'Detect abnormal spikes in trade policy, tariff announcements, and fiscal uncertainty, then measure how those shocks propagate into forecast error and input cost volatility over subsequent months.',
+    text: 'Spot abnormal trade policy, tariff, and fiscal uncertainty spikes, then measure pass-through into forecast error and input cost volatility.',
     points: [
-      'Flags uncertainty spikes above rolling two-sigma baselines automatically',
-      'Measures lagged pass-through from policy shocks into cost and forecast variance',
-      'Connects tariff and origin shifts directly to portfolio company margin exposure',
+      'Flags uncertainty spikes above two-sigma baselines automatically',
+      'Measures lagged pass-through from policy shocks to cost variance',
+      'Links tariff and origin shifts to portfolio margin risk',
     ],
   },
   {
@@ -50,11 +50,11 @@ const capabilities = [
     alt: 'Ceres Scenario Studio showing adjustable cost, demand, macro, supply, and climate drivers with lag windows, baseline index change, walk-forward error, and sorted driver impact breakdown',
     caption: 'Interactive multi-driver cost and margin stress testing with ranked factor attribution.',
     tag: 'Sample scenario data',
-    text: 'Stress-test commodity prices, energy, freight, labor, and macro drivers with explicit lag windows. Compare baseline index movement, walk-forward error, and ranked factor impact without rebuilding models by hand.',
+    text: 'Stress-test commodities, energy, freight, labor, and macro drivers with explicit lags. Compare baseline index shifts, walk-forward error, and factor impact without rebuilding models.',
     points: [
-      'Tests single-factor or compounding shocks across costs, macro, inventory, and climate',
-      'Ranks every driver by impact magnitude so investment committees see what moves margins',
-      'Exports auditable diligence briefs and live-formula Excel workbooks for deal models',
+      'Tests single or compounding cost, macro, and climate shocks',
+      'Ranks drivers by impact so committees see margin movers',
+      'Exports diligence briefs and live-formula Excel deal models',
     ],
   },
 ];
@@ -62,23 +62,23 @@ const capabilities = [
 const workflows = [
   {
     workflow: 'Quantitative signal modeling',
-    inputs: 'Macro, FX, commodity futures, inventory, and policy series',
-    output: 'Ranked driver correlations, feature importance, and side-by-side model error comparison fed straight into proprietary models.',
+    inputs: 'Macro, FX, commodity futures, inventory, policy series',
+    output: 'Ranked correlations, feature importance, and error tables for proprietary models.',
   },
   {
     workflow: 'Portfolio exposure mapping',
-    inputs: 'Holdings footprints + supplier origins, freight lanes, and tariff schedules',
-    output: 'Multi-tier exposure views isolating which portfolio companies face raw material, policy, or logistics disruption first.',
+    inputs: 'Holdings footprints, supplier origins, freight lanes, tariffs',
+    output: 'Multi-tier views isolating holdings exposed to material, policy, or freight shocks.',
   },
   {
     workflow: 'Pre-deal due diligence',
-    inputs: 'Target cost structure + historical commodity, policy, and climate shocks',
-    output: 'Automated screening dossiers and stress-tested margin ranges ready for investment committee review.',
+    inputs: 'Target cost structure, commodity, policy, and climate shocks',
+    output: 'Automated screening dossiers and stress-tested margin ranges for deal committees.',
   },
   {
     workflow: 'Custom risk scorecards',
-    inputs: 'Proprietary analyst weightings + continuous external signal monitors',
-    output: 'Asset and sector risk scorecards updated on schedule, delivered via dashboard, API, or live-formula Excel.',
+    inputs: 'Analyst weightings and continuous external signal monitors',
+    output: 'Scheduled asset and sector scorecards via dashboard, API, or Excel.',
   },
 ];
 
@@ -104,7 +104,7 @@ const relatedLinks = [
             <p class="section-label">Investment Firms &amp; Diligence</p>
             <h1 class="mb-5">Quantify portfolio supply and macro exposure before shocks hit earnings.</h1>
             <p class="lead mb-8">
-              Ceres connects your internal investment models, portfolio holdings, and diligence targets to structured commodity, currency, trade policy, and supply signals without rebuilding your data stack.
+              Ceres links your investment models, holdings, and diligence targets to commodity, FX, trade policy, and supply signals without rebuilding your stack.
             </p>
             <div class="flex flex-wrap items-center gap-6">
               <a href={demoUrl} class="btn-primary">Book a demo</a>
@@ -221,7 +221,7 @@ const relatedLinks = [
           {workflows.map(({ workflow, inputs, output }) => (
             <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{workflow}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-4">{inputs}</p>
+              <p class="text-sm text-secondary lg:col-span-4">{inputs}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
             </div>
           ))}
@@ -231,7 +231,7 @@ const relatedLinks = [
           <div class="lg:col-span-5">
             <h2 class="mb-4">Auditable outputs inside a private customer boundary.</h2>
             <p class="text-on-surface-variant">
-              Every correlation, shock lag, and scenario score traces back to source series and model error tables rather than black-box commentary. Proprietary holdings and diligence files stay inside your dedicated environment with zero public model sharing.
+              Every correlation, lag, and scenario score traces to source series and error tables. Holdings stay in your dedicated environment with zero public sharing.
             </p>
           </div>
           <div class="lg:col-span-7">
@@ -243,7 +243,7 @@ const relatedLinks = [
                 ))}
               </div>
               <p class="mt-4 text-sm text-on-surface-variant">
-                Pull structured external signals directly into Python, SQL, or deal-model spreadsheets, or review shared scorecards and trade exposure briefs in the dashboard.
+                Pull structured signals into Python, SQL, or deal spreadsheets, or review scorecards and trade briefs in the dashboard.
               </p>
             </div>
           </div>
@@ -264,7 +264,7 @@ const relatedLinks = [
         <div class="max-w-2xl">
           <h2 class="mb-4">Test Ceres on one portfolio company, commodity, or diligence target.</h2>
           <p class="lead">
-            Bring one sector thesis or portfolio footprint and review external driver attribution, policy shock sensitivity, and scenario outputs in a 20-minute walkthrough.
+            Bring one thesis or portfolio footprint to review driver attribution, policy sensitivity, and scenarios in 20 minutes.
           </p>
         </div>
         <div class="flex shrink-0 flex-wrap items-center gap-6">

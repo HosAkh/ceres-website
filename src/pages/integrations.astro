@@ -8,20 +8,20 @@ const systems = ['SAP S/4HANA', 'SAP ERP / IBP', 'Kinaxis', 'Blue Yonder', 'o9 S
 
 const realWorld = [
   {
-    title: 'Map each file layout once',
-    text: 'Different plants, account managers, and suppliers send files with different headers and columns. Map a format once into your shared model and Ceres recognizes it on every future upload.',
+    title: 'Map each layout once',
+    text: 'Plants and suppliers use different headers and columns. Map a layout once and Ceres recognizes every upload.',
   },
   {
     title: 'Built for ERP and Excel quirks',
-    text: 'Preserves leading zeros on part identifiers, cleans trailing spaces, merges multi-tab supplier workbooks, and tracks part-number handoffs without breaking your history.',
+    text: 'Keeps leading zeros, strips trailing spaces, merges multi-tab workbooks, and tracks part handoffs cleanly.',
   },
   {
-    title: 'Layer in manual team context',
-    text: 'Combine system records with operational knowledge that never sits in an ERP: plant shutdowns, promotions, customer moves, or proprietary market and crop reports.',
+    title: 'Add manual team context',
+    text: 'Pair ERP records with team context: plant shutdowns, promotions, customer moves, or market reports.',
   },
   {
-    title: 'Global external feeds with clear refresh cadences',
-    text: 'Pairs internal records with vetted external data across North America, Europe, Asia, and the Middle East. Refresh rates match each source, from daily market and weather series to periodic regional datasets.',
+    title: 'Global feeds on source cadences',
+    text: 'Pairs internal records with external data across North America, Europe, Asia, and the Middle East on each source cadence.',
   },
 ];
 
@@ -29,27 +29,27 @@ const paths = [
   {
     path: 'ERP & planning',
     formats: 'SAP S/4HANA, SAP MRP / MB51, Kinaxis, Blue Yonder, o9',
-    usage: 'Pull demand, inventory, and purchasing records, then feed reconciled outputs back into your system of record.',
+    usage: 'Pull demand, inventory, and purchasing records, then send reconciled outputs back.',
   },
   {
     path: 'Secure file drops',
     formats: 'SFTP, Azure Storage, Couchdrop, Excel, CSV',
-    usage: 'Start pilots in days using the exports your team already pulls while IT reviews direct system credentials.',
+    usage: 'Launch pilots in days from existing exports while IT reviews direct access.',
   },
   {
     path: 'Databases & warehouses',
     formats: 'PostgreSQL, Snowflake, BigQuery, SQL Server, Data Lakes',
-    usage: 'Read historical snapshots and ongoing tables directly with zero wholesale data migration.',
+    usage: 'Read historical tables directly without a data migration.',
   },
   {
     path: 'REST APIs',
     formats: 'Authenticated JSON endpoints',
-    usage: 'Stream forecasts, risk scores, and model outputs straight into internal applications and workflows.',
+    usage: 'Push forecasts, risk scores, and outputs straight into internal apps.',
   },
   {
     path: 'Reports & PDFs',
-    formats: 'Supplier PDFs, contracts, expert market and crop reports',
-    usage: 'Extract structured signals from unstructured documents alongside your quantitative records.',
+    formats: 'Supplier PDFs, contracts, market and crop reports',
+    usage: 'Pull structured signals from unstructured documents alongside numeric records.',
   },
 ];
 ---
@@ -66,26 +66,26 @@ const paths = [
         <div class="grid items-start gap-12 lg:grid-cols-12">
           <div class="lg:col-span-6">
             <p class="section-label">Integrations</p>
-            <h1 class="mb-5">Start with your existing exports today. Automate ERP sync when IT is ready.</h1>
+            <h1 class="mb-5">Start with today's exports. Automate ERP sync when IT is ready.</h1>
             <p class="lead mb-8">
-              Ceres works alongside SAP, Kinaxis, Blue Yonder, o9, APIs, and the spreadsheets your team already pulls, with zero rip-and-replace.
+              Works beside SAP, Kinaxis, Blue Yonder, o9, APIs, and your team's spreadsheets. No rip-and-replace.
             </p>
             <a href={demoUrl} class="btn-primary">See it on your files</a>
           </div>
 
           <div class="overflow-hidden rounded-sm ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.12),0_20px_44px_-12px_rgba(0,0,0,0.55)] lg:col-span-6">
             <div class="border-b border-on-surface/10 border-l-2 border-l-primary bg-surface-container p-6 lg:p-7">
-              <span class="mb-2 block font-mono text-label uppercase text-primary">Stage 01 · Days to first results</span>
+              <span class="mb-2 block font-mono text-label uppercase text-primary">Stage 01 · Fast pilot</span>
               <h2 class="heading-card mb-2.5 normal-case tracking-normal text-on-surface">Start with secure file drops</h2>
               <p class="text-sm text-on-surface-variant">
-                Drop in the SAP snapshots, EDI forecasts, spreadsheets, or supplier workbooks your team already exports, or point Ceres at Azure, SFTP, or Couchdrop. Our engineers handle the mapping so you test live results immediately.
+                Drop in SAP extracts, EDI releases, or supplier sheets via Azure, SFTP, or Couchdrop. Our engineers map them so you see results fast.
               </p>
             </div>
             <div class="bg-surface-container-low p-6 lg:p-7">
               <span class="mb-2 block font-mono text-label uppercase text-outline">Stage 02 · Automated sync</span>
               <h2 class="heading-card mb-2.5 normal-case tracking-normal text-on-surface">Connect straight to your stack</h2>
               <p class="text-sm text-on-surface-variant">
-                Once results are proven and IT approves direct access, connect Ceres to your ERP, SQL warehouse, or REST APIs so refreshes run automatically and feed outputs back into your system of record.
+                Once IT approves access, connect Ceres to your ERP, SQL warehouse, or REST APIs for automatic refreshes and write-backs.
               </p>
             </div>
           </div>
@@ -110,7 +110,7 @@ const paths = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2>Built for messy spreadsheets, changing codes, and global feeds.</h2>
+            <h2>Built for messy files, shifting codes, and global feeds.</h2>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
             {realWorld.map(({ title, text }) => (
@@ -139,7 +139,7 @@ const paths = [
           {paths.map(({ path, formats, usage }) => (
             <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{path}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-4">{formats}</p>
+              <p class="text-sm text-secondary lg:col-span-4">{formats}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-5">{usage}</p>
             </div>
           ))}
@@ -151,8 +151,8 @@ const paths = [
     <section class="border-t border-on-surface/10 bg-surface bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
-          <h2 class="mb-4">Test Ceres on your own exports in 20 minutes.</h2>
-          <p class="lead">Bring one spreadsheet or ERP extract and we will show how it maps into Ceres.</p>
+          <h2 class="mb-4">Test Ceres on your exports in 20 minutes.</h2>
+          <p class="lead">Bring one spreadsheet or ERP extract to see it mapped live.</p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">See it on your files</a>
       </div>

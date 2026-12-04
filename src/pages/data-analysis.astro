@@ -12,38 +12,38 @@ const securityUrl = `${base}security-trust/`;
 const profileSpecs = [
   {
     label: 'Turnaround',
-    value: 'Compresses multi-week manual data blending into minutes',
+    value: 'Cuts multi-week data blending down to minutes',
   },
   {
     label: 'Scale',
-    value: 'Handles terabyte-scale internal tables and external feeds',
+    value: 'Runs on terabyte-scale tables and external feeds',
   },
   {
     label: 'Unstructured text',
-    value: 'Classifies reports, logs, and notes automatically at volume',
+    value: 'Classifies reports, logs, and notes at scale',
   },
   {
     label: 'Integration',
-    value: 'Direct database reads, REST APIs, and live-formula Excel exports',
+    value: 'Direct SQL reads, REST APIs, and live-formula Excel',
   },
   {
     label: 'Isolation',
-    value: 'Dedicated private customer database with zero public LLM sharing',
+    value: 'Private customer database with zero public LLM sharing',
   },
 ];
 
 const bottlenecks = [
   {
-    title: 'Analysts trapped compiling files',
-    text: 'Operations and risk analysts spend entire days downloading, cleaning, and joining external tables instead of interpreting what changed.',
+    title: 'Analysts stuck compiling files',
+    text: 'Teams spend days downloading, cleaning, and joining external tables instead of acting.',
   },
   {
-    title: 'Stale snapshots across teams',
-    text: 'Disconnected extracts go outdated between review cycles, leaving leadership with blind spots across regions and suppliers.',
+    title: 'Stale team snapshots',
+    text: 'Separate extracts go stale between cycles, creating blind spots across regions and suppliers.',
   },
   {
-    title: 'Unstructured records that resist scale',
-    text: 'Manual review and tagging of vendor briefs, field notes, and market reports breaks down once volumes reach thousands of rows.',
+    title: 'Unstructured text that will not scale',
+    text: 'Manual tagging of vendor briefs, notes, and reports breaks down past a few thousand rows.',
   },
 ];
 
@@ -51,27 +51,27 @@ const workflows = [
   {
     useCase: 'Supply risk scorecards',
     inputs: 'Supplier registers + weather, logistics, and market series',
-    output: 'Live risk and opportunity scores ranked by exposure with source row lineage.',
+    output: 'Ranked exposure scores with full source row links.',
   },
   {
     useCase: 'Portfolio exposure mapping',
-    inputs: 'Internal asset tables + geospatial and hazard layers',
-    output: 'Location-level exposure maps across plants, warehouses, and transit corridors.',
+    inputs: 'Asset tables + geospatial and hazard layers',
+    output: 'Location exposure maps across plants, warehouses, and routes.',
   },
   {
-    useCase: 'Geospatial audience targeting',
-    inputs: 'Account records + demographic and regional indicators',
-    output: 'Territory-level segmentation aligned cleanly to existing database keys.',
+    useCase: 'Geospatial targeting',
+    inputs: 'Account records + demographic and regional feeds',
+    output: 'Territory segments tied directly to your database keys.',
   },
   {
     useCase: 'Text categorization',
     inputs: 'Contracts, supplier PDFs, logs, and free-text notes',
-    output: 'Instant structured classification across unstructured document sets.',
+    output: 'Structured tags across large unstructured document sets.',
   },
   {
-    useCase: 'Demand & what-if simulations',
-    inputs: 'Historical orders + macro, commodity, and tariff drivers',
-    output: 'Scenario outputs showing expected volume and margin shifts before conditions hit.',
+    useCase: 'What-if simulations',
+    inputs: 'Order history + macro, commodity, and tariff drivers',
+    output: 'Volume and margin projections before market shifts hit.',
   },
 ];
 
@@ -97,9 +97,9 @@ const relatedLinks = [
         <div class="grid items-start gap-12 lg:grid-cols-12">
           <div class="lg:col-span-6">
             <p class="section-label">Data Analysis &amp; External Signals</p>
-            <h1 class="mb-5">Map external data onto internal records to automate complex analysis.</h1>
+            <h1 class="mb-5">Map external signals onto internal records.</h1>
             <p class="lead mb-8">
-              Connect internal systems to geospatial, demographic, weather, and market signals. Ceres blends disparate datasets automatically to build scorecards, map exposures, and classify records without weeks of manual spreadsheet work.
+              Pair internal tables with geospatial, weather, and market feeds to build scorecards, map exposure, and classify records in minutes.
             </p>
             <div class="flex flex-wrap items-center gap-6">
               <a href={demoUrl} class="btn-primary">Book a demo</a>
@@ -130,9 +130,9 @@ const relatedLinks = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2 class="mb-4">Manual reconciliation holds analysis teams back.</h2>
+            <h2 class="mb-4">Manual blending holds analysis teams back.</h2>
             <p class="text-on-surface-variant">
-              Your internal assets sit in your database while weather, demographic, and market signals live everywhere else. Stitching them by hand stalls every review cycle.
+              Internal records live in your database while weather, demographic, and market feeds sit elsewhere. Joining them by hand stalls every cycle.
             </p>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
@@ -152,28 +152,28 @@ const relatedLinks = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
-            <h2 class="mb-4">Overlay external market signals onto internal baselines.</h2>
+            <h2 class="mb-4">Overlay market feeds onto internal baselines.</h2>
             <p class="mb-6 text-on-surface-variant">
-              Skip custom ETL pipelines. Pair daily raw material prices and exchange rate series directly with internal budget rates and shared team notes so analysts spot variance immediately.
+              Skip custom ETL. Pair daily commodity prices and FX series with internal budget rates and notes so variance stands out.
             </p>
             <ul class="space-y-3 text-sm text-on-surface">
               <li class="flex items-start gap-3">
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                   <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                 </svg>
-                <span>Compares rolling 12-month market series against fixed internal budget rates</span>
+                <span>Compares rolling 12-month market series against budget rates</span>
               </li>
               <li class="flex items-start gap-3">
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                   <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                 </svg>
-                <span>Monitors external commodity prices with saved threshold alerts</span>
+                <span>Tracks commodity prices with saved threshold alerts</span>
               </li>
               <li class="flex items-start gap-3">
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                   <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                 </svg>
-                <span>Keeps qualitative team context attached beside quantitative outputs</span>
+                <span>Keeps team notes beside quantitative charts</span>
               </li>
             </ul>
           </div>
@@ -189,7 +189,7 @@ const relatedLinks = [
                 class="block h-auto w-full rounded-[1px]"
               />
               <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
-                <span class="text-secondary">External currency and raw material feeds overlaid onto internal budget benchmarks and notes.</span>
+                <span class="text-secondary">Currency and raw material feeds overlaid on internal budget rates.</span>
                 <span class="font-mono text-label uppercase text-outline">Sample signal view</span>
               </figcaption>
             </figure>
@@ -202,7 +202,7 @@ const relatedLinks = [
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Five analysis workflows replacing manual spreadsheets.</h2>
+          <h2>Five workflows replacing manual spreadsheets.</h2>
         </div>
         <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
           <span class="lg:col-span-3">Workflow</span>
@@ -213,7 +213,7 @@ const relatedLinks = [
           {workflows.map(({ useCase, inputs: rowInputs, output }) => (
             <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{useCase}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-4">{rowInputs}</p>
+              <p class="text-sm text-secondary lg:col-span-4">{rowInputs}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
             </div>
           ))}
@@ -232,9 +232,9 @@ const relatedLinks = [
     <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
-          <h2 class="mb-4">Ready to see outside signals mapped onto your own data?</h2>
+          <h2 class="mb-4">See external signals mapped onto your data.</h2>
           <p class="lead">
-            Stop losing weeks to manual reconciliation. Bring one internal file and see how Ceres overlays external feeds in 20 minutes.
+            Bring one internal file and see external feeds overlaid in 20 minutes.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">Book a demo</a>

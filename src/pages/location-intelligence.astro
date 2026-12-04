@@ -7,61 +7,61 @@ const pilotsUrl = `${base}pilots/`;
 
 const contrasts = [
   {
-    before: 'Site evaluation takes days across disconnected GIS portals',
+    before: 'Site screening drags across GIS portals',
     after:
-      'Overlay US county and Canadian provincial parcel boundaries, ETJ and zoning lines, electrical providers, and military or municipal spacing rules in one map.',
+      'Overlay US and Canadian parcels, ETJ, zoning, utilities, and spacing rules in one map.',
   },
   {
-    before: 'Sales and leasing teams prospect without corridor proof',
+    before: 'Sales teams pitch without corridor proof',
     after:
-      'Pair face vacancy heatmaps with roadway traffic counts, collision density, and neighbor business tables so reps walk into pitches with exact corridor demand.',
+      'Pair vacancy heatmaps with DOT traffic, crash density, and nearby businesses for exact corridor demand.',
   },
   {
-    before: 'Revenue, lease costs, and POP verification live in separate trackers',
+    before: 'Revenue, leases, and POP sit apart',
     after:
-      'Track digital and static revenue against lease obligations, fabricator bids, and Proof-of-Performance verification in one auditable workspace.',
+      'Track digital and static billing against lease costs, fabricator bids, and Proof-of-Performance in one view.',
   },
 ];
 
 const mappingPoints = [
-  'Overlays US county and Canadian provincial parcels, ETJ lines, zoning, and electrical territories',
-  'Verifies municipal, highway, and military spacing rules directly across candidate parcels',
-  'Joins face vacancy heatmaps with DOT traffic counts, crash density, and nearby business tables',
+  'Overlays US and Canadian parcels, ETJ, zoning, and utilities',
+  'Checks municipal, highway, and military spacing across parcels',
+  'Joins vacancy heatmaps with DOT traffic, crashes, and businesses',
 ];
 
 const portfolioPoints = [
-  'Tracks digital and static revenue trends beside lease obligations and upcoming renewals',
-  'Centralizes fabricator bids, build schedules, and Proof-of-Performance verification',
-  'Exports itemized market and face performance sheets with live Excel formulas',
+  'Tracks digital and static revenue beside leases and renewals',
+  'Centralizes fabricator bids, build schedules, and Proof-of-Performance',
+  'Exports itemized market and face sheets with Excel formulas',
 ];
 
 const workflowRows = [
   {
-    area: 'Parcel & regulatory screening',
-    signals: 'County/provincial parcels, ETJ/zoning, utility territories, distance checks',
-    output: 'Compliant candidate site shortlists with instant spacing and rule verification',
+    area: 'Parcel & regulatory',
+    signals: 'US and Canadian parcels, ETJ, zoning, utilities, spacing',
+    output: 'Compliant site shortlists with instant spacing verification',
   },
   {
     area: 'Corridor traffic & safety',
-    signals: 'DOT traffic counts, crash hotspots, highway arterial overlays',
-    output: 'Quantified corridor visibility and audience density tied directly to active and vacant faces',
+    signals: 'DOT traffic counts, crash hotspots, highway overlays',
+    output: 'Corridor visibility and density tied to active and vacant faces',
   },
   {
-    area: 'Business & partner prospecting',
-    signals: 'Vacancy heatmaps, local business directories, neighbor demographics',
-    output: 'Prioritized sales call lists matched to open inventory within target radii',
+    area: 'Business prospecting',
+    signals: 'Vacancy heatmaps, business directories, neighbor demographics',
+    output: 'Prioritized sales call lists matched to open faces by radius',
   },
   {
     area: 'Leasing, bids & finance',
-    signals: 'Lease ledgers, digital/static billing, fabricator bids, POP cameras',
-    output: 'Weekly revenue vs. lease cost tracking, renewal alerts, and auditable finance exports',
+    signals: 'Lease ledgers, digital/static billing, bids, POP cameras',
+    output: 'Weekly revenue vs. lease tracking, renewals, and Excel exports',
   },
 ];
 ---
 
 <Layout
   title="Location & Out-of-Home Intelligence Software | Ceres"
-  description="Ceres joins your billboard inventory, parcel records, and lease ledgers with live DOT traffic, collision feeds, zoning boundaries, and local business data so out-of-home and real estate teams price, prospect, and lease faster."
+  description="Ceres joins billboard inventories, parcels, and lease ledgers with live DOT traffic, crashes, zoning, and local business data."
 >
   <main id="main">
     <!-- Hero -->
@@ -70,9 +70,9 @@ const workflowRows = [
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
             <p class="section-label">Out-of-Home &amp; Location Intelligence</p>
-            <h1 class="mb-5">Map every site, corridor, and lease against live geospatial signals.</h1>
+            <h1 class="mb-5">Map every site, corridor, and lease with live geospatial signals.</h1>
             <p class="lead mb-8">
-              Ceres joins your billboard inventory, parcel records, and lease ledgers with live DOT traffic, collision feeds, zoning boundaries, and local business data so out-of-home and real estate teams price, prospect, and lease faster.
+              Ceres joins billboard inventories, parcels, and lease ledgers with live DOT traffic, crashes, zoning, and local business data.
             </p>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
               <a href={demoUrl} class="btn-primary">See it on your markets</a>
@@ -94,9 +94,9 @@ const workflowRows = [
               />
               <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
                 <span class="text-secondary">
-                  Highway corridor crash hotspots and active vs. vacant billboard faces in one GIS view.
+                  Highway crash hotspots and active vs. vacant faces in one map.
                 </span>
-                <span class="font-mono text-label uppercase text-outline">Sample US &amp; Canada OOH data</span>
+                <span class="font-mono text-label uppercase text-outline">Sample OOH data</span>
               </figcaption>
             </figure>
           </div>
@@ -109,7 +109,7 @@ const workflowRows = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2>Static spreadsheets miss what drives site yield and compliance.</h2>
+            <h2>Static sheets miss what drives yield and compliance.</h2>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
             {contrasts.map(({ before, after }) => (
@@ -127,7 +127,7 @@ const workflowRows = [
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Geospatial site screening and portfolio tracking in one workspace.</h2>
+          <h2>Site screening and portfolio tracking in one workspace.</h2>
         </div>
 
         <div class="space-y-16 lg:space-y-20">
@@ -135,10 +135,10 @@ const workflowRows = [
           <div class="grid items-start gap-8 border-b border-on-surface/10 pb-16 lg:grid-cols-12 lg:gap-12 lg:pb-20">
             <div class="lg:col-span-5">
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">
-                Interactive parcel GIS, traffic, and vacancy mapping
+                Parcel GIS, traffic, and vacancy mapping
               </h3>
               <p class="text-on-surface-variant">
-                Screen candidate locations and active corridors without jumping across county portals, DOT tables, and static PDFs. Ceres layers your sign inventory onto live parcel, zoning, utility, and traffic feeds so real estate and sales teams move from map to shortlist in one view.
+                Screen candidate sites and corridors without jumping across county portals, DOT tables, and PDFs. Layer signs onto live parcel, zoning, utility, and traffic feeds.
               </p>
             </div>
 
@@ -170,10 +170,10 @@ const workflowRows = [
           <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:order-2 lg:col-span-5">
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">
-                Portfolio revenue, lease cost, and operations tracking
+                Portfolio revenue, leases, and operations
               </h3>
               <p class="mb-6 text-on-surface-variant">
-                Monitor digital and static billing alongside lease costs, renewal schedules, fabricator bids, and Proof-of-Performance checks across every market. Drill from portfolio totals down to individual face numbers and export clean finance workbooks.
+                Track digital and static billing beside lease costs, renewals, bids, and Proof-of-Performance. Drill to individual faces and export formula Excel.
               </p>
               <ul class="space-y-3 text-sm text-on-surface">
                 {portfolioPoints.map((point) => (
@@ -218,18 +218,18 @@ const workflowRows = [
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Four workflows out-of-home and real estate teams run in Ceres.</h2>
+          <h2>Four workflows out-of-home teams run in Ceres.</h2>
         </div>
         <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
           <span class="lg:col-span-3">Area</span>
-          <span class="lg:col-span-4">Signals &amp; layers combined</span>
-          <span class="lg:col-span-5">What your team gets</span>
+          <span class="lg:col-span-4">Signals combined</span>
+          <span class="lg:col-span-5">Output</span>
         </div>
         <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
           {workflowRows.map(({ area, signals, output }) => (
             <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{area}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-4">{signals}</p>
+              <p class="text-sm text-secondary lg:col-span-4">{signals}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
             </div>
           ))}
@@ -241,9 +241,9 @@ const workflowRows = [
     <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
-          <h2 class="mb-4">Test Ceres on one corridor or market footprint.</h2>
+          <h2 class="mb-4">Test Ceres on one corridor or market.</h2>
           <p class="lead">
-            Bring one market's site inventory and lease ledger to see live parcel screening, corridor overlays, and revenue tracking in 20 minutes.
+            Bring one market inventory and lease ledger. See parcel screening, overlays, and revenue in 20 minutes.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">See it on your markets</a>

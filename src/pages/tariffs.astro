@@ -6,72 +6,72 @@ const demoUrl = `${base}book-a-demo/`;
 
 const contrasts = [
   {
-    before: 'Origin checks stall across spreadsheets and PDFs',
+    before: 'Origin checks stall in spreadsheets',
     after:
-      'Upload an SAP bill of materials to see where part cost sits, apply the exact tariff-code rule, and flag non-qualifying components before parts cross the border.',
+      'Upload an SAP BOM to see part cost origin, apply exact HTS rules, and flag non-qualifying parts before shipping.',
   },
   {
-    before: 'Overlapping PSC and protest filings distort refund totals',
+    before: 'Overlapping PSC and protests distort totals',
     after:
-      'When the same customs entry appears in both a Post Summary Correction and a protest file, Ceres separates each claim bucket so finance knows what is cleared to release and what stays in suspense.',
+      'When one entry appears in both a PSC and protest, Ceres separates cleared cash from suspense without double-counting.',
   },
   {
-    before: 'Customer tariff allocations are slow to verify and defend',
+    before: 'Customer allocations are slow to defend',
     after:
-      'Link duty entries directly to customer contracts, tariff programs, and override rates so finance allocates recovered cash cleanly and exports live-formula workbooks for review.',
+      'Link duty entries to customer contracts and override rates, then export live-formula Excel workbooks for finance.',
   },
 ];
 
 const recoveryStates = [
   {
-    state: 'Booked, not yet claimed',
+    state: 'Booked, not claimed',
     mechanism: 'Pending filing',
-    detail: 'Duty entries ingested from ERP and broker files awaiting claim submission.',
+    detail: 'ERP and broker duty entries awaiting claim.',
   },
   {
     state: 'Claimed, awaiting refund',
     mechanism: 'PSC / Protest / CAPE',
-    detail: 'Submitted claims tracked by entry number, tariff program, and filing channel.',
+    detail: 'Claims tracked by entry, program, and channel.',
   },
   {
     state: 'Recovered: in suspense',
-    mechanism: 'Cleared with open items',
-    detail: 'Refunded cash held cleanly while overlapping protest lines or customer rules settle.',
+    mechanism: 'Open overlap',
+    detail: 'Refunded cash held while protests or rules settle.',
   },
   {
     state: 'Recovered: allocated',
-    mechanism: 'Finalized to customer',
-    detail: 'Verified refund cash matched to customer accounts with full row-level traceability.',
+    mechanism: 'Finalized',
+    detail: 'Verified refunds matched to customers with row traceability.',
   },
 ];
 
 const specRows = [
   {
     area: 'HTS & origin rules',
-    tracks: 'Product tariff codes, tariff-shift rules, regional value content, BOM cost shares',
-    output: 'Part-level qualification verdicts with saved rule history and review tracking',
+    tracks: 'HTS codes, tariff shifts, RVC, BOM cost shares',
+    output: 'Part qualification verdicts with saved rule history',
   },
   {
     area: 'Supplier certificates',
-    tracks: 'Annual USMCA solicitation workbooks, supplier responses, certificate dates',
-    output: 'Live vendor status list highlighting missing certificates and upcoming renewals',
+    tracks: 'Annual USMCA solicitations, replies, expiry dates',
+    output: 'Live vendor list flagging missing certificates and renewals',
   },
   {
     area: 'Customs & refund filings',
-    tracks: 'Entry-level duties across PSC, Protest, CAPE, and unclaimed bookings',
-    output: 'Reconciled dollar totals by customer, tariff type, claim mechanism, and month',
+    tracks: 'PSC, Protest, CAPE, and unclaimed entry duties',
+    output: 'Reconciled totals by customer, tariff, mechanism, and month',
   },
   {
     area: 'Finance rules & audit',
-    tracks: 'Workbook allocation rules vs. proposed rules, interest, customer overrides',
-    output: 'Side-by-side rule comparison and live-formula Excel exports for finance sign-off',
+    tracks: 'Workbook vs. proposed rules, interest, overrides',
+    output: 'Side-by-side rule checks and live-formula Excel exports',
   },
 ];
 ---
 
 <Layout
   title="Tariffs, USMCA Origin & Trade Recovery Software | Ceres"
-  description="Qualify USMCA origin directly from SAP bills of materials, manage yearly supplier certificates, and reconcile tariff refunds across PSCs, protests, and customer allocations."
+  description="Qualify USMCA origin from SAP BOMs, track annual supplier certificates, and reconcile PSC, protest, and customer tariff refunds."
 >
   <main id="main">
     <!-- Hero -->
@@ -80,9 +80,9 @@ const specRows = [
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
             <p class="section-label">Tariffs, USMCA & Trade Recovery</p>
-            <h1 class="mb-5">Qualify USMCA origin and track every tariff dollar to recovery.</h1>
+            <h1 class="mb-5">Qualify USMCA origin and track every tariff dollar.</h1>
             <p class="lead mb-8">
-              Ceres reads your SAP bills of materials, supplier certificates, and customs filings to check origin rules automatically and reconcile refunds across PSCs, protests, and customer allocations.
+              Ceres reads SAP BOMs, supplier certificates, and customs filings to verify origin and reconcile PSC, protest, and customer refunds.
             </p>
             <a href={demoUrl} class="btn-primary">See it on your files</a>
           </div>
@@ -98,7 +98,7 @@ const specRows = [
                 class="block h-auto w-full rounded-[1px]"
               />
               <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
-                <span class="text-secondary">Recovered, suspense, and customer allocation tracking across every filing.</span>
+                <span class="text-secondary">Recovered cash, suspense balances, and customer allocations per filing.</span>
                 <span class="font-mono text-label uppercase text-outline">Sample Tier 1 data</span>
               </figcaption>
             </figure>
@@ -112,7 +112,7 @@ const specRows = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2>Trade teams lose margin in the gaps between ERP, brokers, and finance.</h2>
+            <h2>Trade teams lose margin between ERP, brokers, and finance.</h2>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
             {contrasts.map(({ before, after }) => (
@@ -130,35 +130,35 @@ const specRows = [
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>One workspace for trade compliance and finance recovery.</h2>
+          <h2>One workspace for trade compliance and refund recovery.</h2>
         </div>
 
         <div class="space-y-20 lg:space-y-28">
           <!-- USMCA Origin -->
           <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-5">
-              <h3 class="mb-3 normal-case tracking-normal text-on-surface">USMCA origin qualification and supplier solicitation</h3>
+              <h3 class="mb-3 normal-case tracking-normal text-on-surface">USMCA origin and supplier solicitation</h3>
               <p class="mb-6 text-on-surface-variant">
-                Run repeatable origin verdicts on every product tariff code. Combine SAP bills of materials, saved tariff-shift and regional value content rules, and yearly supplier certificate tracking in one place.
+                Run repeatable origin verdicts per HTS code. Combine SAP BOMs, tariff-shift and RVC rules, and annual supplier certificates.
               </p>
               <ul class="space-y-3 text-sm text-on-surface">
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Calculates regional cost share directly from uploaded SAP BOMs</span>
+                  <span>Computes regional cost share straight from SAP BOMs</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Stores each product's HTS rule and logs every qualification check</span>
+                  <span>Saves HTS rules and logs every origin verdict</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Tracks annual supplier certificate solicitations, responses, and reminders</span>
+                  <span>Tracks annual supplier certificate solicitations, replies, and renewals</span>
                 </li>
               </ul>
             </div>
@@ -182,20 +182,20 @@ const specRows = [
             <div class="lg:order-2 lg:col-span-5">
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">Tariff refund and protest reconciliation</h3>
               <p class="mb-6 text-on-surface-variant">
-                Follow every tariff dollar from initial booking to recovered cash. Filter exposure by customer, tariff type, claim mechanism, or month, and test workbook rules against proposed allocation rules side by side.
+                Track every duty dollar from booking to recovery by customer, tariff type, or month, comparing workbook against proposed rules.
               </p>
               <ul class="space-y-3 text-sm text-on-surface">
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Separates PSC, Protest, CAPE, and unclaimed entries without overlap</span>
+                  <span>Separates PSC, Protest, CAPE, and unclaimed entries cleanly</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
                     <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
                   </svg>
-                  <span>Flags cleared PSC portions even while a related protest remains open</span>
+                  <span>Flags cleared PSC cash while a protest stays open</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
@@ -209,14 +209,14 @@ const specRows = [
             <div class="lg:col-span-7">
               <div class="overflow-hidden rounded-sm bg-surface-container/75 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
                 <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 px-6 py-3.5">
-                  <span class="font-mono text-label uppercase text-outline">Four-state cash tracking</span>
-                  <span class="font-mono text-label uppercase text-primary">Workbook vs. proposed rules</span>
+                  <span class="font-mono text-label uppercase text-outline">Cash states</span>
+                  <span class="font-mono text-label uppercase text-primary">Workbook vs. proposed</span>
                 </div>
                 <div class="divide-y divide-on-surface/10 px-6">
                   {recoveryStates.map(({ state, mechanism, detail }) => (
                     <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-4">
                       <span class="font-medium text-on-surface sm:col-span-4">{state}</span>
-                      <span class="font-mono text-xs text-primary sm:col-span-3">{mechanism}</span>
+                      <span class="text-sm text-secondary sm:col-span-3">{mechanism}</span>
                       <span class="text-sm text-on-surface-variant sm:col-span-5">{detail}</span>
                     </div>
                   ))}
@@ -232,18 +232,18 @@ const specRows = [
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Built for trade compliance, customs brokers, and finance review.</h2>
+          <h2>Built for trade compliance, brokers, and finance.</h2>
         </div>
         <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
           <span class="lg:col-span-3">Area</span>
-          <span class="lg:col-span-4">What Ceres tracks</span>
-          <span class="lg:col-span-5">What your team gets</span>
+          <span class="lg:col-span-4">Tracks</span>
+          <span class="lg:col-span-5">Output</span>
         </div>
         <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
           {specRows.map(({ area, tracks, output }) => (
             <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{area}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-4">{tracks}</p>
+              <p class="text-sm text-secondary lg:col-span-4">{tracks}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
             </div>
           ))}
@@ -255,9 +255,9 @@ const specRows = [
     <section class="border-t border-on-surface/10 bg-surface-container-lowest bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
-          <h2 class="mb-4">Test Ceres on one tariff workbook or USMCA product family.</h2>
+          <h2 class="mb-4">Test Ceres on one tariff sheet or USMCA family.</h2>
           <p class="lead">
-            Bring one SAP bill of materials or broker entry export and see how Ceres structures origin verdicts and refund tracking in 20 minutes.
+            Bring one SAP BOM or broker file. See origin verdicts and refund tracking live in 20 minutes.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">See it on your files</a>

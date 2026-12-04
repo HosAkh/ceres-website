@@ -11,17 +11,17 @@ const contrasts = [
   {
     before: 'Commercial plans drift above actual shelf pull',
     after:
-      'Ceres lines up every rolling S&OP forecast drop beside realized sales so planners catch chronic over-forecasting and promotional lift errors before production locks in.',
+      'Ceres lines up every rolling S&OP forecast drop against realized sales so planners catch over-forecasting and promo lift errors before production locks.',
   },
   {
     before: 'Crop stress and waterway shocks hit before contracts reset',
     after:
-      'Ceres tracks coffee, tea, and regional vegetation health against 10-year baselines alongside soil moisture and river and port logistics weeks before spot ingredient markets react.',
+      'Ceres tracks coffee, tea, and crop health against 10-year baselines alongside soil moisture, rivers, and ports weeks before spot markets react.',
   },
   {
     before: 'Glass, packaging, energy, and freight move COGS in pieces',
     after:
-      'Ceres models lagged input drivers together so category and finance teams see how raw ingredients, glass and packaging, fuel, and road freight compound into unit cost and margin.',
+      'Ceres models lagged input drivers together so category and finance teams see how ingredients, glass, packaging, fuel, and freight compound into unit cost.',
   },
 ];
 
@@ -32,11 +32,11 @@ const capabilities = [
     width: 1600,
     height: 802,
     alt: 'Ceres regional crop health view plotting 10-day vegetation health index against the 2015 to 2025 normal range with a cross-source disagreement callout',
-    text: 'Monitor key coffee, tea, and agricultural growing regions by crop stage against 10-year seasonal normals. Whenever satellite greenness enters warning or danger zones, Ceres cross-checks independent soil moisture data automatically so buyers see whether heat, dry soil, or harvest shifts explain the stress.',
+    text: 'Monitor coffee, tea, and crop regions by growth stage against 10-year seasonal normals. When satellite greenness enters warning bands, Ceres cross-checks soil moisture to separate heat, dryness, or harvest shifts.',
     points: [
-      'Plots 10-day vegetation health index readings against 10-year regional ranges and warning bands',
-      'Flags disagreements between satellite crop greenness and NASA soil wetness before buyers act',
-      'Feeds regional yield risk directly into ingredient price and supply scenarios',
+      'Plots 10-day vegetation health against 10-year regional warning bands',
+      'Flags disagreements between satellite greenness and NASA soil moisture',
+      'Feeds regional yield risk straight into ingredient supply scenarios',
     ],
     linkHref: scenariosUrl,
     linkLabel: 'See how Scenario Studio models physical shocks',
@@ -47,11 +47,11 @@ const capabilities = [
     width: 1600,
     height: 626,
     alt: 'Ceres rolling forecast waterfall table comparing successive forecast file dates against monthly actual sales with an Export to Excel button',
-    text: 'Compare successive commercial and EDI forecast drops side by side with locked monthly actuals across every product family, channel, and SKU. Audit promotional swings, seasonal drift, and forecast bias in one view and export straight to Excel for S&OP reviews.',
+    text: 'Compare successive commercial and EDI forecast drops beside locked monthly actuals across SKUs and channels. Audit promo swings and bias in one view, then export straight to Excel.',
     points: [
-      'Shows every historical forecast file drop alongside realized monthly sales in one table',
-      'Highlights over-forecasting and promotional variance by SKU, account, and region',
-      'Exports filtered reconciliation tables directly to Excel with zero manual reformatting',
+      'Shows historical forecast drops beside monthly actuals in one table',
+      'Highlights over-forecasting and promo variance by SKU, account, and region',
+      'Exports filtered reconciliation tables to Excel with zero reformatting',
     ],
     linkHref: '',
     linkLabel: '',
@@ -63,25 +63,25 @@ const workflows = [
     workflow: 'Seasonal and promotional planning',
     signals: 'Retail POS, promo calendars, regional weather, sales history',
     decisions:
-      'Separate genuine seasonal shifts and weather-driven velocity from promotional pull-forward before committing production runs.',
+      'Separate true seasonal velocity from promotional pull-forward before locking production runs.',
   },
   {
     workflow: 'Forecast bias and S&OP reconciliation',
     signals: 'Rolling EDI and sales forecasts, actual shipments, channel splits',
     decisions:
-      'Pinpoint where commercial targets diverge from shelf pull so sales, supply planning, and finance align on one grounded number.',
+      'Spot where commercial targets diverge from shelf pull so sales, planning, and finance align.',
   },
   {
     workflow: 'Ingredient, glass, and packaging cost modeling',
-    signals: 'Coffee, tea, raw crops, glass and packaging, energy, road freight',
+    signals: 'Coffee, tea, raw crops, glass, packaging, energy, road freight',
     decisions:
-      'Quantify how lagged agricultural, glass, packaging, utility, and freight movements flow into landed unit cost and category margin.',
+      'Quantify how lagged crop, glass, packaging, energy, and freight moves hit unit cost and margin.',
   },
   {
     workflow: 'Crop stress, river, and port supply risk',
-    signals: 'Vegetation health index, soil moisture, river levels, port queues, crop reports',
+    signals: 'Vegetation health, soil moisture, river levels, port queues, crop reports',
     decisions:
-      'Detect harvest stress and waterway or port bottlenecks across sourcing regions early enough to adjust forward coverage or qualify secondary origins.',
+      'Catch harvest stress and river or port bottlenecks early enough to adjust coverage or origins.',
   },
 ];
 
@@ -108,7 +108,7 @@ const systems = [
             <p class="section-label">Food, Beverage &amp; CPG</p>
             <h1 class="mb-5">Plan demand, crop risk, and input costs before the season shifts.</h1>
             <p class="lead mb-8">
-              Ceres pairs rolling S&amp;OP reconciliation and promotional calendars with coffee, tea, and regional crop stress, river and port logistics, and glass and packaging input costs so sourcing and planning teams act before margins lock in.
+              Ceres pairs rolling S&amp;OP reconciliation and promo calendars with crop stress, river and port logistics, and glass and packaging costs before margins lock.
             </p>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
               <a href={demoUrl} class="btn-primary">See it on your own files</a>
@@ -229,7 +229,7 @@ const systems = [
           {workflows.map(({ workflow, signals: workflowSignals, decisions }) => (
             <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
               <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{workflow}</h3>
-              <p class="font-mono text-xs text-primary lg:col-span-4">{workflowSignals}</p>
+              <p class="text-sm text-secondary lg:col-span-4">{workflowSignals}</p>
               <p class="text-sm text-on-surface-variant lg:col-span-5">{decisions}</p>
             </div>
           ))}
@@ -244,7 +244,7 @@ const systems = [
           <div class="lg:col-span-5">
             <h2 class="mb-4">Explainable outputs your planning and finance teams can audit.</h2>
             <p class="text-on-surface-variant">
-              Every forecast variance and cost scenario links back to its underlying external drivers, lag structure, and source files. Export clean Excel workbooks for S&amp;OP meetings or sync reconciled outputs back into your planning stack.
+              Every variance and cost scenario links to its external drivers, lags, and source files. Export Excel workbooks for S&amp;OP reviews or sync outputs back to your stack.
             </p>
             <a href={integrationsUrl} class="btn-tertiary mt-5">
               See supported ERP and file integrations <span aria-hidden="true">&rarr;</span>
@@ -259,7 +259,7 @@ const systems = [
                 ))}
               </div>
               <p class="mt-4 text-sm text-on-surface-variant">
-                Drop ERP exports, POS sheets, promotional calendars, and commodity reports into one upload box or connect through SFTP, warehouse, or API sync. Ceres maps each file layout once and tracks what changed on every refresh.
+                Upload ERP exports, POS sheets, promo calendars, and commodity reports, or sync via SFTP, warehouse, or API. Ceres maps each layout once and tracks every refresh.
               </p>
             </div>
           </div>
@@ -273,7 +273,7 @@ const systems = [
         <div class="max-w-2xl">
           <h2 class="mb-4">Test Ceres on one food, beverage, or CPG category.</h2>
           <p class="lead">
-            20 minutes on your own sales history, rolling S&amp;OP sheets, and sourcing regions shows your team what spreadsheets miss.
+            20 minutes on your sales history, S&amp;OP sheets, and sourcing regions shows what spreadsheets miss.
           </p>
         </div>
         <div class="flex shrink-0 flex-wrap items-center gap-6">
