@@ -4,34 +4,19 @@ import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
 
-const guarantees = [
-  {
-    icon: 'database',
-    title: 'Dedicated private database',
-    text: 'Every customer runs on a separate database. Records are never pooled across accounts.',
-  },
-  {
-    icon: 'block',
-    title: 'Zero cross-client AI training',
-    text: 'Customer data never goes to public LLM clouds and never trains models for other clients.',
-  },
-  {
-    icon: 'health_and_safety',
-    title: 'HIPAA & enterprise review ready',
-    text: 'Built for HIPAA-protected healthcare workflows and full enterprise vendor risk assessments.',
-  },
-  {
-    icon: 'admin_panel_settings',
-    title: 'Role and department controls',
-    text: 'Scoped credentials and department permissions control who sees each dashboard, upload, and export.',
-  },
+const specRows = [
+  { label: 'Isolation', value: 'Dedicated private database per customer, never pooled across accounts' },
+  { label: 'AI training', value: 'Customer records never go to public LLMs or train models for other clients' },
+  { label: 'Compliance', value: 'HIPAA-protected architecture and enterprise vendor questionnaire support' },
+  { label: 'Permissions', value: 'Role- and department-scoped access across dashboards, uploads, and exports' },
+  { label: 'Auditability', value: 'Full source traceability on every output plus live-formula Excel exports' },
 ];
 
 const securityFaqs = [
   {
     question: 'Does our data ever touch public LLMs or train shared models?',
     answer:
-      'No. Your data stays inside your dedicated environment, runs only inside authorized workflows, and is never used to train external AI or models for other customers.',
+      'No. Your data stays inside your dedicated environment, runs only inside authorized workflows, and is never sent to public LLM clouds or used to train models for other customers.',
   },
   {
     question: 'Do we have to migrate our ERP or open full database access?',
@@ -41,12 +26,17 @@ const securityFaqs = [
   {
     question: 'How do teams audit AI outputs and calculations?',
     answer:
-      'Every forecast, shortage flag, and risk score links back to its exact source rows and external signals. Teams can inspect every calculation in the console or export live-formula Excel workbooks.',
+      'Every forecast, shortage flag, and risk score links back to its exact source rows and external signals. Analysts can inspect every calculation in the console or export live-formula Excel workbooks.',
   },
   {
     question: 'Can we call Ceres models through a private API?',
     answer:
       'Yes. Outputs and model inferences are available inside the Ceres console, as Excel exports, or through authenticated API endpoints connected to your internal stack.',
+  },
+  {
+    question: 'Are you ready for healthcare and enterprise security reviews?',
+    answer:
+      'Yes. Ceres supports HIPAA-protected healthcare deployments and works directly with your security team on architecture reviews and vendor security questionnaires.',
   },
 ];
 ---
@@ -57,80 +47,104 @@ const securityFaqs = [
 >
   <main id="main">
 
-    <!-- Hero -->
+    <!-- Editorial 2-column hero with live technical spec sheet -->
     <section class="section section-hero">
       <div class="mx-auto max-w-7xl">
-        <div class="max-w-3xl">
-          <p class="section-label">Security & Trust</p>
-          <h1 class="mb-6">Your data stays private. Every output is auditable.</h1>
-          <p class="lead mb-8">
-            Dedicated private databases, zero cross-client AI training, and full source traceability across every workflow.
-          </p>
-          <a href={demoUrl} class="btn-primary">Book a security review</a>
-          <p class="mt-4 max-w-none font-mono text-xs uppercase tracking-[0.08em] text-outline">
-            Dedicated databases · Zero public LLM training · HIPAA-ready
-          </p>
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="section-label">Security & Trust</p>
+            <h1 class="mb-6">Your data stays private. Every output is auditable.</h1>
+            <p class="lead mb-8">
+              Ceres connects internal enterprise records with external signals inside dedicated environments built for manufacturing, healthcare, and financial teams.
+            </p>
+            <a href={demoUrl} class="btn-primary">Book a security review</a>
+          </div>
+
+          <div class="border-t border-outline-variant/40 lg:col-span-6">
+            <dl class="divide-y divide-outline-variant/30">
+              {specRows.map(({ label, value }) => (
+                <div class="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6">
+                  <dt class="font-mono text-label uppercase text-primary sm:col-span-4">{label}</dt>
+                  <dd class="text-sm text-on-surface sm:col-span-8">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Architecture + Four core guarantees -->
+    <!-- Architecture boundary schematic -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
-        <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-5">
-            <p class="section-label">Architecture</p>
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
             <h2 class="mb-4">Isolated on top of your existing stack.</h2>
-            <p class="mb-6 text-on-surface-variant">
-              Ceres pulls only the records your workflows require into a separate customer database, with zero core system migration and zero data shared across clients.
+            <p class="text-on-surface-variant">
+              Ceres pulls only the records your workflows require into a separate customer database. Core systems stay untouched and nothing crosses customer boundaries.
             </p>
-            <div class="space-y-3">
-              <div class="border border-outline-variant/40 bg-surface p-4">
-                <span class="mb-1 block font-mono text-label uppercase text-outline">Layer 1 · Your systems</span>
-                <span class="font-headline text-lg font-bold text-on-surface">ERP, Storage & Existing Files</span>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="border border-outline-variant/40 bg-surface">
+              <div class="grid divide-y divide-outline-variant/30 md:grid-cols-3 md:divide-x md:divide-y-0">
+                <div class="p-6">
+                  <span class="mb-2 block font-mono text-label uppercase text-outline">01 · Your Environment</span>
+                  <h3 class="mb-2">ERP & Storage</h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Scoped SAP extracts, SQL reads, or secure file drops. No core system migration.
+                  </p>
+                </div>
+                <div class="border-t-2 border-t-primary bg-surface-container p-6 md:border-t-0">
+                  <span class="mb-2 block font-mono text-label uppercase text-primary">02 · Dedicated Private Tenant</span>
+                  <h3 class="mb-2">Isolated Database & Engine</h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Separate customer database, role-scoped permissions, and vetted external signals merged in place.
+                  </p>
+                </div>
+                <div class="p-6">
+                  <span class="mb-2 block font-mono text-label uppercase text-outline">03 · Auditable Outputs</span>
+                  <h3 class="mb-2">Console, Excel & API</h3>
+                  <p class="text-sm text-on-surface-variant">
+                    Source-traced dashboards, live-formula Excel workbooks, or private API sync back to your stack.
+                  </p>
+                </div>
               </div>
-              <div class="border border-outline-variant/40 border-l-2 border-l-primary bg-surface p-4">
-                <span class="mb-1 block font-mono text-label uppercase text-primary">Layer 2 · Private per customer</span>
-                <span class="font-headline text-lg font-bold text-on-surface">Dedicated Ceres Database & Engine</span>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/30 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-primary">
+                <span>HARD BOUNDARY: ZERO DATA SENT TO PUBLIC LLM CLOUDS OR SHARED TRAINING SETS</span>
               </div>
             </div>
           </div>
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-            {guarantees.map(({ icon, title, text }) => (
-              <div class="card p-6">
-                <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
-                <h3 class="mb-2">{title}</h3>
-                <p class="text-sm text-on-surface-variant">{text}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Plain answers to common security questions -->
+    <!-- Single-column editorial Q&A ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <p class="section-label">Common Security Questions</p>
           <h2>Plain answers to what IT and security teams ask first.</h2>
         </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="divide-y divide-outline-variant/30 border-t border-outline-variant/30">
           {securityFaqs.map(({ question, answer }) => (
-            <div class="card-featured p-6 lg:p-8">
-              <h3 class="mb-3">{question}</h3>
-              <p class="text-sm text-on-surface-variant">{answer}</p>
+            <div class="grid gap-3 py-7 lg:grid-cols-12 lg:gap-12">
+              <h3 class="lg:col-span-5">{question}</h3>
+              <p class="text-on-surface-variant lg:col-span-7">{answer}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-section">
-      <h2>Need a technical walkthrough for your security or compliance team?</h2>
-      <p class="lead">We walk through architecture, isolation, and vendor questionnaires directly with your engineers.</p>
-      <a href={demoUrl} class="btn-primary">Book a security review</a>
+    <!-- Asymmetric editorial closing CTA -->
+    <section class="border-t border-outline-variant/30 bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 class="mb-4">Need a technical walkthrough for your security or compliance team?</h2>
+          <p class="lead">We review architecture, database isolation, and vendor questionnaires directly with your engineers.</p>
+        </div>
+        <a href={demoUrl} class="btn-primary shrink-0">Book a security review</a>
+      </div>
     </section>
 
   </main>
