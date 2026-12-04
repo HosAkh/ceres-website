@@ -4,53 +4,146 @@ import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
 
+const systems = ['SAP S/4HANA', 'SAP ERP / IBP', 'Kinaxis', 'Blue Yonder', 'o9 Solutions', 'REST API / SFTP'];
+
+const realWorld = [
+  {
+    icon: 'table_chart',
+    title: 'Map each file layout once',
+    text: 'Different plants, account managers, and suppliers use different headers and columns. Map a format once into your shared model and Ceres recognizes it on every future upload.',
+  },
+  {
+    icon: 'build_circle',
+    title: 'Built for ERP and Excel quirks',
+    text: 'Preserves leading zeros on part identifiers, cleans trailing spaces, merges multi-tab supplier workbooks, and tracks part-number handoffs without breaking your history.',
+  },
+  {
+    icon: 'tune',
+    title: 'Layer in manual team context',
+    text: 'Combine system records with knowledge that never sits in an ERP: plant shutdowns, promotions, customer moves, or proprietary market and crop reports.',
+  },
+  {
+    icon: 'public',
+    title: 'Global feeds with clear refresh cadences',
+    text: 'Pairs internal records with vetted external data across North America, Europe, Asia, and the Middle East. Refresh rates match each source, from daily market and weather series to periodic regional datasets.',
+  },
+];
+
 const paths = [
-  { icon: 'hub', title: 'ERP / Enterprise', text: 'Direct hooks into core operational systems to overlay predictive risk on active orders.' },
-  { icon: 'api', title: 'APIs', text: 'RESTful endpoints for real-time bidirectional sync of signals and scores.' },
-  { icon: 'database', title: 'Databases', text: 'Secure connections to structured data lakes and warehouses for deep historical analysis.' },
-  { icon: 'dataset', title: 'CSV / Flat-file', text: 'The universal connector. Secure drop zones for bulk processing of legacy or isolated datasets.' },
-  { icon: 'document_scanner', title: 'Unstructured', text: 'Ingestion of reports, contracts, and PDFs for NLP-driven risk extraction.' },
+  {
+    icon: 'hub',
+    title: 'ERP & Planning',
+    text: 'Direct sync with SAP, Kinaxis, Blue Yonder, o9, and core planning systems.',
+  },
+  {
+    icon: 'api',
+    title: 'REST APIs',
+    text: 'Authenticated endpoints to pull model outputs and scores into internal apps.',
+  },
+  {
+    icon: 'database',
+    title: 'SQL & Warehouses',
+    text: 'Read directly from existing databases and data lakes with no migration.',
+  },
+  {
+    icon: 'dataset',
+    title: 'Secure File Drops',
+    text: 'SFTP, Azure, Couchdrop, or drag-and-drop Excel and CSV workbooks.',
+  },
+  {
+    icon: 'document_scanner',
+    title: 'PDFs & Reports',
+    text: 'Extract signals from contracts, supplier PDFs, and external analyst reports.',
+  },
 ];
 ---
 
 <Layout
-  title="Ceres Integrations for SAP, Kinaxis, Blue Yonder & o9"
-  description="Connect Ceres to SAP, Kinaxis, Blue Yonder, o9, ERP systems, and planning platforms without replacing your existing operational stack."
+  title="Ceres Integrations for SAP, Kinaxis, Blue Yonder, o9 & Excel"
+  description="Start in days with the ERP exports and spreadsheets you already pull, then automate direct SAP, warehouse, and API sync when IT is ready."
 >
   <main id="main">
 
     <!-- Hero -->
     <section class="section section-hero">
       <div class="mx-auto max-w-7xl">
-        <div class="max-w-4xl">
-          <h1 class="mb-6">Connect Ceres to the systems and records you already use</h1>
-          <p class="lead">
-            Ceres sits on top of existing enterprise environments so teams can merge internal records with external signals, automate analysis, and build scorecards and scenarios without rebuilding their stack.
+        <div class="max-w-3xl">
+          <p class="section-label">Integrations</p>
+          <h1 class="mb-6">Start with your existing exports today. Automate ERP sync when IT is ready.</h1>
+          <p class="lead mb-8">
+            Ceres works alongside SAP, Kinaxis, Blue Yonder, o9, APIs, and the spreadsheets your team already pulls, with zero rip-and-replace.
+          </p>
+          <a href={demoUrl} class="btn-primary">See it on your files</a>
+          <p class="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-outline">
+            20-minute walkthrough · No data migration
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Overview -->
+    <!-- Two-stage rollout + compatible stack -->
     <section class="section bg-surface-container-lowest">
-      <div class="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2 lg:gap-16">
-        <h2>Overview: Removing Friction</h2>
-        <p class="lead">
-          Deploying powerful AI shouldn't require a multi-year IT restructuring project. Ceres is designed to ingest data as it exists today. We eliminate the friction of data silos, allowing you to rapidly deploy predictive models and generate actionable intelligence across your supply chain, without the massive overhead of traditional integration cycles.
-        </p>
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <p class="section-label">How Teams Connect</p>
+          <h2>No multi-month IT project before you see results.</h2>
+        </div>
+        <div class="grid gap-4 lg:grid-cols-2">
+          <div class="card-featured p-6 lg:p-8">
+            <p class="section-label">Step 1 · Days to first results</p>
+            <h3 class="mb-3">Start with secure file drops</h3>
+            <p class="text-sm text-on-surface-variant">
+              Use the SAP snapshots, EDI forecasts, spreadsheets, or supplier workbooks your team already exports, or point Ceres at a shared folder (Azure, SFTP, or Couchdrop). Our engineers handle the mapping so you test live results immediately.
+            </p>
+          </div>
+          <div class="card p-6 lg:p-8">
+            <p class="section-label">Step 2 · Automated sync</p>
+            <h3 class="mb-3">Connect straight to your stack</h3>
+            <p class="text-sm text-on-surface-variant">
+              Once results are proven and IT approves direct access, connect Ceres to your ERP, SQL warehouse, or REST APIs so refreshes run automatically and push outputs back into your system of record.
+            </p>
+          </div>
+        </div>
+        <ul class="mt-8 grid grid-cols-2 gap-px border border-outline-variant/30 bg-outline-variant/30 sm:grid-cols-3 lg:grid-cols-6">
+          {systems.map((name) => (
+            <li class="bg-surface px-4 py-5 text-center font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
+              {name}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
-    <!-- Common integration paths -->
+    <!-- Built for real-world messy data -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Common Integration Paths</h2>
+          <p class="section-label">Real-World Data</p>
+          <h2>Built for messy spreadsheets, changing codes, and global feeds.</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {realWorld.map(({ icon, title, text }) => (
+            <div class="card p-6 lg:p-8">
+              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
+              <h3 class="mb-2">{title}</h3>
+              <p class="text-sm text-on-surface-variant">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported input paths -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <p class="section-label">Supported Inputs</p>
+          <h2>Five ways data flows in and out.</h2>
         </div>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
           {paths.map(({ icon, title, text }, index) => (
-            <div class={`card p-6 lg:p-8 ${index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
-              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
+            <div class={`card p-6 ${index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
+              <span aria-hidden="true" class="material-symbols-outlined mb-3 block text-2xl text-primary">{icon}</span>
               <h3 class="mb-2">{title}</h3>
               <p class="text-sm text-on-surface-variant">{text}</p>
             </div>
@@ -61,9 +154,9 @@ const paths = [
 
     <!-- CTA -->
     <section class="cta-section">
-      <h2>Want to see how Ceres would fit your environment?</h2>
-      <p class="lead">Schedule a technical walkthrough with our integration specialists.</p>
-      <a href={demoUrl} class="btn-primary">Book a Demo</a>
+      <h2>Test Ceres on your own exports in 20 minutes.</h2>
+      <p class="lead">Bring one spreadsheet or ERP extract and we will show how it maps into Ceres.</p>
+      <a href={demoUrl} class="btn-primary">See it on your files</a>
     </section>
 
   </main>
