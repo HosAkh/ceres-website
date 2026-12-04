@@ -7,15 +7,6 @@ const scenariosUrl = `${base}scenarios/`;
 const integrationsUrl = `${base}integrations/`;
 const pilotsUrl = `${base}pilots/`;
 
-const signals = [
-  'Coffee, Tea & Crops',
-  'River & Port Logistics',
-  'Glass & Packaging',
-  'Energy & Freight',
-  'Retail POS & Promos',
-  'Rolling S&OP',
-];
-
 const contrasts = [
   {
     before: 'Commercial plans drift above actual shelf pull',
@@ -36,7 +27,6 @@ const contrasts = [
 
 const capabilities = [
   {
-    index: '01',
     title: 'Regional crop stress and cross-source verification',
     image: 'screens/climate-drivers.webp',
     width: 1600,
@@ -52,7 +42,6 @@ const capabilities = [
     linkLabel: 'See how Scenario Studio models physical shocks',
   },
   {
-    index: '02',
     title: 'Rolling S&OP forecast waterfall and actual sales reconciliation',
     image: 'screens/forecast-waterfall.webp',
     width: 1600,
@@ -104,24 +93,6 @@ const systems = [
   'POS & Promo Sheets',
   'Excel / CSV',
 ];
-
-const steps = [
-  {
-    number: '01',
-    title: 'Connect existing exports',
-    text: 'Start with the sales history, rolling forecasts, and category spreadsheets your planners already pull. Forward-deployed engineers map your layouts so nothing changes in your ERP.',
-  },
-  {
-    number: '02',
-    title: 'Benchmark side by side',
-    text: 'Test forecast waterfalls, regional crop monitors, and input cost scenarios on one brand or ingredient category against your current baseline and actuals.',
-  },
-  {
-    number: '03',
-    title: 'Expand across categories',
-    text: 'Bring additional product lines, plants, and sourcing regions onto the same reconciled foundation with automated ERP, warehouse, or API sync.',
-  },
-];
 ---
 
 <Layout
@@ -168,18 +139,6 @@ const steps = [
       </div>
     </section>
 
-    <!-- Quiet signal strip -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-6 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">Signals combined</span>
-        {signals.map((name) => (
-          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
-            {name}
-          </span>
-        ))}
-      </div>
-    </section>
-
     <!-- Editorial ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
@@ -206,10 +165,9 @@ const steps = [
           <h2>Regional crop verification and rolling S&amp;OP reconciliation in one workspace.</h2>
         </div>
         <div class="space-y-20 lg:space-y-28">
-          {capabilities.map(({ index, title, image, width, height, alt, text, points, linkHref, linkLabel }, idx) => (
+          {capabilities.map(({ title, image, width, height, alt, text, points, linkHref, linkLabel }, idx) => (
             <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <span class="mb-2 block font-mono text-label text-primary">{index}</span>
                 <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
                 <p class="mb-6 text-on-surface-variant">{text}</p>
                 <ul class="space-y-3 text-sm text-on-surface">
@@ -279,10 +237,10 @@ const steps = [
       </div>
     </section>
 
-    <!-- Auditability + Rollout ledger -->
+    <!-- Auditability & existing file integrations -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
-        <div class="grid items-start gap-10 border-b border-on-surface/10 pb-14 lg:grid-cols-12 lg:gap-12">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
             <h2 class="mb-4">Explainable outputs your planning and finance teams can audit.</h2>
             <p class="text-on-surface-variant">
@@ -306,24 +264,6 @@ const steps = [
             </div>
           </div>
         </div>
-
-        <div class="pt-14">
-          <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <h2 class="max-w-2xl">Start with one category or sourcing region. Prove results before scaling.</h2>
-            <a href={pilotsUrl} class="btn-tertiary">
-              How pilots and pricing work <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-          <div class="grid gap-10 md:grid-cols-3">
-            {steps.map(({ number, title, text }) => (
-              <div class="border-t border-on-surface/15 pt-5">
-                <span class="mb-2 block font-mono text-label text-primary">{number}</span>
-                <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
-                <p class="text-sm text-on-surface-variant">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
 
@@ -336,7 +276,10 @@ const steps = [
             20 minutes on your own sales history, rolling S&amp;OP sheets, and sourcing regions shows your team what spreadsheets miss.
           </p>
         </div>
-        <a href={demoUrl} class="btn-primary shrink-0">See it on your own files</a>
+        <div class="flex shrink-0 flex-wrap items-center gap-6">
+          <a href={demoUrl} class="btn-primary">See it on your own files</a>
+          <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+        </div>
       </div>
     </section>
   </main>

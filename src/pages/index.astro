@@ -50,43 +50,35 @@ const heroTabs = [
 const industries = [
   {
     title: 'Tier 1 Automotive',
-    status: 'In Production',
-    inProduction: true,
     href: `${base}tier-one/`,
     summary: 'Reconcile OEM EDI releases, catch upstream shortages, and verify USMCA origin.',
   },
   {
     title: 'Food, Beverage & CPG',
-    status: 'Live Module',
-    inProduction: false,
+    note: 'Live module',
     href: `${base}cpg/`,
     summary: 'Track coffee, tea, and crop health, river and port stress, and COGS scenarios.',
   },
   {
     title: 'Out-of-Home & Location',
-    status: 'In Production',
-    inProduction: true,
     href: `${base}location-intelligence/`,
     summary: 'Map parcels, DOT traffic, crash hotspots, vacancy heatmaps, and lease revenue.',
   },
   {
     title: 'Hospitals & Health Systems',
-    status: 'HIPAA-Ready',
-    inProduction: false,
+    note: 'HIPAA-ready',
     href: `${base}hospitals/`,
     summary: 'Catch IV fluid, injectable, and formulary shortages ahead of GPO backorders.',
   },
   {
     title: 'Pharmaceutical Supply',
-    status: 'HIPAA-Ready',
-    inProduction: false,
+    note: 'HIPAA-ready',
     href: `${base}pharma/`,
     summary: 'Monitor API bottlenecks, fill-finish delays, cold-chain lanes, and trade risk.',
   },
   {
     title: 'Investment Firms',
-    status: 'Live Module',
-    inProduction: false,
+    note: 'Live module',
     href: `${base}investment-firms/`,
     summary: 'Quantify portfolio supply exposure, commodity drivers, and policy shocks.',
   },
@@ -109,14 +101,11 @@ const enginePillars = [
 
 const workspaces = [
   {
-    index: '01',
-    title: 'S&OP, Demand & Procurement Control',
-    status: 'In Production',
-    inProduction: true,
-    image: 'procurement/part-detail.webp',
+    title: 'S&OP & Procurement',
+    image: 'procurement/supply-coverage.webp',
     width: 1600,
-    height: 942,
-    alt: 'Ceres part shortage detail showing weekly demand, supply, balance curve, and exact PO pull-in action',
+    height: 608,
+    alt: 'Ceres supply coverage table showing hard red, intermittent gap, and covered parts with weekly balance strips and live Excel formula export',
     text: 'Reconcile OEM EDI releases, finished-goods stock, and supplier backlogs to surface upcoming shortages weeks ahead. Every flagged part names the root cause and the exact purchase order move.',
     points: [
       'Nets finished-goods stock before computing upstream component shortfalls',
@@ -129,10 +118,7 @@ const workspaces = [
     ],
   },
   {
-    index: '02',
-    title: 'Tariffs, USMCA & Trade Recovery',
-    status: 'In Production',
-    inProduction: true,
+    title: 'Tariffs & USMCA',
     image: 'screens/tariff-refunds.webp',
     width: 1600,
     height: 1063,
@@ -146,14 +132,11 @@ const workspaces = [
     links: [{ label: 'Explore Tariffs & USMCA', href: `${base}tariffs/` }],
   },
   {
-    index: '03',
-    title: 'Scenario Studio & Climate Risk',
-    status: 'Live Module',
-    inProduction: false,
-    image: 'screens/scenario-studio.webp',
+    title: 'Climate & Crop Risk',
+    image: 'screens/climate-drivers.webp',
     width: 1600,
-    height: 1146,
-    alt: 'Ceres Scenario Studio modeling compounding climate, waterway, commodity, and tariff drivers against operational exposure',
+    height: 802,
+    alt: 'Ceres regional crop health monitor plotting 10-day vegetation health index against the 2015 to 2025 normal range with a cross-source disagreement callout',
     text: 'Combine your purchase orders, sourcing footprint, and inventory with satellite crop health, waterway stress, port queues, commodity moves, and tariff indicators. Test multi-driver shocks before locking contracts.',
     points: [
       'Isolates compounding weather, freight, currency, and duty drivers by sourcing region',
@@ -166,14 +149,11 @@ const workspaces = [
     ],
   },
   {
-    index: '04',
-    title: 'Out-of-Home & Location Intelligence',
-    status: 'In Production',
-    inProduction: true,
-    image: 'screens/location-ooh-map.webp',
+    title: 'Out-of-Home & Location',
+    image: 'screens/location-traffic-prospecting.webp',
     width: 1600,
-    height: 948,
-    alt: 'Ceres out-of-home location intelligence map displaying highway crash hotspots alongside active and vacant billboard faces',
+    height: 1262,
+    alt: 'Ceres out-of-home portfolio dashboard tracking total, digital, and static revenue against lease cost with monthly trend lines and an itemized face performance table',
     text: 'Unify billboard face inventories, parcel records, and lease ledgers with live DOT traffic counts, highway crash clusters, and regional demand signals across North American corridors.',
     points: [
       'Overlays corridor crash hotspots and DOT traffic counts directly onto active and vacant faces',
@@ -181,6 +161,27 @@ const workspaces = [
       'Connects site utilization, vacancy heatmaps, and lease revenue inside one geospatial console',
     ],
     links: [{ label: 'Explore Location Intelligence', href: `${base}location-intelligence/` }],
+  },
+];
+
+const architecturePillars = [
+  {
+    title: 'Zero system migration',
+    body: 'Connects to ERP exports, EDI schedules, parcel and GIS layers, hospital formularies, and operational Excel or CSV sheets via scoped reads or direct file drops. Core systems stay untouched.',
+    linkLabel: 'Explore integrations',
+    href: integrationsUrl,
+  },
+  {
+    title: 'Private tenant & rules engine',
+    body: 'Dedicated private database per customer with reusable connectors, deterministic calculation rules, and zero cross-client sharing. Customer records never reach public LLM clouds.',
+    linkLabel: 'Review security & trust',
+    href: securityUrl,
+  },
+  {
+    title: 'Console, Excel, and API',
+    body: 'Every shortage flag, tariff claim, corridor score, and scenario output traces back to its exact source rows. Review in the live console, export live-formula Excel workbooks, or sync via private API.',
+    linkLabel: 'How pilots work',
+    href: pilotsUrl,
   },
 ];
 ---
@@ -272,7 +273,7 @@ const workspaces = [
     <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
       <div class="mx-auto flex max-w-7xl flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
         <div class="flex flex-wrap items-baseline gap-x-8 gap-y-2">
-          <span class="font-mono text-label uppercase text-outline">In production with</span>
+          <span class="font-mono text-label uppercase text-outline">Clients</span>
           <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Bosch</span>
           <span class="font-headline text-2xl font-extrabold text-on-surface-variant">Alps Alpine</span>
           <span class="font-mono text-label text-secondary">
@@ -287,37 +288,28 @@ const workspaces = [
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <p class="section-label">Industries</p>
           <h2>One engine deployed across physical-world operations.</h2>
         </div>
 
         <div class="grid gap-x-8 gap-y-8 border-t border-on-surface/10 pt-8 md:grid-cols-2 lg:grid-cols-3">
-          {industries.map(({ title, status, inProduction, href, summary }) => (
+          {industries.map(({ title, note, href, summary }) => (
             <a
               href={href}
-              class="group block rounded-sm border-t border-on-surface/15 pt-4 transition-colors hover:border-primary/60"
+              class="group block border-t border-on-surface/15 pt-4 transition-colors hover:border-primary/60"
             >
-              <div class="mb-2.5 flex items-center justify-between gap-3">
-                <span
-                  class={`inline-block rounded-[2px] px-2 py-0.5 font-mono text-label uppercase ${
-                    inProduction
-                      ? 'bg-primary/10 text-primary'
-                      : 'bg-on-surface/10 text-secondary'
-                  }`}
-                >
-                  {status}
-                </span>
+              <div class="mb-2 flex items-baseline justify-between gap-3">
+                <h3 class="normal-case tracking-normal text-on-surface transition-colors group-hover:text-primary">
+                  {title}
+                </h3>
                 <span
                   aria-hidden="true"
-                  class="font-mono text-xs text-outline transition-colors group-hover:text-primary"
+                  class="shrink-0 font-mono text-xs text-outline transition-colors group-hover:text-primary"
                 >
                   &rarr;
                 </span>
               </div>
-              <h3 class="mb-2 normal-case tracking-normal text-on-surface transition-colors group-hover:text-primary">
-                {title}
-              </h3>
               <p class="text-sm text-on-surface-variant">{summary}</p>
+              {note && <p class="mt-2.5 font-mono text-label text-outline">{note}</p>}
             </a>
           ))}
         </div>
@@ -329,7 +321,6 @@ const workspaces = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <p class="section-label">One Shared Engine</p>
             <h2 class="mb-4">Internal systems track what you ordered. They miss what moves outside.</h2>
             <p class="text-on-surface-variant">
               One reusable engine powers every industry deployment: file ingestion, unit-level external signal joins, and deterministic audit exports run on the same software core.
@@ -351,7 +342,6 @@ const workspaces = [
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <p class="section-label">Live Workspaces</p>
           <h2>Four live workspaces built on one connected engine.</h2>
           <p class="lead">
             Start with the bottleneck costing your team the most margin today, then expand across procurement, trade, climate risk, and location intelligence on the same private tenant.
@@ -359,21 +349,9 @@ const workspaces = [
         </div>
 
         <div class="space-y-20 lg:space-y-28">
-          {workspaces.map(({ index, title, status, inProduction, image, width, height, alt, text, points, links }, idx) => (
+          {workspaces.map(({ title, image, width, height, alt, text, points, links }, idx) => (
             <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <div class="mb-2.5 flex items-center gap-3">
-                  <span class="font-mono text-label text-primary">{index}</span>
-                  <span
-                    class={`inline-block rounded-[2px] px-2 py-0.5 font-mono text-label uppercase ${
-                      inProduction
-                        ? 'bg-primary/10 text-primary'
-                        : 'bg-on-surface/10 text-secondary'
-                    }`}
-                  >
-                    {status}
-                  </span>
-                </div>
                 <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
                 <p class="mb-6 text-on-surface-variant">{text}</p>
                 <ul class="space-y-3 text-sm text-on-surface">
@@ -427,65 +405,24 @@ const workspaces = [
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <p class="section-label">Architecture &amp; Trust</p>
           <h2>Sits cleanly on your existing stack with dedicated isolation.</h2>
           <p class="lead">
             No core system migration and no shared data lake. Ceres connects to the systems and files you already run inside a private tenant built for enterprise security review.
           </p>
         </div>
 
-        <div class="overflow-hidden rounded-sm bg-surface-container-low ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
-          <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-            <div class="p-6 lg:p-8">
-              <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Your Existing Stack</span>
-              <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Zero system migration</h3>
-              <p class="mb-4 text-sm text-on-surface-variant">
-                Connects to ERP exports, EDI schedules, parcel and GIS layers, hospital formularies, and operational Excel or CSV sheets via scoped reads or direct file drops. Core systems stay untouched.
-              </p>
-              <p class="font-mono text-xs text-secondary">ERP &amp; EDI · Parcel &amp; GIS Files · Formularies · Excel / CSV</p>
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {architecturePillars.map(({ title, body, linkLabel, href }) => (
+            <div class="flex flex-col justify-between py-7 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0">
+              <div>
+                <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="text-sm text-on-surface-variant">{body}</p>
+              </div>
+              <div class="mt-6">
+                <a href={href} class="btn-tertiary text-sm">{linkLabel} &rarr;</a>
+              </div>
             </div>
-
-            <div class="border-t-2 border-t-primary bg-surface-container p-6 lg:p-8">
-              <span class="mb-2.5 block font-mono text-label uppercase text-primary">02 · Isolated Ceres Engine</span>
-              <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Private tenant &amp; rules engine</h3>
-              <p class="mb-4 text-sm text-on-surface-variant">
-                Dedicated private database per customer with reusable schema connectors, deterministic calculation rules, and zero cross-client sharing. Customer records never reach public LLM clouds.
-              </p>
-              <p class="font-mono text-xs text-primary">Dedicated DB · Reusable Connectors · Zero Public LLM Training · HIPAA-Ready</p>
-            </div>
-
-            <div class="p-6 lg:p-8">
-              <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Auditable Outputs</span>
-              <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Console, Excel, and API</h3>
-              <p class="mb-4 text-sm text-on-surface-variant">
-                Every shortage flag, tariff claim, corridor score, and scenario output traces back to its exact source rows. Review in the live console, export live-formula Excel workbooks, or sync via private API.
-              </p>
-              <p class="font-mono text-xs text-secondary">Live Console · Live-Formula Excel · Private API</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3 border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-primary lg:px-8">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              fill="none"
-              class="h-4 w-4 shrink-0 text-primary"
-            >
-              <path
-                d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9V7Z"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="square"
-              />
-            </svg>
-            <span>HARD BOUNDARY: DEDICATED CLIENT DATABASE WITH ZERO DATA SENT TO PUBLIC LLM CLOUDS</span>
-          </div>
-        </div>
-
-        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <a href={integrationsUrl} class="btn-tertiary text-sm">Explore integrations &rarr;</a>
-          <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; trust &rarr;</a>
-          <a href={pilotsUrl} class="btn-tertiary text-sm">See how pilots work &rarr;</a>
+          ))}
         </div>
       </div>
     </section>

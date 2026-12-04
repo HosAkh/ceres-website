@@ -3,15 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
-
-const inputs = [
-  'ERP Purchase Orders',
-  'NDC & Formulary Lists',
-  'API & Excipient BOMs',
-  'Supplier Allocations',
-  'Cold-Chain Feeds',
-  'HTS & Origin Files',
-];
+const pilotsUrl = `${base}pilots/`;
 
 const contrasts = [
   {
@@ -33,7 +25,6 @@ const contrasts = [
 
 const capabilities = [
   {
-    index: '01',
     title: 'API, excipient, currency, and vendor price watch',
     image: 'procurement/market-watch.webp',
     width: 1600,
@@ -47,7 +38,6 @@ const capabilities = [
     ],
   },
   {
-    index: '02',
     title: 'Trade policy, HTS origin, and external disruption overlays',
     image: 'screens/external-risk-signals.webp',
     width: 1600,
@@ -111,26 +101,8 @@ const connectedLinks = [
   {
     label: 'Structured pilots',
     detail: 'Validate Ceres side by side on one therapy class or supplier group before scaling.',
-    href: `${base}pilots/`,
+    href: pilotsUrl,
     cta: 'See How Pilots Work',
-  },
-];
-
-const steps = [
-  {
-    number: '01',
-    title: 'Connect existing supply records',
-    text: 'Start with the ERP purchase orders, NDC lists, supplier allocation sheets, and BOM exports your team already pulls. Our forward-deployed engineers map your fields without changing your ERP.',
-  },
-  {
-    number: '02',
-    title: 'Verify risk signals side by side',
-    text: 'Run Ceres on a focused set of critical SKUs or API suppliers alongside your current tracking spreadsheets so buyers can check every delay flag, shortage driver, and recovery estimate directly.',
-  },
-  {
-    number: '03',
-    title: 'Expand across portfolios and plants',
-    text: 'Extend coverage to additional dosage forms, cold-chain lanes, and tariff-exposed ingredients on top of the data already connected, with risk scores flowing back to your planning workflow.',
   },
 ];
 ---
@@ -172,18 +144,6 @@ const steps = [
       </div>
     </section>
 
-    <!-- Quiet input strip -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-6 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">Works with</span>
-        {inputs.map((name) => (
-          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
-            {name}
-          </span>
-        ))}
-      </div>
-    </section>
-
     <!-- Editorial ledger: ERP vs Ceres -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
@@ -210,10 +170,9 @@ const steps = [
           <h2>Pair internal SKU and supplier records with live market and policy signals.</h2>
         </div>
         <div class="space-y-20 lg:space-y-28">
-          {capabilities.map(({ index, title, image, width, height, alt, text, points }, idx) => (
+          {capabilities.map(({ title, image, width, height, alt, text, points }, idx) => (
             <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <span class="mb-2 block font-mono text-label text-primary">{index}</span>
                 <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
                 <p class="mb-6 text-on-surface-variant">{text}</p>
                 <ul class="space-y-3 text-sm text-on-surface">
@@ -255,7 +214,7 @@ const steps = [
       </div>
     </section>
 
-    <!-- Pharmaceutical workflows table + Connected architecture + Rollout -->
+    <!-- Pharmaceutical workflows table + Connected architecture -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="border-b border-on-surface/10 pb-16">
@@ -278,7 +237,7 @@ const steps = [
           </div>
         </div>
 
-        <div class="grid items-start gap-10 border-b border-on-surface/10 py-14 lg:grid-cols-12 lg:gap-12">
+        <div class="grid items-start gap-10 pt-14 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
             <h2 class="mb-4">Explainable risk flags, isolated inside your own environment.</h2>
             <p class="text-on-surface-variant">
@@ -300,19 +259,6 @@ const steps = [
             </div>
           </div>
         </div>
-
-        <div class="pt-14">
-          <h2 class="mb-10 max-w-2xl">Start with one formulary family or supplier group. Prove results before you scale.</h2>
-          <div class="grid gap-10 md:grid-cols-3">
-            {steps.map(({ number, title, text }) => (
-              <div class="border-t border-on-surface/15 pt-5">
-                <span class="mb-2 block font-mono text-label text-primary">{number}</span>
-                <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
-                <p class="text-sm text-on-surface-variant">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
 
@@ -325,7 +271,10 @@ const steps = [
             20 minutes on your own purchase orders, NDC allocations, and supplier sheets shows your team which disruptions are forming upstream.
           </p>
         </div>
-        <a href={demoUrl} class="btn-primary shrink-0">Book a demo</a>
+        <div class="flex shrink-0 flex-wrap items-center gap-6">
+          <a href={demoUrl} class="btn-primary">Book a demo</a>
+          <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+        </div>
       </div>
     </section>
   </main>

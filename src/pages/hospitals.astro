@@ -7,15 +7,6 @@ const securityUrl = `${base}security-trust/`;
 const tariffsUrl = `${base}tariffs/`;
 const pilotsUrl = `${base}pilots/`;
 
-const inputs = [
-  'Formulary Exports',
-  'Hospital ERP / MMIS',
-  'GPO Catalogs',
-  'NDC & SKU Masters',
-  'Distributor Allocations',
-  'Excel / CSV',
-];
-
 const contrasts = [
   {
     before: 'Vendor shortage calls arrive after stock is gone',
@@ -72,24 +63,6 @@ const hipaaPoints = [
   'Customer data never goes to public LLMs or trains models for other accounts',
   'Full source traceability and live-formula Excel exports for clinical and audit review',
 ];
-
-const steps = [
-  {
-    number: '01',
-    title: 'Connect existing formulary exports',
-    text: 'Start in days with the ERP purchase exports, item masters, and NDC lists your team already pulls. Our engineers handle supplier and plant mapping with zero changes to your core ERP.',
-  },
-  {
-    number: '02',
-    title: 'Surface exposed items first',
-    text: 'Focus on one critical category such as IV fluids, sterile injectables, or surgical supplies to review allocation risk, single-site plants, and origin exposure side by side.',
-  },
-  {
-    number: '03',
-    title: 'Expand across clinical service lines',
-    text: 'Add pharmacy departments, procedural areas, and distributor feeds inside your dedicated HIPAA-protected database as buyers confirm results.',
-  },
-];
 ---
 
 <Layout
@@ -135,18 +108,6 @@ const steps = [
       </div>
     </section>
 
-    <!-- Quiet input strip -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-10 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">Works with</span>
-        {inputs.map((name) => (
-          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
-            {name}
-          </span>
-        ))}
-      </div>
-    </section>
-
     <!-- Editorial contrast ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
@@ -176,11 +137,10 @@ const steps = [
           <h2>From reactive backorder chasing to upstream clinical visibility.</h2>
         </div>
 
-        <div class="space-y-20 lg:space-y-28">
-          <!-- Workspace 01: External risk signals & tariff exposure -->
+        <div class="space-y-16 lg:space-y-20">
+          <!-- External risk signals & tariff exposure -->
           <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-5">
-              <span class="mb-2 block font-mono text-label text-primary">01</span>
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">
                 External shock overlays and formulary tariff exposure
               </h3>
@@ -230,124 +190,62 @@ const steps = [
             </div>
           </div>
 
-          <!-- Workspace 02: HIPAA-protected dedicated private database -->
-          <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div class="lg:order-2 lg:col-span-5">
-              <span class="mb-2 block font-mono text-label text-primary">02</span>
+          <!-- HIPAA-protected dedicated private database -->
+          <div class="grid items-start gap-10 border-t border-on-surface/10 pt-14 lg:grid-cols-12 lg:gap-12 lg:pt-16">
+            <div class="lg:col-span-5">
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">
                 HIPAA-protected dedicated databases with zero shared AI training
               </h3>
-              <p class="mb-6 text-on-surface-variant">
+              <p class="text-on-surface-variant">
                 Every health system operates inside its own private database on top of existing purchasing systems. Internal formulary records never cross customer boundaries or leave your dedicated tenant.
               </p>
-              <ul class="space-y-3 text-sm text-on-surface">
-                {hipaaPoints.map((point) => (
-                  <li class="flex items-start gap-3">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      class="mt-1 h-4 w-4 shrink-0 text-primary"
-                    >
-                      <path
-                        d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="square"
-                      />
-                    </svg>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
               <a href={securityUrl} class="btn-tertiary mt-6">Review security &amp; HIPAA readiness &rarr;</a>
             </div>
 
-            <div class="lg:col-span-7">
-              <div class="overflow-hidden rounded-sm bg-surface ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
-                <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-                  <div class="p-6">
-                    <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Hospital Stack</span>
-                    <h4 class="mb-2 text-on-surface">Formulary &amp; ERP</h4>
-                    <p class="text-sm text-on-surface-variant">
-                      Scoped MMIS exports, GPO item lists, and distributor allocation files. No ERP migration.
-                    </p>
-                  </div>
-                  <div class="border-t-2 border-t-primary bg-surface-container p-6">
-                    <span class="mb-2.5 block font-mono text-label uppercase text-primary">02 · Private Tenant</span>
-                    <h4 class="mb-2 text-on-surface">HIPAA-Ready Database</h4>
-                    <p class="text-sm text-on-surface-variant">
-                      Isolated database that joins your formulary with plant mapping and external disruption signals.
-                    </p>
-                  </div>
-                  <div class="p-6">
-                    <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Clinical Action</span>
-                    <h4 class="mb-2 text-on-surface">Console &amp; Exports</h4>
-                    <p class="text-sm text-on-surface-variant">
-                      Allocation alerts, shortage root causes, and auditable Excel workbooks for pharmacy and OR buyers.
-                    </p>
-                  </div>
-                </div>
-                <div class="flex items-center gap-3 border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-primary">
+            <ul class="divide-y divide-on-surface/10 border-y border-on-surface/10 text-sm text-on-surface lg:col-span-7">
+              {hipaaPoints.map((point) => (
+                <li class="flex items-start gap-3 py-4">
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 16 16"
                     fill="none"
-                    class="h-4 w-4 shrink-0 text-primary"
+                    class="mt-1 h-4 w-4 shrink-0 text-primary"
                   >
                     <path
-                      d="M5 7V5a3 3 0 0 1 6 0v2M3.5 7h9v6.5h-9V7Z"
+                      d="M3.5 8.5L6.5 11.5L12.5 4.5"
                       stroke="currentColor"
-                      stroke-width="1.5"
+                      stroke-width="1.75"
                       stroke-linecap="square"
                     />
                   </svg>
-                  <span>HARD BOUNDARY: DEDICATED PRIVATE DATABASE, ZERO CROSS-CLIENT AI TRAINING</span>
-                </div>
-              </div>
-            </div>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Clinical workflows table + Start in days rollout -->
+    <!-- Clinical workflows table -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="border-b border-on-surface/10 pb-14">
-          <div class="section-head">
-            <h2>Built for pharmacy, sterile fluids, and surgical supply teams.</h2>
-          </div>
-          <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
-            <span class="lg:col-span-3">Workflow</span>
-            <span class="lg:col-span-4">What Ceres monitors</span>
-            <span class="lg:col-span-5">What your team gets</span>
-          </div>
-          <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
-            {coverageRows.map(({ area, tracks, output }) => (
-              <div class="-mx-3 grid gap-2.5 rounded-sm px-3 py-6 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
-                <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{area}</h3>
-                <p class="font-mono text-xs text-primary lg:col-span-4">{tracks}</p>
-                <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
-              </div>
-            ))}
-          </div>
+        <div class="section-head">
+          <h2>Built for pharmacy, sterile fluids, and surgical supply teams.</h2>
         </div>
-
-        <div class="pt-14">
-          <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <h2 class="max-w-2xl">Start in days from your existing formulary and ERP exports.</h2>
-            <a href={pilotsUrl} class="btn-tertiary">See how a pilot runs &rarr;</a>
-          </div>
-          <div class="grid gap-10 md:grid-cols-3">
-            {steps.map(({ number, title, text }) => (
-              <div class="border-t border-on-surface/15 pt-5">
-                <span class="mb-2 block font-mono text-label text-primary">{number}</span>
-                <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
-                <p class="text-sm text-on-surface-variant">{text}</p>
-              </div>
-            ))}
-          </div>
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Workflow</span>
+          <span class="lg:col-span-4">What Ceres monitors</span>
+          <span class="lg:col-span-5">What your team gets</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+          {coverageRows.map(({ area, tracks, output }) => (
+            <div class="-mx-3 grid gap-2.5 rounded-sm px-3 py-6 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{area}</h3>
+              <p class="font-mono text-xs text-primary lg:col-span-4">{tracks}</p>
+              <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -361,7 +259,10 @@ const steps = [
             Bring an anonymized IV fluid, injectable, or surgical supply export and see exposed plants, allocations, and origin risks in 20 minutes.
           </p>
         </div>
-        <a href={demoUrl} class="btn-primary shrink-0">See it on your formulary</a>
+        <div class="flex shrink-0 flex-wrap items-center gap-6">
+          <a href={demoUrl} class="btn-primary">See it on your formulary</a>
+          <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+        </div>
       </div>
     </section>
   </main>

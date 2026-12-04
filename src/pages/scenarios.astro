@@ -4,15 +4,6 @@ import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
 
-const signals = [
-  'Weather & Frost',
-  'Rivers & Water',
-  'USDA Reports',
-  'Commodity Prices',
-  'Ports & Logistics',
-  'POs & Inventory',
-];
-
 const contrasts = [
   {
     before: 'Isolate compounding drivers by region and stage',
@@ -33,8 +24,7 @@ const contrasts = [
 
 const visuals = [
   {
-    index: '01',
-    title: 'Regional Climate & Crop Health Drivers',
+    title: 'Regional climate & crop health drivers',
     image: 'screens/climate-drivers.webp',
     width: 1600,
     height: 802,
@@ -47,8 +37,7 @@ const visuals = [
     ],
   },
   {
-    index: '02',
-    title: 'Macro & Policy Shock Overlay',
+    title: 'Macro & policy shock overlay',
     image: 'screens/external-risk-signals.webp',
     width: 1600,
     height: 800,
@@ -64,22 +53,22 @@ const visuals = [
 
 const workflows = [
   {
-    domain: 'Agricultural & Beverage Supply',
+    domain: 'Agricultural & beverage supply',
     drivers: 'Frost during flowering, dry spells, heat thresholds, USDA & crop reports',
     decisions: 'Estimate regional yield and quality shifts, quantify supply gaps, and plan forward coverage or origin shifts.',
   },
   {
-    domain: 'Waterways, Ports & Energy',
+    domain: 'Waterways, ports & energy',
     drivers: 'River water levels, port congestion, regional power and freight spikes',
     decisions: 'Spot inbound shipping pressure early, reroute lanes, and build buffer inventory ahead of seasonal lows.',
   },
   {
-    domain: 'Tariffs & Origin Exposure',
+    domain: 'Tariffs & origin exposure',
     drivers: 'Country-of-origin shifts, duty rate changes, regional policy moves',
     decisions: 'Quantify landed-cost and margin exposure by SKU and supplier region before locking annual contracts.',
   },
   {
-    domain: 'Multi-Year Horizons (Through 2030)',
+    domain: 'Multi-year horizons (through 2030)',
     drivers: 'El Nino / La Nina cycles, IPCC warming scenarios, multi-year anomalies',
     decisions: 'Guide 5-to-6-year sourcing diversification, supplier continuity, and leadership climate-risk reporting.',
   },
@@ -124,18 +113,6 @@ const workflows = [
       </div>
     </section>
 
-    <!-- Quiet signal strip -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-8 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">Signals combined</span>
-        {signals.map((name) => (
-          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
-            {name}
-          </span>
-        ))}
-      </div>
-    </section>
-
     <!-- Consequence modeling editorial ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
@@ -162,10 +139,9 @@ const workflows = [
           <h2>Real climate, satellite, and policy signals behind every scenario.</h2>
         </div>
         <div class="space-y-20 lg:space-y-28">
-          {visuals.map(({ index, title, image, width, height, alt, text, points }, idx) => (
+          {visuals.map(({ title, image, width, height, alt, text, points }, idx) => (
             <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <span class="mb-2 block font-mono text-label text-primary">{index}</span>
                 <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
                 <p class="mb-6 text-on-surface-variant">{text}</p>
                 <ul class="space-y-3 text-sm text-on-surface">
@@ -207,56 +183,8 @@ const workflows = [
       </div>
     </section>
 
-    <!-- Three-stage architecture flow -->
-    <section class="section">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-4">
-            <h2 class="mb-4">From regional stressor to leadership decision.</h2>
-            <p class="text-on-surface-variant">
-              Every scenario traces from the underlying regional driver to production impact and supply exposure, giving category analysts full attribution and leadership one condensed summary.
-            </p>
-          </div>
-
-          <div class="lg:col-span-8">
-            <div class="overflow-hidden rounded-sm bg-surface-container-lowest ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
-              <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-                <div class="p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Risk Inputs</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Signals & Reports</h3>
-                  <p class="text-sm text-on-surface-variant">
-                    Stage-specific weather drivers, river and port monitors, subscribed expert reports, and your internal PO and inventory files.
-                  </p>
-                </div>
-                <div class="border-t-2 border-t-primary bg-surface-container p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-primary">02 · Scenario Engine</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Driver Attribution</h3>
-                  <p class="text-sm text-on-surface-variant">
-                    Estimates production, volume, and price impact across historical replays, seasonal outlooks, or custom team assumptions.
-                  </p>
-                </div>
-                <div class="p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Action Views</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Category & Executive</h3>
-                  <p class="text-sm text-on-surface-variant">
-                    Regional drill-downs for buyers alongside condensed supply-demand gap summaries and mitigation options for leadership.
-                  </p>
-                </div>
-              </div>
-              <div class="flex items-center gap-3 border-t border-on-surface/10 bg-surface-container/60 px-6 py-3.5 font-mono text-xs text-primary">
-                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="h-4 w-4 shrink-0 text-primary">
-                  <path d="M2.5 11.5L6 8l3 2.5L13.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
-                </svg>
-                <span>ESTIMATES CONSEQUENCES IF CONDITIONS OCCUR, WITH ATTRIBUTION BY DRIVER AND REGION</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Structured scenario workflows table -->
-    <section class="section border-t border-on-surface/10">
+    <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
           <h2>Four shock categories teams test in Scenario Studio.</h2>

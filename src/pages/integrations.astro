@@ -8,22 +8,18 @@ const systems = ['SAP S/4HANA', 'SAP ERP / IBP', 'Kinaxis', 'Blue Yonder', 'o9 S
 
 const realWorld = [
   {
-    index: '01',
     title: 'Map each file layout once',
     text: 'Different plants, account managers, and suppliers send files with different headers and columns. Map a format once into your shared model and Ceres recognizes it on every future upload.',
   },
   {
-    index: '02',
     title: 'Built for ERP and Excel quirks',
     text: 'Preserves leading zeros on part identifiers, cleans trailing spaces, merges multi-tab supplier workbooks, and tracks part-number handoffs without breaking your history.',
   },
   {
-    index: '03',
     title: 'Layer in manual team context',
     text: 'Combine system records with operational knowledge that never sits in an ERP: plant shutdowns, promotions, customer moves, or proprietary market and crop reports.',
   },
   {
-    index: '04',
     title: 'Global external feeds with clear refresh cadences',
     text: 'Pairs internal records with vetted external data across North America, Europe, Asia, and the Middle East. Refresh rates match each source, from daily market and weather series to periodic regional datasets.',
   },
@@ -31,17 +27,17 @@ const realWorld = [
 
 const paths = [
   {
-    path: 'ERP & Planning',
+    path: 'ERP & planning',
     formats: 'SAP S/4HANA, SAP MRP / MB51, Kinaxis, Blue Yonder, o9',
     usage: 'Pull demand, inventory, and purchasing records, then feed reconciled outputs back into your system of record.',
   },
   {
-    path: 'Secure File Drops',
+    path: 'Secure file drops',
     formats: 'SFTP, Azure Storage, Couchdrop, Excel, CSV',
     usage: 'Start pilots in days using the exports your team already pulls while IT reviews direct system credentials.',
   },
   {
-    path: 'Databases & Warehouses',
+    path: 'Databases & warehouses',
     formats: 'PostgreSQL, Snowflake, BigQuery, SQL Server, Data Lakes',
     usage: 'Read historical snapshots and ongoing tables directly with zero wholesale data migration.',
   },
@@ -117,12 +113,9 @@ const paths = [
             <h2>Built for messy spreadsheets, changing codes, and global feeds.</h2>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
-            {realWorld.map(({ index, title, text }) => (
+            {realWorld.map(({ title, text }) => (
               <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-6">
-                <div class="sm:col-span-5">
-                  <span class="mb-1.5 block font-mono text-label text-primary">{index}</span>
-                  <h3 class="normal-case tracking-normal text-on-surface">{title}</h3>
-                </div>
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{title}</h3>
                 <p class="text-on-surface-variant sm:col-span-7">{text}</p>
               </div>
             ))}

@@ -32,15 +32,6 @@ const profileSpecs = [
   },
 ];
 
-const signals = [
-  'Internal SQL & ERP',
-  'Geospatial Layers',
-  'Weather Feeds',
-  'Demographics',
-  'Market Prices',
-  'Unstructured Reports',
-];
-
 const bottlenecks = [
   {
     title: 'Analysts trapped compiling files',
@@ -134,18 +125,6 @@ const relatedLinks = [
       </div>
     </section>
 
-    <!-- Quiet signal strip -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-6 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">Signals blended</span>
-        {signals.map((name) => (
-          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
-            {name}
-          </span>
-        ))}
-      </div>
-    </section>
-
     <!-- The bottleneck: editorial ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
@@ -168,56 +147,14 @@ const relatedLinks = [
       </div>
     </section>
 
-    <!-- Three-stage blending architecture + verified external signal proof -->
+    <!-- Real external-signal overlay proof -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
-        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-4">
-            <h2 class="mb-4">Connect internal tables and outside signals in minutes.</h2>
-            <p class="text-on-surface-variant">
-              Skip custom ETL pipelines. Ceres joins internal asset records with vetted external series and unstructured reports inside one isolated engine.
-            </p>
-          </div>
-
-          <div class="lg:col-span-8">
-            <div class="overflow-hidden rounded-sm bg-surface ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
-              <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-                <div class="p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Data Sources</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Internal &amp; external feeds</h3>
-                  <p class="text-sm text-on-surface-variant">
-                    Reads asset databases, ERP exports, and PDFs alongside vetted weather, geospatial, demographic, and commodity signals.
-                  </p>
-                </div>
-                <div class="border-t-2 border-t-primary bg-surface-container p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-primary">02 · Ceres Engine</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Automated blending</h3>
-                  <p class="text-sm text-on-surface-variant">
-                    Maps records by site, part, or account, categorizes unstructured text, and computes dynamic risk and opportunity scores.
-                  </p>
-                </div>
-                <div class="p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Outputs</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Scorecards, maps &amp; API</h3>
-                  <p class="text-sm text-on-surface-variant">
-                    Delivers auditable exposure views, what-if simulations, Excel workbooks, or direct API and database updates.
-                  </p>
-                </div>
-              </div>
-              <div class="border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-primary">
-                ZERO CUSTOM ETL PIPELINES · DIRECT API, WAREHOUSE, AND LIVE-FORMULA EXCEL OUTPUTS
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Real external-signal overlay proof -->
-        <div class="mt-20 grid items-center gap-10 border-t border-on-surface/10 pt-16 lg:mt-24 lg:grid-cols-12 lg:gap-12 lg:pt-20">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
-            <span class="mb-2 block font-mono text-label text-primary">01</span>
-            <h3 class="mb-3 normal-case tracking-normal text-on-surface">Overlay external market signals onto internal baselines</h3>
+            <h2 class="mb-4">Overlay external market signals onto internal baselines.</h2>
             <p class="mb-6 text-on-surface-variant">
-              Pair daily raw material prices and exchange rate series directly with internal budget rates and shared team notes so analysts spot variance immediately.
+              Skip custom ETL pipelines. Pair daily raw material prices and exchange rate series directly with internal budget rates and shared team notes so analysts spot variance immediately.
             </p>
             <ul class="space-y-3 text-sm text-on-surface">
               <li class="flex items-start gap-3">

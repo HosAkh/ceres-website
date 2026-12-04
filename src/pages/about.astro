@@ -27,33 +27,20 @@ const companyFacts = [
   },
 ];
 
-const capabilities = [
-  'Scorecards',
-  'Exposure mapping',
-  'Classification',
-  'Forecasting',
-  'Scenario analysis',
-  'Operational monitoring',
-];
-
 const principles = [
   {
-    index: '01',
     title: 'Work with what already exists',
     text: 'Ceres sits alongside SAP, Kinaxis, Blue Yonder, o9, SQL warehouses, and working spreadsheets. Start with the exports your team already pulls and add automated system sync when IT is ready.',
   },
   {
-    index: '02',
     title: 'Focus on the workflow',
     text: 'Our engineers deploy directly alongside planners, buyers, and analysts to map messy file layouts, preserve part-number rules, and put outputs into the console, Excel, or API where decisions happen.',
   },
   {
-    index: '03',
     title: 'Make outputs easier to explain',
     text: 'Opaque predictions stall in executive and supplier reviews. Every score, shortage alert, and scenario traces back to exact source rows and external signals, with live-formula Excel exports for verification.',
   },
   {
-    index: '04',
     title: 'Reduce the manual grind',
     text: 'Ceres automates file mapping, cross-referencing, and exception routing across every planning cycle so buyers and planners focus on supplier calls and inventory moves instead of rebuilding tabs.',
   },
@@ -111,24 +98,11 @@ const leaders = [
       </div>
     </section>
 
-    <!-- Quiet capability strip -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-6 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">System capabilities</span>
-        {capabilities.map((label) => (
-          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
-            {label}
-          </span>
-        ))}
-      </div>
-    </section>
-
     <!-- Origin, thesis, and why now -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
-            <p class="section-label">Origin & Thesis</p>
             <h2 class="mb-5">Organizations lack connected context, not internal records.</h2>
             <div class="space-y-4 text-on-surface-variant">
               <p>
@@ -145,25 +119,18 @@ const leaders = [
 
           <div class="overflow-hidden rounded-sm ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.12),0_20px_44px_-12px_rgba(0,0,0,0.55)] lg:col-span-7">
             <div class="border-b border-on-surface/10 bg-surface-container-low p-6 lg:p-7">
-              <span class="mb-2 block font-mono text-label uppercase text-outline">01 · The old way</span>
+              <span class="mb-2 block font-mono text-label uppercase text-outline">The old way</span>
               <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Stale spreadsheets and late reaction</h3>
               <p class="text-sm text-on-surface-variant">
                 Planners cross-check ERP extracts, supplier emails, and market news by hand across disconnected tabs. Disruptions appear in internal reporting only after shipments slip and contract leverage is gone.
               </p>
             </div>
             <div class="border-l-2 border-l-primary bg-surface-container p-6 lg:p-7">
-              <span class="mb-2 block font-mono text-label uppercase text-primary">02 · The Ceres way</span>
+              <span class="mb-2 block font-mono text-label uppercase text-primary">The Ceres way</span>
               <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Live external context inside your workflow</h3>
               <p class="text-sm text-on-surface">
                 Ceres joins vetted external signals directly to your existing ERP records, forecasts, and open orders so planners flag exposed parts and act before problems hit the bottom line.
               </p>
-            </div>
-            <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs uppercase text-primary">
-              <span>Built for manufacturing</span>
-              <span aria-hidden="true" class="text-outline">·</span>
-              <span>Healthcare</span>
-              <span aria-hidden="true" class="text-outline">·</span>
-              <span>Logistics</span>
             </div>
           </div>
         </div>
@@ -175,23 +142,19 @@ const leaders = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <p class="section-label">Operating Principles</p>
             <h2 class="mb-4">Forward-deployed engineering, built around how your team works.</h2>
             <p class="text-on-surface-variant">
               Enterprise software stalls when it demands a multi-year migration before proving value. Our engineers work directly on your files, schemas, and edge cases from week one.
             </p>
           </div>
-          <ol class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
-            {principles.map(({ index, title, text }) => (
+          <ul class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {principles.map(({ title, text }) => (
               <li class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-6">
-                <div class="sm:col-span-5">
-                  <span class="mb-1.5 block font-mono text-label text-primary">{index}</span>
-                  <h3 class="normal-case tracking-normal text-on-surface">{title}</h3>
-                </div>
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{title}</h3>
                 <p class="text-on-surface-variant sm:col-span-7">{text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </div>
     </section>
@@ -201,7 +164,6 @@ const leaders = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <p class="section-label">Leadership</p>
             <h2 class="mb-4">Operators and technology leaders.</h2>
             <p class="text-on-surface-variant">
               The leadership team behind Ceres and its customer deployments.

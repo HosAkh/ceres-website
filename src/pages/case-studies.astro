@@ -29,7 +29,6 @@ const proofPrinciples = [
 
 const visualCases = [
   {
-    index: '01',
     sector: 'Global Tier 1 Automotive Supplier',
     statusLabel: 'In Production',
     statusTier: 'production',
@@ -55,7 +54,6 @@ const visualCases = [
     ],
   },
   {
-    index: '02',
     sector: 'Multi-Plant Electronics Procurement Team',
     statusLabel: 'In Production',
     statusTier: 'production',
@@ -84,7 +82,6 @@ const visualCases = [
 
 const structuredCases = [
   {
-    index: '03',
     sector: 'Trade & Customs Finance Team',
     statusLabel: 'In Production',
     statusTier: 'production',
@@ -121,7 +118,6 @@ const structuredCases = [
     ],
   },
   {
-    index: '04',
     sector: 'Global Beverage & Commodity Sourcing Team',
     statusLabel: 'Live Module',
     statusTier: 'module',
@@ -158,7 +154,6 @@ const structuredCases = [
     ],
   },
   {
-    index: '05',
     sector: 'North American Out-of-Home Media Network',
     statusLabel: 'In Production',
     statusTier: 'production',
@@ -222,7 +217,7 @@ const benchmarks = [
       'Replay past frost, drought, or low-water events against your current footprint and trace every projected gap back to its region and driver.',
   },
   {
-    workflow: 'Location & Out-of-Home Intelligence',
+    workflow: 'Location & out-of-home intelligence',
     baseline: 'Parcel maps, traffic feeds, and vacancy layers',
     verification:
       'Verify distance/regulatory checks, corridor traffic counts, and face vacancy side by side.',
@@ -281,7 +276,6 @@ const benchmarks = [
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <p class="section-label">Verified Workflows</p>
           <h2>Five operational workflows across production deployments and live modules.</h2>
           <p class="lead">
             Client details and part numbers stay private. Each workflow is labeled In Production for active customer deployments or Live Module for live scenario builds, showing what connects, what changes on screen, and how teams audit every output.
@@ -289,11 +283,10 @@ const benchmarks = [
         </div>
 
         <div class="divide-y divide-on-surface/10 border-t border-on-surface/10">
-          {/* Cases 01 & 02 anchored by real anonymized UI screenshots */}
+          {/* Two visual workflows anchored by real anonymized UI screenshots */}
           {visualCases.map(
             (
               {
-                index,
                 sector,
                 statusLabel,
                 statusTier,
@@ -317,9 +310,7 @@ const benchmarks = [
                 <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
                   <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
                     <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
-                      <p class="font-mono text-label uppercase text-primary">
-                        {index} · {sector}
-                      </p>
+                      <p class="font-mono text-label uppercase text-primary">{sector}</p>
                       <span
                         class={
                           statusTier === 'production'
@@ -407,11 +398,10 @@ const benchmarks = [
             ),
           )}
 
-          {/* Cases 03, 04 & 05 anchored by elevated structured proof panels */}
+          {/* Three structured workflows anchored by elevated proof panels */}
           {structuredCases.map(
             (
               {
-                index,
                 sector,
                 statusLabel,
                 statusTier,
@@ -431,9 +421,7 @@ const benchmarks = [
                 <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
                   <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
                     <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
-                      <p class="font-mono text-label uppercase text-primary">
-                        {index} · {sector}
-                      </p>
+                      <p class="font-mono text-label uppercase text-primary">{sector}</p>
                       <span
                         class={
                           statusTier === 'production'
@@ -523,7 +511,6 @@ const benchmarks = [
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <p class="section-label">Side-by-side Verification</p>
           <h2>How we benchmark side by side.</h2>
           <p class="lead">
             Every evaluation runs on your historical and active files so buyers and finance compare Ceres directly against your existing baseline before expanding.

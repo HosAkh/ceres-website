@@ -9,15 +9,6 @@ const scenariosUrl = `${base}scenarios/`;
 const integrationsUrl = `${base}integrations/`;
 const securityUrl = `${base}security-trust/`;
 
-const environments = [
-  'Multi-OEM Suppliers',
-  'Plant Operations',
-  'Procurement & Buyers',
-  'Trade & Finance',
-  'Private Tenant DB',
-  'Live Excel & API',
-];
-
 const contrasts = [
   {
     title: 'Global order visibility without blind spots',
@@ -115,18 +106,6 @@ const modules = [
       </div>
     </section>
 
-    <!-- Quiet operational fit strip -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-6 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">Built for</span>
-        {environments.map((name) => (
-          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
-            {name}
-          </span>
-        ))}
-      </div>
-    </section>
-
     <!-- Operational fit ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
@@ -157,10 +136,9 @@ const modules = [
         </div>
 
         <div class="space-y-20 lg:space-y-28">
-          <!-- Workspace 01 -->
+          <!-- Exception queue workspace -->
           <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-5">
-              <span class="mb-2 block font-mono text-label text-primary">01</span>
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">Prioritized exception queue and backlog reconciliation</h3>
               <p class="mb-6 text-on-surface-variant">
                 Review open supply gaps ordered by impact and root cause. Ceres separates open, in-transit, overdue, and received orders automatically so teams catch real shortages before production stalls.
@@ -201,10 +179,9 @@ const modules = [
             </div>
           </div>
 
-          <!-- Workspace 02 -->
+          <!-- Supplier brief workspace -->
           <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:order-2 lg:col-span-5">
-              <span class="mb-2 block font-mono text-label text-primary">02</span>
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">Verified supplier briefs and leadership views</h3>
               <p class="mb-6 text-on-surface-variant">
                 Move from plant-wide exposure to a printable supplier brief in one click. Every spend figure, cost-down total, and linked manufacturer reconciles directly back to raw ERP rows.
@@ -248,71 +225,31 @@ const modules = [
       </div>
     </section>
 
-    <!-- Architecture schematic + connected platform modules -->
+    <!-- Connected platform modules -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="grid items-start gap-10 border-b border-on-surface/10 pb-16 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-4">
-            <h2 class="mb-4">Private by design, connected to your existing stack.</h2>
-            <p class="text-on-surface-variant">
-              Every customer runs inside a dedicated tenant with role-scoped access, traceable calculations, and clean exports back to SAP, Excel, or internal APIs.
-            </p>
-          </div>
-
-          <div class="lg:col-span-8">
-            <div class="overflow-hidden rounded-sm bg-surface ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.1),0_20px_44px_-12px_rgba(0,0,0,0.55)]">
-              <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-                <div class="p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">01 · Connect</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Files, ERP &amp; EDI</h3>
-                  <p class="text-sm text-on-surface-variant">
-                    Start with existing SAP exports and supplier sheets, then automate direct warehouse or API sync when IT approves.
-                  </p>
-                </div>
-                <div class="border-t-2 border-t-primary bg-surface-container p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-primary">02 · Command</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Dedicated Console</h3>
-                  <p class="text-sm text-on-surface-variant">
-                    Isolated customer database, role-scoped permissions, AI forecasting, and exception routing in one workspace.
-                  </p>
-                </div>
-                <div class="p-6">
-                  <span class="mb-2.5 block font-mono text-label uppercase text-outline">03 · Deliver</span>
-                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Web, Excel &amp; API</h3>
-                  <p class="text-sm text-on-surface-variant">
-                    Interactive command views, printable vendor briefs, live-formula Excel exports, and private API endpoints.
-                  </p>
-                </div>
-              </div>
-              <div class="border-t border-on-surface/10 bg-surface-container-lowest px-6 py-3.5 font-mono text-xs text-primary">
-                DEDICATED PRIVATE DATABASE PER CUSTOMER · ZERO DATA SENT TO PUBLIC LLM CLOUDS
+        <div class="section-head">
+          <h2>Explore every module inside the Ceres Console.</h2>
+          <p class="text-on-surface-variant">
+            Every customer runs inside a dedicated private database with role-scoped access, traceable calculations, and clean exports back to SAP, Excel, or internal APIs.
+          </p>
+        </div>
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Module</span>
+          <span class="lg:col-span-3">Teams</span>
+          <span class="lg:col-span-6">Capabilities</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+          {modules.map(({ module, audience, summary, href, linkLabel }) => (
+            <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{module}</h3>
+              <p class="font-mono text-xs text-primary lg:col-span-3">{audience}</p>
+              <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-baseline sm:gap-6 lg:col-span-6">
+                <p class="text-sm text-on-surface-variant">{summary}</p>
+                <a href={href} class="btn-tertiary shrink-0 text-sm">{linkLabel} &rarr;</a>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Connected modules ledger -->
-        <div class="pt-16">
-          <div class="section-head">
-            <h2>Explore every module inside the Ceres Console.</h2>
-          </div>
-          <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
-            <span class="lg:col-span-3">Module</span>
-            <span class="lg:col-span-3">Teams</span>
-            <span class="lg:col-span-6">Capabilities</span>
-          </div>
-          <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
-            {modules.map(({ module, audience, summary, href, linkLabel }) => (
-              <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
-                <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{module}</h3>
-                <p class="font-mono text-xs text-primary lg:col-span-3">{audience}</p>
-                <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-baseline sm:gap-6 lg:col-span-6">
-                  <p class="text-sm text-on-surface-variant">{summary}</p>
-                  <a href={href} class="btn-tertiary shrink-0 text-sm">{linkLabel} &rarr;</a>
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>

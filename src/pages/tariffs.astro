@@ -4,8 +4,6 @@ import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
 
-const inputs = ['SAP BOMs', 'HTS Schedules', 'CBP Entry Data', 'PSC & Protest Filings', 'Broker Workbooks', 'Excel / CSV'];
-
 const contrasts = [
   {
     before: 'Origin checks stall across spreadsheets and PDFs',
@@ -49,22 +47,22 @@ const recoveryStates = [
 
 const specRows = [
   {
-    area: 'HTS & Origin Rules',
+    area: 'HTS & origin rules',
     tracks: 'Product tariff codes, tariff-shift rules, regional value content, BOM cost shares',
     output: 'Part-level qualification verdicts with saved rule history and review tracking',
   },
   {
-    area: 'Supplier Certificates',
+    area: 'Supplier certificates',
     tracks: 'Annual USMCA solicitation workbooks, supplier responses, certificate dates',
     output: 'Live vendor status list highlighting missing certificates and upcoming renewals',
   },
   {
-    area: 'Customs & Refund Filings',
+    area: 'Customs & refund filings',
     tracks: 'Entry-level duties across PSC, Protest, CAPE, and unclaimed bookings',
     output: 'Reconciled dollar totals by customer, tariff type, claim mechanism, and month',
   },
   {
-    area: 'Finance Rules & Audit',
+    area: 'Finance rules & audit',
     tracks: 'Workbook allocation rules vs. proposed rules, interest, customer overrides',
     output: 'Side-by-side rule comparison and live-formula Excel exports for finance sign-off',
   },
@@ -109,18 +107,6 @@ const specRows = [
       </div>
     </section>
 
-    <!-- Quiet input strip -->
-    <section class="border-b border-outline-variant/30 bg-surface-container-lowest px-6 py-7 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-baseline gap-x-10 gap-y-3">
-        <span class="font-mono text-label uppercase text-outline">Works with</span>
-        {inputs.map((name) => (
-          <span class="font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface-variant">
-            {name}
-          </span>
-        ))}
-      </div>
-    </section>
-
     <!-- Trade gaps editorial ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
@@ -148,10 +134,9 @@ const specRows = [
         </div>
 
         <div class="space-y-20 lg:space-y-28">
-          <!-- Workspace 01: USMCA Origin -->
+          <!-- USMCA Origin -->
           <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-5">
-              <span class="mb-2 block font-mono text-label text-primary">01</span>
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">USMCA origin qualification and supplier solicitation</h3>
               <p class="mb-6 text-on-surface-variant">
                 Run repeatable origin verdicts on every product tariff code. Combine SAP bills of materials, saved tariff-shift and regional value content rules, and yearly supplier certificate tracking in one place.
@@ -192,10 +177,9 @@ const specRows = [
             </div>
           </div>
 
-          <!-- Workspace 02: Tariff Refunds & Protests -->
+          <!-- Tariff Refunds & Protests -->
           <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div class="lg:order-2 lg:col-span-5">
-              <span class="mb-2 block font-mono text-label text-primary">02</span>
               <h3 class="mb-3 normal-case tracking-normal text-on-surface">Tariff refund and protest reconciliation</h3>
               <p class="mb-6 text-on-surface-variant">
                 Follow every tariff dollar from initial booking to recovered cash. Filter exposure by customer, tariff type, claim mechanism, or month, and test workbook rules against proposed allocation rules side by side.

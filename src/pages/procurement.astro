@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const pilotsUrl = `${base}pilots/`;
 
 const contrasts = [
   {
@@ -24,7 +25,6 @@ const contrasts = [
 
 const capabilities = [
   {
-    index: '01',
     title: 'Supply coverage across every commodity',
     image: 'procurement/supply-coverage.webp',
     width: 1600,
@@ -38,7 +38,6 @@ const capabilities = [
     ],
   },
   {
-    index: '02',
     title: 'Supplier schedule and backlog reconciliation',
     image: 'procurement/schedule-reconciliation.webp',
     width: 1600,
@@ -52,7 +51,6 @@ const capabilities = [
     ],
   },
   {
-    index: '03',
     title: 'Live supplier briefs and cost-down proof',
     image: 'procurement/supplier-brief.webp',
     width: 1600,
@@ -66,7 +64,6 @@ const capabilities = [
     ],
   },
   {
-    index: '04',
     title: 'Currency, raw material, and vendor watch',
     image: 'procurement/market-watch.webp',
     width: 1600,
@@ -78,24 +75,6 @@ const capabilities = [
       'Tracks daily commodity prices with saved threshold alerts for buyers',
       'Pairs market data with shared team negotiation notes ready to print or export',
     ],
-  },
-];
-
-const steps = [
-  {
-    number: '01',
-    title: 'Connect existing files',
-    text: 'Start with the ERP exports and supplier reports your buyers already pull. Our forward-deployed engineers handle the mapping and supplier rules so nothing changes in your ERP.',
-  },
-  {
-    number: '02',
-    title: 'Prove results side by side',
-    text: 'Run Ceres on one commodity or supplier group against your current spreadsheets and ERP dates so your team sees exact results before expanding.',
-  },
-  {
-    number: '03',
-    title: 'Expand across procurement',
-    text: 'Add new commodities, plants, and vendor groups on top of the data already connected, with our engineers staying alongside your team.',
   },
 ];
 
@@ -122,6 +101,7 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
           <div class="lg:col-span-7">
             <figure class="rounded-sm bg-surface-container p-2 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.14),0_24px_48px_-12px_rgba(0,0,0,0.65)]">
               <img
+                decoding="async"
                 src={`${base}images/procurement/part-detail.webp`}
                 alt="Ceres part shortage detail showing weekly demand, supply, balance curve, and recommended PO pull-in action"
                 width="1600"
@@ -173,10 +153,9 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
           <h2>Built for every commodity, supplier schedule, and negotiation.</h2>
         </div>
         <div class="space-y-20 lg:space-y-28">
-          {capabilities.map(({ index, title, image, width, height, alt, text, points }, idx) => (
+          {capabilities.map(({ title, image, width, height, alt, text, points }, idx) => (
             <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <span class="mb-2 block font-mono text-label text-primary">{index}</span>
                 <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
                 <p class="mb-6 text-on-surface-variant">{text}</p>
                 <ul class="space-y-3 text-sm text-on-surface">
@@ -218,15 +197,18 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
       </div>
     </section>
 
-    <!-- Auditability + Rollout ledger -->
+    <!-- Auditability -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="grid items-start gap-10 border-b border-on-surface/10 pb-14 lg:grid-cols-12 lg:gap-12">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
             <h2 class="mb-4">Math your buyers and leadership can verify.</h2>
             <p class="text-on-surface-variant">
               Every weekly balance and order line is explained in plain English, and exports include live Excel formulas so nobody has to trust a black box. Versioned strategy cards keep priorities, actions, and notes intact across updates.
             </p>
+            <div class="mt-6">
+              <a href={pilotsUrl} class="btn-tertiary text-sm">How pilots work &rarr;</a>
+            </div>
           </div>
           <div class="lg:col-span-7">
             <p class="mb-3 font-mono text-label uppercase text-outline">Works with your existing files</p>
@@ -240,19 +222,6 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'S
                 Drop multiple ERP exports, forecasts, and supplier workbooks into one upload box or pull from connected storage. Ceres recognizes files by their columns and highlights what moved since the prior run.
               </p>
             </div>
-          </div>
-        </div>
-
-        <div class="pt-14">
-          <h2 class="mb-10 max-w-2xl">Start with one commodity or supplier group. Prove results before you scale.</h2>
-          <div class="grid gap-10 md:grid-cols-3">
-            {steps.map(({ number, title, text }) => (
-              <div class="border-t border-on-surface/15 pt-5">
-                <span class="mb-2 block font-mono text-label text-primary">{number}</span>
-                <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
-                <p class="text-sm text-on-surface-variant">{text}</p>
-              </div>
-            ))}
           </div>
         </div>
       </div>
