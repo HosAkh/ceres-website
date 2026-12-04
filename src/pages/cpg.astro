@@ -8,41 +8,41 @@ const integrationsUrl = `${base}integrations/`;
 const pilotsUrl = `${base}pilots/`;
 
 const signals = [
-  'Weather & Crop Health',
-  'Raw Ingredients',
+  'Coffee, Tea & Crops',
+  'River & Port Logistics',
   'Glass & Packaging',
   'Energy & Freight',
-  'Promotions & Retail POS',
-  'ERP & Open Orders',
+  'Retail POS & Promos',
+  'Rolling S&OP',
 ];
 
 const contrasts = [
   {
     before: 'Commercial plans drift above actual shelf pull',
     after:
-      'Ceres lines up every rolling forecast drop beside realized sales so planners catch chronic over-forecasting and promotional lift errors before production locks in.',
+      'Ceres lines up every rolling S&OP forecast drop beside realized sales so planners catch chronic over-forecasting and promotional lift errors before production locks in.',
   },
   {
-    before: 'Crop and weather shocks surface after contracts reset',
+    before: 'Crop stress and waterway shocks hit before contracts reset',
     after:
-      'Ceres tracks regional vegetation health against 10-year baselines and cross-checks independent soil moisture feeds weeks before spot ingredient markets react.',
+      'Ceres tracks coffee, tea, and regional vegetation health against 10-year baselines alongside soil moisture and river and port logistics weeks before spot ingredient markets react.',
   },
   {
-    before: 'Packaging, energy, and freight move COGS in pieces',
+    before: 'Glass, packaging, energy, and freight move COGS in pieces',
     after:
-      'Ceres models lagged input drivers together so category and finance teams see how raw materials, glass, fuel, and road freight compound into unit cost and margin.',
+      'Ceres models lagged input drivers together so category and finance teams see how raw ingredients, glass and packaging, fuel, and road freight compound into unit cost and margin.',
   },
 ];
 
 const capabilities = [
   {
     index: '01',
-    title: 'Regional crop health and cross-source verification',
+    title: 'Regional crop stress and cross-source verification',
     image: 'screens/climate-drivers.webp',
     width: 1600,
     height: 802,
     alt: 'Ceres regional crop health view plotting 10-day vegetation health index against the 2015 to 2025 normal range with a cross-source disagreement callout',
-    text: 'Monitor key agricultural growing regions by crop stage against 10-year seasonal normals. Whenever satellite greenness enters warning or danger zones, Ceres cross-checks independent soil moisture data automatically so buyers see whether heat, dry soil, or harvest shifts explain the stress.',
+    text: 'Monitor key coffee, tea, and agricultural growing regions by crop stage against 10-year seasonal normals. Whenever satellite greenness enters warning or danger zones, Ceres cross-checks independent soil moisture data automatically so buyers see whether heat, dry soil, or harvest shifts explain the stress.',
     points: [
       'Plots 10-day vegetation health index readings against 10-year regional ranges and warning bands',
       'Flags disagreements between satellite crop greenness and NASA soil wetness before buyers act',
@@ -53,7 +53,7 @@ const capabilities = [
   },
   {
     index: '02',
-    title: 'Rolling forecast waterfall and actual sales reconciliation',
+    title: 'Rolling S&OP forecast waterfall and actual sales reconciliation',
     image: 'screens/forecast-waterfall.webp',
     width: 1600,
     height: 626,
@@ -83,16 +83,16 @@ const workflows = [
       'Pinpoint where commercial targets diverge from shelf pull so sales, supply planning, and finance align on one grounded number.',
   },
   {
-    workflow: 'Ingredient and packaging cost modeling',
-    signals: 'Agricultural commodities, glass and packaging, energy, road freight',
+    workflow: 'Ingredient, glass, and packaging cost modeling',
+    signals: 'Coffee, tea, raw crops, glass and packaging, energy, road freight',
     decisions:
-      'Quantify how lagged raw material, utility, and freight movements flow into landed unit cost and category margin.',
+      'Quantify how lagged agricultural, glass, packaging, utility, and freight movements flow into landed unit cost and category margin.',
   },
   {
-    workflow: 'Climate and crop supply risk',
-    signals: 'Vegetation health index, soil moisture, heat and frost bands, crop reports',
+    workflow: 'Crop stress, river, and port supply risk',
+    signals: 'Vegetation health index, soil moisture, river levels, port queues, crop reports',
     decisions:
-      'Detect harvest stress across sourcing regions early enough to adjust forward coverage or qualify secondary origins.',
+      'Detect harvest stress and waterway or port bottlenecks across sourcing regions early enough to adjust forward coverage or qualify secondary origins.',
   },
 ];
 
@@ -125,8 +125,8 @@ const steps = [
 ---
 
 <Layout
-  title="CPG Demand Planning & Commodity Risk Software | Ceres"
-  description="Reconcile rolling sales forecasts, monitor regional crop health against 10-year baselines, and model ingredient, packaging, energy, and freight cost shifts on your own CPG data."
+  title="Food, Beverage & CPG Demand & Commodity Software | Ceres"
+  description="Reconcile rolling S&OP forecasts, track coffee, tea, and regional crop stress, monitor river and port logistics, and model glass, packaging, energy, and freight cost shifts on your own data."
 >
   <main id="main">
     <!-- Hero -->
@@ -134,10 +134,10 @@ const steps = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-5">
-            <p class="section-label">Consumer Packaged Goods</p>
-            <h1 class="mb-5">Plan demand and input costs before the season moves against you.</h1>
+            <p class="section-label">Food, Beverage &amp; CPG</p>
+            <h1 class="mb-5">Plan demand, crop risk, and input costs before the season shifts.</h1>
             <p class="lead mb-8">
-              Ceres pairs your sales history, promotional calendar, and ERP exports with crop health, weather, and ingredient markets so planning and sourcing teams act before inventory locks in.
+              Ceres pairs rolling S&amp;OP reconciliation and promotional calendars with coffee, tea, and regional crop stress, river and port logistics, and glass and packaging input costs so sourcing and planning teams act before margins lock in.
             </p>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
               <a href={demoUrl} class="btn-primary">See it on your own files</a>
@@ -158,9 +158,9 @@ const steps = [
               />
               <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-1 pt-3 text-xs">
                 <span class="text-secondary">
-                  Ingredient, packaging, energy, and freight scenario modeling with driver breakdown.
+                  Ingredient, glass and packaging, energy, and freight scenario modeling with driver breakdown.
                 </span>
-                <span class="font-mono text-label uppercase text-outline">Sample CPG data</span>
+                <span class="font-mono text-label uppercase text-outline">Sample food &amp; beverage data</span>
               </figcaption>
             </figure>
           </div>
@@ -185,7 +185,7 @@ const steps = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-4">
-            <h2>Your ERP records last season. It misses when weather, promotions, and input costs diverge.</h2>
+            <h2>Your ERP records last season. It misses when crop stress, river bottlenecks, and input costs diverge.</h2>
           </div>
           <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
             {contrasts.map(({ before, after }) => (
@@ -203,7 +203,7 @@ const steps = [
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Crop stress verification and rolling forecast reconciliation in one workspace.</h2>
+          <h2>Regional crop verification and rolling S&amp;OP reconciliation in one workspace.</h2>
         </div>
         <div class="space-y-20 lg:space-y-28">
           {capabilities.map(({ index, title, image, width, height, alt, text, points, linkHref, linkLabel }, idx) => (
@@ -256,11 +256,11 @@ const steps = [
       </div>
     </section>
 
-    <!-- Structured CPG workflows table -->
+    <!-- Structured Food, Beverage & CPG workflows table -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Four workflows CPG planning and sourcing teams run in Ceres.</h2>
+          <h2>Four workflows food, beverage, and CPG teams run in Ceres.</h2>
         </div>
         <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
           <span class="lg:col-span-3">Workflow</span>
@@ -331,9 +331,9 @@ const steps = [
     <section class="border-t border-on-surface/10 bg-surface bg-[radial-gradient(circle_at_top_right,rgba(243,114,33,0.1),transparent_42%)] px-6 py-16 lg:px-12 lg:py-24">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
-          <h2 class="mb-4">Test Ceres on one CPG category or raw ingredient family.</h2>
+          <h2 class="mb-4">Test Ceres on one food, beverage, or CPG category.</h2>
           <p class="lead">
-            20 minutes on your own sales history, forecast sheets, and sourcing regions shows your team what spreadsheets miss.
+            20 minutes on your own sales history, rolling S&amp;OP sheets, and sourcing regions shows your team what spreadsheets miss.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">See it on your own files</a>

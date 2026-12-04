@@ -36,6 +36,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://cerestech.co/location-intelligence/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://cerestech.co/pharma/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

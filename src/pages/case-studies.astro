@@ -8,7 +8,7 @@ const proofPrinciples = [
   {
     label: 'Benchmark first',
     detail:
-      'Compare Ceres side by side against your current spreadsheets and ERP dates on one supplier group, tariff workbook, or commodity before expanding.',
+      'Compare Ceres side by side against your current spreadsheets, ERP dates, and map layers on one supplier group, tariff workbook, commodity, or market corridor before expanding.',
   },
   {
     label: 'Live-formula Excel',
@@ -23,7 +23,7 @@ const proofPrinciples = [
   {
     label: 'Zero black-box claims',
     detail:
-      'Every shortage flag, PO move, origin verdict, and risk driver traces straight back to its underlying source rows and supplier records.',
+      'Every shortage flag, PO move, origin verdict, risk driver, and site check traces straight back to its underlying source rows, supplier records, or GIS parcels.',
   },
 ];
 
@@ -31,6 +31,8 @@ const visualCases = [
   {
     index: '01',
     sector: 'Global Tier 1 Automotive Supplier',
+    statusLabel: 'In Production',
+    statusTier: 'production',
     title: 'Tier 1 semiconductor and PCB shortage control',
     href: `${base}procurement/`,
     linkLabel: 'Explore Procurement',
@@ -55,6 +57,8 @@ const visualCases = [
   {
     index: '02',
     sector: 'Multi-Plant Electronics Procurement Team',
+    statusLabel: 'In Production',
+    statusTier: 'production',
     title: 'Supplier spend, cost-down, and negotiation prep',
     href: `${base}procurement/`,
     linkLabel: 'Explore Procurement',
@@ -82,6 +86,8 @@ const structuredCases = [
   {
     index: '03',
     sector: 'Trade & Customs Finance Team',
+    statusLabel: 'In Production',
+    statusTier: 'production',
     title: 'USMCA origin qualification and tariff refund recovery',
     href: `${base}tariffs/`,
     linkLabel: 'Explore Tariffs & USMCA',
@@ -117,6 +123,8 @@ const structuredCases = [
   {
     index: '04',
     sector: 'Global Beverage & Commodity Sourcing Team',
+    statusLabel: 'Live Module',
+    statusTier: 'module',
     title: 'Multi-region commodity and climate consequence modeling',
     href: `${base}scenarios/`,
     linkLabel: 'Explore Scenario Studio',
@@ -149,6 +157,43 @@ const structuredCases = [
       'Links scenario outputs straight to open purchase orders and inventory buffers',
     ],
   },
+  {
+    index: '05',
+    sector: 'North American Out-of-Home Media Network',
+    statusLabel: 'In Production',
+    statusTier: 'production',
+    title: 'Out-of-home media and geospatial operations',
+    href: `${base}location-intelligence/`,
+    linkLabel: 'Explore Location Intelligence',
+    problem:
+      'Sales, real estate, and operations teams split billboard inventory, county parcel records, highway traffic counts, and proof-of-performance logs across disconnected GIS tools and spreadsheets. Checking spacing regulations, spotting corridor vacancy, or prospecting nearby businesses took days of manual lookup.',
+    connected:
+      'County parcel boundaries and billboard GIS overlays, face vacancy heatmaps, highway corridor traffic and collision monitors, territory business registries, and leasing and POP verification logs.',
+    panelTitle: 'What changed on screen',
+    panelTag: 'Parcel to POP',
+    shifts: [
+      {
+        label: 'Parcel and billboard GIS overlays',
+        detail:
+          'Combines parcel boundaries, structure coordinates, spacing buffers, and vacancy heatmaps on one interactive territory map.',
+      },
+      {
+        label: 'Corridor traffic and collisions',
+        detail:
+          'Overlays highway traffic counts and collision monitors beside active and open faces to quantify corridor exposure and site risk.',
+      },
+      {
+        label: 'Prospecting and POP verification',
+        detail:
+          'Matches open faces to nearby territory business prospects and tracks leasing milestones and proof-of-performance verification in one workspace.',
+      },
+    ],
+    proof: [
+      'Checks distance and regulatory spacing rules directly against live parcel and billboard geometry',
+      'Traces corridor traffic counts, collision records, and face vacancy to dated source feeds',
+      'Connects every face from territory prospecting through leasing and POP verification',
+    ],
+  },
 ];
 
 const benchmarks = [
@@ -176,12 +221,18 @@ const benchmarks = [
     verification:
       'Replay past frost, drought, or low-water events against your current footprint and trace every projected gap back to its region and driver.',
   },
+  {
+    workflow: 'Location & Out-of-Home Intelligence',
+    baseline: 'Parcel maps, traffic feeds, and vacancy layers',
+    verification:
+      'Verify distance/regulatory checks, corridor traffic counts, and face vacancy side by side.',
+  },
 ];
 ---
 
 <Layout
-  title="Case Studies & Verified Supply Chain Proof | Ceres"
-  description="How Tier 1 manufacturing, procurement, trade finance, and commodity sourcing teams benchmark Ceres side by side on their own ERP exports and spreadsheets."
+  title="Case Studies & Verified Operational Proof | Ceres"
+  description="How Tier 1 manufacturing, procurement, trade finance, commodity sourcing, and out-of-home media teams benchmark Ceres side by side on their own operational data."
 >
   <main id="main">
     <!-- Hero -->
@@ -189,12 +240,12 @@ const benchmarks = [
       <div class="mx-auto max-w-7xl">
         <div class="grid items-start gap-12 lg:grid-cols-12">
           <div class="lg:col-span-6">
-            <p class="section-label">Case Studies & Proof</p>
+            <p class="section-label">Case Studies &amp; Proof</p>
             <h1 class="mb-5">
-              Verified results across Tier 1 manufacturing, procurement, trade, and commodity supply.
+              Verified workflows across manufacturing, procurement, trade, commodities, and location operations.
             </h1>
             <p class="lead mb-8">
-              Teams do not buy on slide decks. Every deployment starts side by side against your current spreadsheets, ERP dates, and broker files so buyers and finance inspect every calculation before expanding.
+              Teams do not buy on slide decks. Every evaluation starts side by side against your current spreadsheets, ERP dates, broker files, or GIS parcel layers so operators and finance inspect every calculation before expanding.
             </p>
             <a href={demoUrl} class="btn-primary">See it on your own files</a>
           </div>
@@ -226,14 +277,14 @@ const benchmarks = [
       </div>
     </section>
 
-    <!-- Four Detailed Anonymized Case Studies -->
+    <!-- Five Detailed Anonymized Case Studies -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
           <p class="section-label">Verified Workflows</p>
-          <h2>Four operational shifts built on real enterprise files.</h2>
+          <h2>Five operational workflows across production deployments and live modules.</h2>
           <p class="lead">
-            Client details and part numbers stay private. Each case shows what was connected, what changed on screen, and how the team audits every output.
+            Client details and part numbers stay private. Each workflow is labeled In Production for active customer deployments or Live Module for live scenario builds, showing what connects, what changes on screen, and how teams audit every output.
           </p>
         </div>
 
@@ -244,6 +295,8 @@ const benchmarks = [
               {
                 index,
                 sector,
+                statusLabel,
+                statusTier,
                 title,
                 href,
                 linkLabel,
@@ -263,9 +316,20 @@ const benchmarks = [
               <article class="py-14 first:pt-12 lg:py-20 lg:first:pt-14">
                 <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
                   <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                    <p class="mb-2 font-mono text-label uppercase text-primary">
-                      {index} · {sector}
-                    </p>
+                    <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
+                      <p class="font-mono text-label uppercase text-primary">
+                        {index} · {sector}
+                      </p>
+                      <span
+                        class={
+                          statusTier === 'production'
+                            ? 'tag shrink-0 whitespace-nowrap'
+                            : 'inline-block shrink-0 whitespace-nowrap bg-surface-container-high px-2 py-1 font-mono text-label uppercase text-secondary ring-1 ring-on-surface/15'
+                        }
+                      >
+                        {statusLabel}
+                      </span>
+                    </div>
                     <h3 class="mb-6 normal-case tracking-normal text-on-surface">{title}</h3>
 
                     <dl class="divide-y divide-on-surface/10 border-t border-on-surface/10">
@@ -343,12 +407,14 @@ const benchmarks = [
             ),
           )}
 
-          {/* Cases 03 & 04 anchored by elevated structured proof panels */}
+          {/* Cases 03, 04 & 05 anchored by elevated structured proof panels */}
           {structuredCases.map(
             (
               {
                 index,
                 sector,
+                statusLabel,
+                statusTier,
                 title,
                 href,
                 linkLabel,
@@ -364,9 +430,20 @@ const benchmarks = [
               <article class="py-14 last:pb-0 lg:py-20 lg:last:pb-0">
                 <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
                   <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                    <p class="mb-2 font-mono text-label uppercase text-primary">
-                      {index} · {sector}
-                    </p>
+                    <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
+                      <p class="font-mono text-label uppercase text-primary">
+                        {index} · {sector}
+                      </p>
+                      <span
+                        class={
+                          statusTier === 'production'
+                            ? 'tag shrink-0 whitespace-nowrap'
+                            : 'inline-block shrink-0 whitespace-nowrap bg-surface-container-high px-2 py-1 font-mono text-label uppercase text-secondary ring-1 ring-on-surface/15'
+                        }
+                      >
+                        {statusLabel}
+                      </span>
+                    </div>
                     <h3 class="mb-6 normal-case tracking-normal text-on-surface">{title}</h3>
 
                     <dl class="divide-y divide-on-surface/10 border-t border-on-surface/10">
@@ -476,7 +553,7 @@ const benchmarks = [
         <div class="max-w-2xl">
           <h2 class="mb-4">Run a side-by-side test on your own files.</h2>
           <p class="lead">
-            Bring one ERP export, supplier workbook, SAP bill of materials, or priority commodity and inspect every calculation with your team in 20 minutes.
+            Bring one ERP export, supplier workbook, SAP bill of materials, priority commodity, or parcel layer and inspect every calculation with your team in 20 minutes.
           </p>
         </div>
         <a href={demoUrl} class="btn-primary shrink-0">Book a side-by-side test</a>

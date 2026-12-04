@@ -1,22 +1,23 @@
 const COLUMNS = [
   {
-    title: 'Example Cases',
+    title: 'Industries',
     links: [
       { label: 'Tier 1 Automotive', path: 'tier-one/' },
-      { label: 'Tier 1 Procurement', path: 'procurement/' },
+      { label: 'Food, Beverage & CPG', path: 'cpg/' },
       { label: 'Hospitals & Health Systems', path: 'hospitals/' },
       { label: 'Pharmaceutical Supply', path: 'pharma/' },
-      { label: 'Consumer Packaged Goods', path: 'cpg/' },
+      { label: 'Out-of-Home & Location', path: 'location-intelligence/' },
       { label: 'Investment Firms', path: 'investment-firms/' },
     ],
   },
   {
     title: 'Platform',
     links: [
+      { label: 'Procurement & Shortages', path: 'procurement/' },
       { label: 'Tariffs & USMCA', path: 'tariffs/' },
       { label: 'Scenario Studio', path: 'scenarios/' },
       { label: 'Integrations', path: 'integrations/' },
-      { label: 'Security', path: 'security-trust/' },
+      { label: 'Security & Trust', path: 'security-trust/' },
     ],
   },
   {
@@ -48,7 +49,7 @@ export default function Footer() {
           <div className="col-span-2 flex flex-col items-start gap-5 md:col-span-4 lg:col-span-5">
             <img alt="Ceres Technology" className="h-10 w-auto" width="179" height="70" loading="lazy" src={`${baseUrl}images/logo.png`} />
             <p className="max-w-xs text-[0.9375rem] text-secondary">
-              The new operating layer for Tier 1 Automotive supply chain planning.
+              External-signal decision intelligence for supply chains, trade, and physical operations.
             </p>
             <a className={`${linkClass} group inline-flex min-h-[2.75rem] items-center gap-3`} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
               <span className="flex h-9 w-9 items-center justify-center bg-surface-container-high transition-colors group-hover:bg-primary-container">
