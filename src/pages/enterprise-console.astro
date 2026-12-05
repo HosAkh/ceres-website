@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
@@ -111,6 +112,9 @@ const modules = [
         </div>
       </div>
     </section>
+
+    <!-- Client Marks Strip -->
+    <ClientMarks showLink={true} />
 
     <!-- Band 2: Operational Fit Ledger -->
     <section class="section">

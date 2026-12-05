@@ -11,7 +11,7 @@ Ceres Technology builds a configurable enterprise planning and operations platfo
 - Core value: Save millions of dollars and eliminate thousands of hours of manual spreadsheet work through forward-deployed configuration on one private platform
 - Integrations: Any ERP system or Excel spreadsheet, SAP S/4HANA, SAP IBP, SAP ERP / MRP, EDI 830 / 862, Kinaxis, Blue Yonder, o9 Solutions, SQL databases, REST APIs, SFTP, and parcel or market data feeds
 - Founded by: Bobby Katoli (Co-Founder & CEO) and Trey Hoobler (Co-Founder), operators who managed complex global coffee supply chains since 2022
-- Clients include: Bosch, Alps Alpine
+- Clients include: Bosch, Alps Alpine, McKesson, Media Choice
 
 ## Key pages
 
@@ -49,7 +49,7 @@ Q: Does Ceres replace our ERP or planning system?
 A: No. Ceres connects to any ERP system or Excel spreadsheet with zero system replacement, exports verifiable Excel workbooks with live formulas, and syncs back through private APIs or file transfers.
 
 Q: Who uses Ceres?
-A: Tier 1 automotive suppliers, manufacturing procurement and trade finance teams, billboard and location operators, food and beverage companies, hospitals, pharmaceutical teams, and investment firms. Clients include Bosch and Alps Alpine.
+A: Tier 1 automotive suppliers, manufacturing procurement and trade finance teams, billboard and location operators, food and beverage companies, hospitals, pharmaceutical teams, and investment firms. Clients include Bosch, Alps Alpine, McKesson and Media Choice.
 
 Q: How do I evaluate Ceres?
 A: [Book a Demo](https://cerestech.co/book-a-demo/) for a live product walkthrough on sample data and real deployment results. No sample files or data sharing are required before the first conversation.
