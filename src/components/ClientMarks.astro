@@ -1,4 +1,6 @@
 ---
+import ClientMarkList from './ClientMarkList.astro';
+
 interface Props {
   showLink?: boolean;
   linkHref?: string;
@@ -13,57 +15,17 @@ const {
   linkLabel = 'View case studies',
   compact = false,
 } = Astro.props;
-
-// Text wordmarks share Bosch's style. `width` is the drawn width at 20px tall. `textLength` pins the text width so no fallback font can clip it.
-type TextMark = { kind: 'text'; label: string; text: string; width: number; viewWidth: number; letterSpacing: number; textLength?: number };
-type ImageMark = { kind: 'image'; label: string; src: string; width: number; height: number };
-const marks: (TextMark | ImageMark)[] = [
-  { kind: 'text', label: 'Bosch', text: 'BOSCH', width: 102, viewWidth: 106, letterSpacing: 2.2 },
-  { kind: 'image', label: 'Alps Alpine', src: `${base}images/clients/alps-alpine-wordmark.png`, width: 600, height: 71 },
-  { kind: 'image', label: 'McKesson', src: `${base}images/clients/mckesson-wordmark.png`, width: 487, height: 71 },
-  { kind: 'text', label: 'Media Choice', text: 'Media Choice', width: 168, viewWidth: 168, letterSpacing: 0, textLength: 166 },
-];
-const markHeight = compact ? 18 : 20;
-const markHeightClass = compact ? 'h-[18px]' : 'h-[20px]';
 ---
 
 {compact ? (
-  <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
-    {marks.map((mark) =>
-      mark.kind === 'text' ? (
-        <span role="img" aria-label={mark.label} class="inline-flex items-center text-on-surface opacity-85 transition-opacity hover:opacity-100">
-          <svg width={Math.round((mark.width * markHeight) / 20)} height={markHeight} viewBox={`0 1 ${mark.viewWidth} 20`} fill="none" xmlns="http://www.w3.org/2000/svg" class={`${markHeightClass} w-auto`}>
-            <text x="0" y="20" fill="currentColor" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25.5" font-weight="800" letter-spacing={mark.letterSpacing} textLength={mark.textLength} lengthAdjust={mark.textLength ? 'spacingAndGlyphs' : undefined}>
-              {mark.text}
-            </text>
-          </svg>
-        </span>
-      ) : (
-        <img src={mark.src} alt={mark.label} width={mark.width} height={mark.height} decoding="async" class={`${markHeightClass} w-auto opacity-85 transition-opacity hover:opacity-100`} />
-      )
-    )}
-  </div>
+  <ClientMarkList compact={true} />
 ) : (
   <section class="border-b border-on-surface/10 bg-surface-container-lowest px-6 py-7 lg:px-12">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-10 gap-y-5">
-      <div class="flex flex-wrap items-center gap-x-9 gap-y-4">
+      <div class="flex w-full flex-wrap items-center gap-x-9 gap-y-4 sm:w-auto">
         <span class="font-mono text-label uppercase tracking-[0.14em] text-outline">Clients</span>
         <span aria-hidden="true" class="hidden h-5 w-px bg-on-surface/15 sm:block"></span>
-        <div class="flex flex-wrap items-center gap-x-10 gap-y-3">
-          {marks.map((mark) =>
-            mark.kind === 'text' ? (
-              <span role="img" aria-label={mark.label} class="inline-flex items-center text-on-surface opacity-85 transition-opacity hover:opacity-100">
-                <svg width={Math.round((mark.width * markHeight) / 20)} height={markHeight} viewBox={`0 1 ${mark.viewWidth} 20`} fill="none" xmlns="http://www.w3.org/2000/svg" class={`${markHeightClass} w-auto`}>
-                  <text x="0" y="20" fill="currentColor" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25.5" font-weight="800" letter-spacing={mark.letterSpacing} textLength={mark.textLength} lengthAdjust={mark.textLength ? 'spacingAndGlyphs' : undefined}>
-                    {mark.text}
-                  </text>
-                </svg>
-              </span>
-            ) : (
-              <img src={mark.src} alt={mark.label} width={mark.width} height={mark.height} decoding="async" class={`${markHeightClass} w-auto opacity-85 transition-opacity hover:opacity-100`} />
-            )
-          )}
-        </div>
+        <ClientMarkList />
       </div>
       {showLink && (
         <a href={linkHref} class="btn-tertiary text-sm">

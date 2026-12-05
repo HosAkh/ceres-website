@@ -1,0 +1,44 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { compact = false } = Astro.props;
+
+// Text wordmarks share Bosch's style. `width` is the drawn width at 20px tall. `textLength` pins the text width so no fallback font can clip it.
+type TextMark = { kind: 'text'; label: string; text: string; width: number; viewWidth: number; letterSpacing: number; textLength?: number };
+type ImageMark = { kind: 'image'; label: string; src: string; width: number; height: number };
+const marks: (TextMark | ImageMark)[] = [
+  { kind: 'text', label: 'Bosch', text: 'BOSCH', width: 102, viewWidth: 106, letterSpacing: 2.2 },
+  { kind: 'image', label: 'Alps Alpine', src: `${base}images/clients/alps-alpine-wordmark.png`, width: 600, height: 71 },
+  { kind: 'image', label: 'McKesson', src: `${base}images/clients/mckesson-wordmark.png`, width: 487, height: 71 },
+  { kind: 'text', label: 'Media Choice', text: 'Media Choice', width: 168, viewWidth: 168, letterSpacing: 0, textLength: 166 },
+];
+const markHeight = compact ? 18 : 20;
+const markHeightClass = compact ? 'h-[18px]' : 'h-[20px]';
+const setGapClass = compact ? 'gap-x-8 gap-y-3' : 'gap-x-10 gap-y-3';
+---
+
+<!-- On phones the logos scroll sideways in a loop. The second set is a hidden copy that makes the loop seamless. -->
+<div class={`client-marquee ${compact ? 'client-marquee--compact' : ''}`}>
+  <div class="client-marquee-track">
+    {[false, true].map((isCopy) => (
+      <div class={`client-marquee-set flex items-center ${setGapClass} ${isCopy ? 'client-marquee-copy' : ''}`} aria-hidden={isCopy ? 'true' : undefined}>
+        {marks.map((mark) =>
+          mark.kind === 'text' ? (
+            <span role="img" aria-label={mark.label} class="inline-flex shrink-0 items-center text-on-surface opacity-85 transition-opacity hover:opacity-100">
+              <svg width={Math.round((mark.width * markHeight) / 20)} height={markHeight} viewBox={`0 1 ${mark.viewWidth} 20`} fill="none" xmlns="http://www.w3.org/2000/svg" class={`${markHeightClass} w-auto`}>
+                <text x="0" y="20" fill="currentColor" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25.5" font-weight="800" letter-spacing={mark.letterSpacing} textLength={mark.textLength} lengthAdjust={mark.textLength ? 'spacingAndGlyphs' : undefined}>
+                  {mark.text}
+                </text>
+              </svg>
+            </span>
+          ) : (
+            <img src={mark.src} alt={isCopy ? '' : mark.label} width={mark.width} height={mark.height} decoding="async" class={`${markHeightClass} w-auto shrink-0 opacity-85 transition-opacity hover:opacity-100`} />
+          )
+        )}
+      </div>
+    ))}
+  </div>
+</div>

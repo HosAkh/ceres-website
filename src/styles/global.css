@@ -569,3 +569,64 @@ body {
     margin-bottom: -21px;
   }
 }
+
+/* ─── Client logo strip ─────────────────────────────────────────────────────
+   Phones: the logos slide left to right in an endless loop instead of
+   stacking. The track holds two identical sets and moves by one set width.
+   Wider screens and reduced-motion users get the plain wrapping row. */
+.client-marquee {
+  width: 100%;
+  overflow: hidden;
+  /* Keep the long track from widening the column it sits in. */
+  contain: inline-size;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.client-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: client-marquee 24s linear infinite;
+}
+
+.client-marquee-set {
+  flex-wrap: nowrap;
+  padding-right: 2.5rem;
+}
+
+.client-marquee--compact .client-marquee-set {
+  padding-right: 2rem;
+}
+
+@keyframes client-marquee {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 640px), (prefers-reduced-motion: reduce) {
+  .client-marquee {
+    width: auto;
+    overflow: visible;
+    contain: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .client-marquee-track {
+    width: auto;
+    animation: none;
+  }
+
+  .client-marquee-set {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .client-marquee-copy {
+    display: none;
+  }
+}
