@@ -123,13 +123,15 @@ const breadcrumbSchema = !isHomepage ? {
     {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
 
     <!-- Analytics bootstrap: queues are created immediately; GTM, GA4, Microsoft Clarity,
-         and Sienna load on the first user interaction so initial rendering stays fast. -->
+         Userback, and Sienna load on the first user interaction so initial rendering stays fast. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-JQLKBQXHKB');
       window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments);};
+      window.Userback = window.Userback || {};
+      window.Userback.access_token = 'A-kRiStVxckiNVvGEV4aMvoYXwD';
       (function () {
         var loaded = false;
         function add(src, attrs) {
@@ -149,9 +151,11 @@ const breadcrumbSchema = !isHomepage ? {
           add('https://www.googletagmanager.com/gtag/js?id=G-JQLKBQXHKB');
           // Microsoft Clarity
           add('https://www.clarity.ms/tag/wrkl5jndm6');
+          // Userback feedback widget
+          add('https://static.userback.io/widget/v1.js');
           // Sienna accessibility widget: desktop only (768px+)
           if (window.matchMedia('(min-width: 768px)').matches) {
-            add('https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js', { defer: '', 'data-asw-position': 'bottom-right' });
+            add('https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js', { defer: '', 'data-asw-position': 'bottom-left' });
           }
         }
         ['scroll', 'pointerdown', 'pointermove', 'keydown', 'touchstart'].forEach(function (type) {
