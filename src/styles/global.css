@@ -571,7 +571,7 @@ body {
 }
 
 /* ─── Client logo strip ─────────────────────────────────────────────────────
-   Phones: the logos slide left to right in an endless loop instead of
+   Phones: the logos slide right to left in an endless loop instead of
    stacking. The track holds two identical sets and moves by one set width.
    Wider screens and reduced-motion users get the plain wrapping row. */
 .client-marquee {
@@ -600,10 +600,10 @@ body {
 
 @keyframes client-marquee {
   from {
-    transform: translateX(-50%);
+    transform: translateX(0);
   }
   to {
-    transform: translateX(0);
+    transform: translateX(-50%);
   }
 }
 
