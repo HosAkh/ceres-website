@@ -219,7 +219,7 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'EDI 830 / 862', 'SAP IBP', 'OE
 
             <div class="bg-[#020f17] p-2 sm:p-3">
               {heroTabs.map(({ image, width, height, alt, caption, badge, linkLabel, href }, idx) => (
-                <figure
+                <div
                   id={`t1-v3-panel-${idx}`}
                   role="tabpanel"
                   aria-labelledby={`t1-v3-tab-${idx}`}
@@ -227,6 +227,7 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'EDI 830 / 862', 'SAP IBP', 'OE
                   data-badge={badge}
                   class={idx === 0 ? 'v3-tab-panel block' : 'v3-tab-panel hidden'}
                 >
+                <figure>
                   <div class="relative aspect-[16/9.2] w-full overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
                     <img
                       fetchpriority={idx === 0 ? "high" : undefined}
@@ -246,6 +247,7 @@ const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'EDI 830 / 862', 'SAP IBP', 'OE
                     </a>
                   </figcaption>
                 </figure>
+                </div>
               ))}
             </div>
           </div>

@@ -154,6 +154,8 @@ const faqSchema = {
               class="block h-auto w-full rounded-[2px] ring-1 ring-on-surface/10"
               alt="Ceres planning view showing weekly demand, incoming supply, the inventory balance curve, and the exact order actions to take"
               src={`${base}images/procurement/part-detail.webp`}
+              srcset={`${base}images/procurement/part-detail-800.webp 800w, ${base}images/procurement/part-detail.webp 1600w`}
+              sizes="(min-width: 1024px) 720px, calc(100vw - 48px)"
             />
           </figure>
         </div>

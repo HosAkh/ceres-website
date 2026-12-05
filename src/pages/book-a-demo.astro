@@ -78,15 +78,17 @@ const nextSteps = [
 
           <div class="lg:col-span-7">
             <div class="v3-console-frame relative rounded-sm p-6 sm:p-8">
-              <!-- Shown until the form appears; becomes a fallback if the form's script never arrives. -->
-              <p id="demo-form-status" class="text-sm text-on-surface-variant" role="status">Loading the booking form...</p>
               <noscript>
-                <p class="mt-2 text-sm text-on-surface-variant">
+                <p class="mb-2 text-sm text-on-surface-variant">
                   JavaScript is required to load the booking form. Message us on <a class="btn-tertiary" href="https://www.linkedin.com/company/ceres-technology/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
                 </p>
               </noscript>
+              <!-- The status line sits over the reserved form space, and the space matches the loaded form's height (901px), so nothing moves when the form appears. -->
+              <div class="relative">
+                <!-- Shown until the form appears; becomes a fallback if the form's script never arrives. -->
+                <p id="demo-form-status" class="absolute inset-x-0 top-0 text-sm text-on-surface-variant" role="status">Loading the booking form...</p>
               <!-- Nutshell Form -->
-              <div id="nutshell-form-VANvYW" class="demo-form min-h-[36rem]"></div>
+              <div id="nutshell-form-VANvYW" class="demo-form min-h-[56.5rem]"></div>
               <script is:inline>
                 (function(n,u,t){n[u]=n[u]||function(){(n[u].q=n[u].q||[]).push(arguments)}}(window,'Nutsheller'));
                 Nutsheller('initForm', {form: 'VANvYW', instance: '373019', authToken: '', target: 'nutshell-form-VANvYW'});
@@ -111,11 +113,13 @@ const nextSteps = [
                   observer.observe(target, { childList: true, subtree: true });
                   setTimeout(function () {
                     if (formLoaded()) return;
-                    target.classList.remove('min-h-[36rem]'); // no empty panel under the message
+                    target.classList.remove('min-h-[56.5rem]'); // no empty panel under the message
+                    status.classList.remove('absolute', 'inset-x-0', 'top-0');
                     status.innerHTML = 'The booking form did not load. Reload the page to try again, or message us on <a class="btn-tertiary" href="https://www.linkedin.com/company/ceres-technology/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.';
                   }, 8000);
                 })();
               </script>
+              </div>
             </div>
           </div>
         </div>
