@@ -3,157 +3,258 @@ import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const procurementUrl = `${base}procurement/`;
+const tariffsUrl = `${base}tariffs/`;
+const scenariosUrl = `${base}scenarios/`;
+const integrationsUrl = `${base}integrations/`;
+const securityUrl = `${base}security-trust/`;
+
+const profileSpecs = [
+  {
+    label: 'Turnaround',
+    value: 'Turns multi-week data assembly into repeatable workflows',
+  },
+  {
+    label: 'Scale',
+    value: 'Processes large ERP tables, Excel workbooks, and outside data together',
+  },
+  {
+    label: 'Documents',
+    value: 'Structures supplier reports, contracts, logs, and notes at scale',
+  },
+  {
+    label: 'Integration',
+    value: 'Connects to any ERP system, Excel spreadsheet, SQL database, or REST API',
+  },
+  {
+    label: 'Isolation',
+    value: 'Dedicated private database per customer. Deterministic calculations with full audit trail.',
+  },
+];
 
 const bottlenecks = [
-  { icon: 'engineering', title: 'Trapped Analysts', text: 'Analysts spend all day compiling data instead of using it.' },
-  { icon: 'map', title: 'Stale Data Artifacts', text: 'Disconnected data creates bottlenecks, leaving less time for decision-making.' },
-  { icon: 'find_in_page', title: 'Unstructured Grind', text: 'Manual review of unstructured records does not scale.' },
+  {
+    title: 'Analysts spend days compiling spreadsheets',
+    text: 'Teams spend days downloading, cleaning, and joining internal extracts and outside tables before analysis even begins.',
+  },
+  {
+    title: 'Disconnected departmental snapshots',
+    text: 'Separate extracts no longer match between review cycles, leaving leadership with conflicting numbers across regions and suppliers.',
+  },
+  {
+    title: 'Manual document review that does not scale',
+    text: 'Manually tagging supplier briefs, contracts, notes, and certificates breaks down once volumes reach thousands of records.',
+  },
 ];
 
-const capabilities = [
-  { icon: 'merge_type', title: 'Automate data blending', text: 'Seamlessly merge disparate internal datasets with complex external feeds without writing custom ETL pipelines.' },
-  { icon: 'layers', title: 'Overlay external signals', text: 'Instantly map demographic, geospatial, and market data onto your existing records.' },
-  { icon: 'score', title: 'Dynamic Scorecards', text: 'Generate real-time risk and opportunity scores.' },
-  { icon: 'science', title: 'What-If Scenarios', text: 'Run simulations based on shifting external variables.' },
+const workflows = [
+  {
+    useCase: 'Supplier & margin scorecards',
+    inputs: 'ERP spend, budget rates, and relevant commodity or regional feeds',
+    output: 'Ranked exposure and variance scorecards with full source-row links.',
+  },
+  {
+    useCase: 'Portfolio & facility exposure',
+    inputs: 'Asset and plant tables combined with geospatial and hazard layers',
+    output: 'Location exposure maps across plants, warehouses, sites, and routes.',
+  },
+  {
+    useCase: 'Territory & site analysis',
+    inputs: 'Lease and account records combined with parcels and government traffic counts',
+    output: 'Territory views tied directly to your operational database keys.',
+  },
+  {
+    useCase: 'Document & note structuring',
+    inputs: 'Contracts, supplier PDFs, compliance logs, and buyer notes',
+    output: 'Structured fields and tags across large unstructured document sets.',
+  },
+  {
+    useCase: 'What-if operational scenarios',
+    inputs: 'Order history combined with tariff, currency, and commodity changes',
+    output: 'Volume and margin projections before market changes affect results.',
+  },
 ];
 
-const useCases = [
-  { icon: 'inventory', label: 'Supply Risk Scorecards' },
-  { icon: 'public', label: 'Portfolio Exposure Mapping' },
-  { icon: 'track_changes', label: 'Geospatial Audience Targeting' },
-  { icon: 'subject', label: 'Text Categorization' },
-  { icon: 'trending_up', label: 'Demand Forecasting' },
-];
-
-const results = [
-  { value: 'Wk→Min', label: 'Processing Time' },
-  { icon: 'bolt', label: 'Instant Categorization' },
-  { value: 'TB+', label: 'Massive Scale' },
-  { value: 'API/DB', label: 'Direct Integration' },
+const relatedLinks = [
+  { label: 'Scenario Studio', href: scenariosUrl },
+  { label: 'Integrations', href: integrationsUrl },
+  { label: 'Procurement & Shortages', href: procurementUrl },
+  { label: 'Tariffs & USMCA', href: tariffsUrl },
+  { label: 'Security & Trust', href: securityUrl },
 ];
 ---
 
 <Layout
-  title="Data Analysis & External Signal Mapping | Ceres Technology"
-  description="Ceres maps geospatial, demographic, and market signals onto your internal records — replacing weeks of manual spreadsheet work with automated scorecards, exposure maps, and record classification."
+  title="Data Unification & Analysis Platform | Ceres"
+  description="Combine internal ERP records, spreadsheets, documents, and outside data in one platform. End manual blending and export live-formula Excel workbooks."
   noindex={true}
 >
   <main id="main">
+    <!-- Band 1: v3 Hero Stage with Analysis Profile Panel -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
 
-    <!-- Hero -->
-    <section class="section section-hero">
-      <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <h1 class="mb-6">Map external data onto your internal records to automate complex analysis.</h1>
-          <p class="lead mb-10">
-            We help enterprise operations, risk, and planning teams connect their internal systems to real-world geospatial, demographic, and market signals. Ceres automatically merges your data to build scorecards, map exposures, and classify records without weeks of manual spreadsheet work.
-          </p>
-          <a href={demoUrl} class="btn-primary">Book a Demo</a>
-        </div>
-        <div class="card machined-gradient p-6 lg:col-span-5 lg:p-8" role="img" aria-label="Internal asset records and external weather data flow into the Ceres engine.">
-          <div class="grid grid-cols-2 gap-4">
-            <div class="border border-outline-variant/40 bg-surface-container-high p-4">
-              <div class="mb-1 font-mono text-label uppercase text-on-surface-variant">Internal DB</div>
-              <div class="font-headline text-lg font-bold text-on-surface">Asset Records</div>
-            </div>
-            <div class="border border-outline-variant/40 bg-surface-container-high p-4">
-              <div class="mb-1 font-mono text-label uppercase text-on-surface-variant">Ext. Signal: Weather</div>
-              <div class="font-headline text-lg font-bold text-on-surface">Weather Data</div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="section-label">Data Unification &amp; Analysis</p>
+            <h1 class="v3-headline mb-5">Analyze internal records and outside data together.</h1>
+            <p class="lead mb-8">
+              Connect any ERP system, Excel spreadsheet, database, or outside data feed to automate scorecards, exposure analysis, and document structuring on one configurable platform.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+              <a href={demoUrl} class="btn-primary v3-btn-luminous">
+                <span>Book a Demo</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href={scenariosUrl} class="btn-tertiary">Explore Scenario Studio &rarr;</a>
             </div>
           </div>
-          <div class="flex justify-center py-3">
-            <span aria-hidden="true" class="material-symbols-outlined text-primary">arrow_downward</span>
-          </div>
-          <div class="flex items-center justify-center gap-3 border border-primary bg-surface p-5">
-            <span aria-hidden="true" class="material-symbols-outlined text-3xl text-primary">hub</span>
-            <span class="font-mono text-label uppercase text-primary">Ceres Engine</span>
+
+          <div class="v3-console-frame relative rounded-sm px-6 py-2 lg:col-span-6">
+            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
+              <span class="font-mono text-label uppercase text-outline">Platform profile</span>
+              <span class="tag shrink-0 whitespace-nowrap">Configurable</span>
+            </div>
+            <dl class="divide-y divide-on-surface/10">
+              {profileSpecs.map(({ label, value }) => (
+                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
+                  <dt class="font-mono text-label uppercase text-primary sm:col-span-4">{label}</dt>
+                  <dd class="text-sm text-on-surface sm:col-span-8">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- The problem -->
+    <!-- Band 2: The Bottleneck Editorial Ledger -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2 class="mb-4">Manual file blending slows analysis teams down.</h2>
+            <p class="text-on-surface-variant">
+              Operational records sit across ERPs and spreadsheets while pricing, weather, and regional data live elsewhere. Joining them by hand slows down every review cycle.
+            </p>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {bottlenecks.map(({ title, text }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{title}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Real Product Proof -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="mb-4">Compare internal budgets directly against market series.</h2>
+            <p class="mb-6 text-on-surface-variant">
+              No data-engineering project needed. Combine ERP purchasing records, internal budget rates, team notes, and daily commodity or currency feeds in one view so variance stands out immediately.
+            </p>
+            <ul class="space-y-3 text-sm text-on-surface">
+              <li class="flex items-start gap-3">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Compares rolling 12-month exchange rates directly against budget rates</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Tracks raw material prices with configurable threshold alerts</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-4 w-4 shrink-0 text-primary">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                </svg>
+                <span>Keeps shared team negotiation notes directly beside quantitative charts</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7">
+            <figure class="v3-console-frame relative rounded-sm p-2">
+              <div class="overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
+                <img fetchpriority="high"
+                  decoding="async"
+                  src={`${base}images/procurement/market-watch.webp`}
+                  alt="Ceres currency variance chart against annual budget rate alongside daily raw material price watch and shared team notes"
+                  width="1600"
+                  height="783"
+                  class="block h-auto w-full"
+                />
+              </div>
+              <figcaption class="px-2 pb-1 pt-3 text-xs text-secondary">
+                Currency and raw material series compared against internal budget rates and team notes.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Example Workflows Configured on One Platform -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <p class="section-label">The bottleneck</p>
-          <h2>Manual reconciliation holds teams back</h2>
+          <h2>Example analysis workflows configured on one platform.</h2>
           <p class="lead">
-            Analyzing your records against outside data is a massive manual bottleneck. Your internal assets live in your database, but the external data (weather, demographics, etc.) lives everywhere else.
+            If your team runs another recurring analytical process in Excel, our forward-deployed engineers configure Ceres for that workflow too.
           </p>
         </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {bottlenecks.map(({ icon, title, text }) => (
-            <div class="card p-6 lg:p-8">
-              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
-              <h3 class="mb-2">{title}</h3>
-              <p class="text-sm text-on-surface-variant">{text}</p>
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Workflow</span>
+          <span class="lg:col-span-4">Internal &amp; outside data</span>
+          <span class="lg:col-span-5">What your team gets</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+          {workflows.map(({ useCase, inputs: rowInputs, output }) => (
+            <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{useCase}</h3>
+              <p class="text-sm text-secondary lg:col-span-4">{rowInputs}</p>
+              <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
             </div>
           ))}
         </div>
-      </div>
-    </section>
 
-    <!-- The solution -->
-    <section class="section">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <p class="section-label">What Ceres does</p>
-          <h2>Connect signals in minutes</h2>
-        </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {capabilities.map(({ icon, title, text }) => (
-            <div class="card p-6 lg:p-8">
-              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
-              <h3 class="mb-2">{title}</h3>
-              <p class="text-sm text-on-surface-variant">{text}</p>
-            </div>
+        <div class="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-3">
+          <span class="font-mono text-label uppercase text-outline">Explore related</span>
+          {relatedLinks.map(({ label, href }) => (
+            <a href={href} class="btn-tertiary text-sm">{label} &rarr;</a>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Use cases -->
-    <section class="section bg-surface-container-lowest">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <p class="section-label">Use cases</p>
-          <h2>Replacing spreadsheets</h2>
+    <!-- Band 5: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product demo on sample data and real deployment results.
+            </p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
-        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
-          {useCases.map(({ icon, label }, index) => (
-            <li class={`card flex items-center gap-3 p-4 ${index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${index === 4 ? 'sm:max-lg:col-span-2' : ''}`}>
-              <span aria-hidden="true" class="material-symbols-outlined text-primary">{icon}</span>
-              <span class="text-on-surface">{label}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
-
-    <!-- Results -->
-    <section class="section">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Measurable results</h2>
-        </div>
-        <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {results.map(({ value, icon, label }) => (
-            <div class="card flex flex-col-reverse justify-end p-6 lg:p-8">
-              <dt class="stat-label">{label}</dt>
-              <dd class="stat">{icon ? <span aria-hidden="true" class="material-symbols-outlined !text-[2.25rem]">{icon}</span> : value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-      <h2>Ready to see it work with your data?</h2>
-      <p class="lead">Stop losing days to manual data reconciliation.</p>
-      <a href={demoUrl} class="btn-primary">Book a Demo</a>
-    </section>
-
   </main>
 </Layout>

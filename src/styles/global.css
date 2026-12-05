@@ -350,6 +350,114 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* ─── Version 3 shared architectural surface and lighting tokens ─────────────── */
+.v3-hero-stage {
+  background: linear-gradient(180deg, #010d14 0%, #03151e 55%, #021119 100%);
+}
+
+.v3-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(210, 229, 242, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(210, 229, 242, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 84% 68% at 50% 24%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 68% at 50% 24%, #000 18%, transparent 78%);
+}
+
+.v3-hero-glow {
+  background:
+    radial-gradient(ellipse 68% 44% at 50% 56%, rgba(243, 114, 33, 0.19), rgba(243, 114, 33, 0.05) 46%, transparent 72%),
+    radial-gradient(ellipse 52% 28% at 50% 0%, rgba(172, 204, 213, 0.1), transparent 68%);
+}
+
+.v3-headline {
+  font-size: clamp(2.45rem, 3.8vw + 1rem, 4.1rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  background: linear-gradient(180deg, #f3f9fc 18%, #bfd8e6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.v3-btn-luminous {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 208, 0.45),
+    0 12px 30px -8px rgba(243, 114, 33, 0.48);
+}
+
+.v3-btn-luminous:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 224, 0.55),
+    0 16px 38px -8px rgba(243, 114, 33, 0.62);
+}
+
+.v3-console-frame {
+  background: linear-gradient(180deg, rgba(16, 36, 47, 0.96) 0%, rgba(5, 21, 30, 0.98) 100%);
+  border: 1px solid rgba(210, 229, 242, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(210, 229, 242, 0.16),
+    0 38px 90px -22px rgba(0, 0, 0, 0.85),
+    0 0 80px -26px rgba(243, 114, 33, 0.24);
+}
+
+.v3-console-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px 8% auto 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 182, 145, 0.65), transparent);
+  pointer-events: none;
+}
+
+.v3-tab-panel {
+  animation: v3PanelReveal 240ms ease-out;
+}
+
+@keyframes v3PanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.v3-results-glow {
+  background: radial-gradient(ellipse 46% 62% at 22% 50%, rgba(243, 114, 33, 0.09), transparent 70%);
+}
+
+.v3-showcase-card {
+  background: linear-gradient(180deg, #0f2430 0%, #061720 100%);
+  border: 1px solid rgba(210, 229, 242, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(210, 229, 242, 0.14),
+    0 24px 50px -20px rgba(0, 0, 0, 0.72);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.v3-showcase-card:hover {
+  border-color: rgba(255, 182, 145, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 182, 145, 0.32),
+    0 28px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 42px -24px rgba(243, 114, 33, 0.26);
+}
+
+.v3-cta-frame {
+  background: linear-gradient(135deg, #0d232e 0%, #051620 62%, #081c26 100%);
+  border: 1px solid rgba(210, 229, 242, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 182, 145, 0.36),
+    0 30px 70px -24px rgba(0, 0, 0, 0.8);
+}
+
+.v3-cta-glow {
+  background: radial-gradient(circle at 86% 42%, rgba(243, 114, 33, 0.22), transparent 48%);
+}
+
 /* ─── Demo booking form ─────────────────────────────────────────────────────
    The form is drawn by Nutshell's script. These rules dress its fields in the
    site's colors; they only touch elements inside the form's own container. */

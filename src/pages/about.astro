@@ -1,160 +1,250 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const caseStudiesUrl = `${base}case-studies/`;
+const pilotsUrl = `${base}pilots/`;
 
-const principles = [
-  'Work with what already exists',
-  'Focus on the workflow',
-  'Make outputs easier to explain',
-  'Reduce the manual grind',
+const companyFacts = [
+  {
+    label: 'Founded',
+    value: 'Started by supply chain operators in 2022 while running global coffee supply chains',
+  },
+  {
+    label: 'Platform',
+    value: 'One configurable platform unifying ERP records, spreadsheets, workflows, and relevant outside data',
+  },
+  {
+    label: 'Delivery',
+    value: 'Forward-deployed engineers working directly alongside your operational and IT teams',
+  },
+  {
+    label: 'Industries',
+    value: 'Automotive manufacturing, food and beverage, healthcare, pharma, billboards and location, and finance',
+  },
+  {
+    label: 'Architecture',
+    value: 'Dedicated private database per customer. Deterministic calculations with full audit trail.',
+  },
 ];
 
-const capabilities = [
-  { icon: 'fact_check', label: 'Scorecards' },
-  { icon: 'map', label: 'Exposure mapping' },
-  { icon: 'category', label: 'Classification' },
-  { icon: 'trending_up', label: 'Forecasting' },
-  { icon: 'science', label: 'Scenario analysis' },
-  { icon: 'monitoring', label: 'Operational monitoring' },
+const principles = [
+  {
+    title: 'Connect to existing systems',
+    text: 'Ceres works alongside SAP, Oracle, Kinaxis, Blue Yonder, o9, warehouses, and Excel spreadsheets with no system replacement.',
+  },
+  {
+    title: 'Configure around real workflows',
+    text: 'Our engineers map changing file layouts, preserve part-number rules, and configure console views, Excel exports, and APIs for how your team works.',
+  },
+  {
+    title: 'Keep every figure auditable',
+    text: 'Supply, cost, and origin calculations run on deterministic rules, link directly to source rows, and export to Excel with live formulas.',
+  },
+  {
+    title: 'Focus on measurable savings',
+    text: 'Every deployment targets direct cost reduction, outage prevention, customs duty recovery, and eliminating thousands of hours of manual spreadsheet work.',
+  },
 ];
 
 const leaders = [
-  { name: 'Bobby Katoli', role: 'Co-Founder & CEO', url: 'https://www.linkedin.com/in/bobbykatoli/' },
-  { name: 'Trey Hoobler', role: 'Co-Founder', url: 'https://www.linkedin.com/in/george-william-hoobler-iii-trey-a57bb17/' },
-  { name: 'Carlos Amaral', role: 'EVP & CIO', url: 'https://www.linkedin.com/in/carlosamaral/' },
+  {
+    name: 'Bobby Katoli',
+    role: 'Co-Founder & CEO',
+    url: 'https://www.linkedin.com/in/bobbykatoli/',
+  },
+  {
+    name: 'Trey Hoobler',
+    role: 'Co-Founder',
+    url: 'https://www.linkedin.com/in/george-william-hoobler-iii-trey-a57bb17/',
+  },
+  {
+    name: 'Carlos Amaral',
+    role: 'EVP & CIO',
+    url: 'https://www.linkedin.com/in/carlosamaral/',
+  },
 ];
 ---
 
 <Layout
-  title="About Ceres Technology | AI Planning Engine for Enterprise Supply Chains"
-  description="Ceres Technology builds AI planning software that helps enterprise teams reconcile ERP records, demand signals, and external events into decision-ready supply chain plans."
+  title="About Ceres Technology | Enterprise Operations Platform"
+  description="Engineers and operators automating enterprise planning since 2022 across manufacturing, supply chain, trade finance, and physical operations."
 >
   <main id="main">
+    <!-- Band 1: v3 Hero Stage with Company Overview Ledger -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
 
-    <!-- Hero -->
-    <section class="section section-hero machined-gradient">
-      <div class="mx-auto max-w-7xl">
-        <div class="max-w-4xl">
-          <h1 class="mb-6">We built Ceres to help enterprises turn outside chaos into usable decisions.</h1>
-          <p class="lead mb-10">
-            Ceres was founded by operators who saw firsthand how hard it was to connect real-world events to the records and systems businesses rely on every day. We built Ceres to close that gap.
-          </p>
-          <a href={demoUrl} class="btn-primary">Book a Demo</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Our story -->
-    <section class="section">
-      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 class="mb-6">Built from a real operating problem</h2>
-          <div class="space-y-4 text-on-surface-variant">
-            <p>Ceres was born out of sheer frustration. Founders Bobby Katoli and Trey Hoobler were managing complex coffee supply chains when the COVID-19 pandemic hit.</p>
-            <p>They quickly realized that while they had plenty of internal data—ERP records, spreadsheets, historical logs—they had zero connected context regarding real-world disruptions affecting their shipments.</p>
-            <p>The realization was simple but profound: businesses don't lack records; they lack the situational awareness to act on those records before it's too late.</p>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="section-label">Company</p>
+            <h1 class="v3-headline mb-5">Engineers and operators automating enterprise planning since 2022.</h1>
+            <p class="lead mb-8">
+              Ceres Technology builds a configurable planning and operations platform backed by forward-deployed engineers. Enterprise teams rely on Ceres to save millions and eliminate manual spreadsheet work.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+              <a href={demoUrl} class="btn-primary v3-btn-luminous">
+                <span>Book a Demo</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href={caseStudiesUrl} class="btn-tertiary">View case studies &rarr;</a>
+            </div>
           </div>
-        </div>
-        <figure class="card relative overflow-hidden">
-          <img width="512" height="512" loading="lazy" alt="Industrial supply chain shipping containers" class="aspect-[4/3] w-full object-cover opacity-70 mix-blend-luminosity" src={`${base}images/about-hero.jpg`} />
-        </figure>
-      </div>
-    </section>
 
-    <!-- What we believe -->
-    <section class="section bg-surface-container-lowest">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Better decisions come from better context</h2>
-          <p class="lead">Organizations suffer from a shortage of connected context, not a shortage of records. We build systems that bridge this gap.</p>
-        </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div class="card p-6 lg:p-8">
-            <h3 class="mb-2 text-on-surface-variant">The Old Way</h3>
-            <p class="text-on-surface-variant">Relying on stale, disconnected spreadsheets and delayed reporting. Reacting to events after they have already impacted the bottom line.</p>
-          </div>
-          <div class="card-featured p-6 lg:p-8">
-            <h3 class="mb-2 text-primary">The Ceres Way</h3>
-            <p class="text-on-surface">Ceres pipes live external context into your existing workflows so you can act before problems hit.</p>
+          <div class="v3-console-frame relative rounded-sm px-6 py-2 lg:col-span-6">
+            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
+              <span class="font-mono text-label uppercase text-outline">Company overview</span>
+              <span class="tag shrink-0 whitespace-nowrap">Est. 2022</span>
+            </div>
+            <dl class="divide-y divide-on-surface/10">
+              {companyFacts.map(({ label, value }) => (
+                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                  <dt class="font-mono text-label uppercase text-primary sm:col-span-4">{label}</dt>
+                  <dd class="text-sm text-on-surface sm:col-span-8">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Operating principles -->
+    <!-- Band 2: Enterprise Client Marks Strip -->
+    <ClientMarks showLink={true} />
+
+    <!-- Band 3: Origin & Operating Philosophy -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Operating Principles</h2>
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="mb-5">Built for complex operations that outgrow spreadsheets.</h2>
+            <div class="space-y-4 text-on-surface-variant">
+              <p>
+                Co-founders Bobby Katoli and Trey Hoobler started Ceres while managing global coffee supply chains through severe port congestion and freight disruptions.
+              </p>
+              <p>
+                Running operations across disconnected ERP exports, supplier reports, and fragile workbooks showed how much value is lost when teams spend days reconciling files by hand.
+              </p>
+              <p>
+                Today, Ceres serves global manufacturers, trade finance groups, healthcare teams, and physical-asset operators with one configurable platform connected directly to existing ERPs, spreadsheets, and relevant outside data.
+              </p>
+            </div>
+          </div>
+
+          <div class="v3-console-frame relative overflow-hidden rounded-sm lg:col-span-7">
+            <div class="border-b border-on-surface/10 bg-[#04131b]/95 p-6 lg:p-7">
+              <span class="mb-2 block font-mono text-label uppercase text-outline">Before Ceres</span>
+              <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">Manual reconciliation across disconnected files</h3>
+              <p class="text-sm text-on-surface-variant">
+                Planners, buyers, and operations teams spend days reconciling ERP extracts, supplier schedules, contracts, and market updates across separate spreadsheets before any action can be taken.
+              </p>
+            </div>
+            <div class="border-l-2 border-l-primary bg-surface-container/90 p-6 lg:p-7">
+              <span class="mb-2 block font-mono text-label uppercase text-primary">With Ceres</span>
+              <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">One configured workspace above existing systems</h3>
+              <p class="text-sm text-on-surface">
+                Internal ERP records, spreadsheets, team notes, and relevant outside feeds run together in one auditable workspace that exports directly to live-formula Excel.
+              </p>
+            </div>
+          </div>
         </div>
-        <ol class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {principles.map((principle, index) => (
-            <li class="card p-6">
-              <span class="section-label">0{index + 1}</span>
-              <h3>{principle}</h3>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
 
-    <!-- Capabilities and audience -->
-    <section class="section bg-surface-container-lowest">
-      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-3 lg:gap-16">
-        <div class="lg:col-span-2">
-          <h2 class="mb-8">System Capabilities</h2>
-          <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-            {capabilities.map(({ icon, label }) => (
-              <li class="card flex items-center gap-3 p-4">
-                <span aria-hidden="true" class="material-symbols-outlined text-primary">{icon}</span>
-                <span class="text-on-surface">{label}</span>
+    <!-- Band 4: Forward-Deployed Engineering Model -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2 class="mb-4">Forward-deployed and configured to fit your business.</h2>
+            <p class="text-on-surface-variant">
+              Enterprise software slows down when it demands a multi-year migration first. Our engineers work directly alongside your teams from week one on real workflows and edge cases.
+            </p>
+            <div class="mt-6">
+              <a href={pilotsUrl} class="btn-tertiary text-sm">See how pilots and rollout work &rarr;</a>
+            </div>
+          </div>
+          <ul class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {principles.map(({ title, text }) => (
+              <li class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{title}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{text}</p>
               </li>
             ))}
           </ul>
         </div>
-        <div class="card-featured self-start p-6 lg:p-8">
-          <h3 class="mb-2">Who It's For</h3>
-          <p class="text-on-surface-variant">Teams where a missed signal has real consequences.</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <span class="tag">MANUFACTURING</span>
-            <span class="tag">HEALTHCARE</span>
-            <span class="tag">LOGISTICS</span>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Leadership -->
+    <!-- Band 5: Leadership Ledger -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Command Staff</h2>
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2 class="mb-4">Operators and technology leaders.</h2>
+            <p class="text-on-surface-variant">
+              The leadership team guiding Ceres and its enterprise deployments.
+            </p>
+          </div>
+          <ul class="divide-y divide-on-surface/10 border-b border-t border-on-surface/10 lg:col-span-8">
+            {leaders.map(({ name, role, url }) => (
+              <li>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group -mx-3 grid gap-2 rounded-sm px-3 py-6 transition-colors hover:bg-surface-container/40 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                >
+                  <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{name}</h3>
+                  <span class="font-mono text-label uppercase text-primary sm:col-span-5">{role}</span>
+                  <span class="inline-flex items-center gap-1.5 font-mono text-label uppercase text-outline transition-colors group-hover:text-primary sm:col-span-2 sm:justify-end">
+                    <span>LinkedIn</span>
+                    <span class="sr-only">, opens in a new tab</span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      class="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6M11 5V10"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="square"
+                      />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul class="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {leaders.map(({ name, role, url }) => (
-            <li>
-              <a href={url} target="_blank" rel="noopener noreferrer" class="card group flex items-center justify-between gap-4 p-6 transition-colors hover:border-primary hover:bg-surface-container-high">
-                <span>
-                  <span class="block font-headline text-2xl font-bold text-on-surface">{name}</span>
-                  <span class="mt-1 block font-mono text-label uppercase text-on-surface-variant">{role}</span>
-                  <span class="sr-only">LinkedIn profile, opens in a new tab</span>
-                </span>
-                <span aria-hidden="true" class="material-symbols-outlined shrink-0 text-outline group-hover:text-primary">arrow_outward</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-section">
-      <h2>Want to see how Ceres could fit your team?</h2>
-      <p class="lead">See how Ceres connects your data to the signals your team actually needs.</p>
-      <a href={demoUrl} class="btn-primary">Book a Demo</a>
-    </section>
+    <!-- Band 6: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
 
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product demo on sample data and real deployment results.
+            </p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>

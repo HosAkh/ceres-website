@@ -1,0 +1,67 @@
+---
+interface Props {
+  showLink?: boolean;
+  linkHref?: string;
+  linkLabel?: string;
+  compact?: boolean;
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const {
+  showLink = false,
+  linkHref = `${base}case-studies/`,
+  linkLabel = 'View case studies',
+  compact = false,
+} = Astro.props;
+---
+
+{compact ? (
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+    <span role="img" aria-label="Bosch" class="inline-flex items-center opacity-85 transition-opacity hover:opacity-100">
+      <svg width="92" height="18" viewBox="0 1 106 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-auto">
+        <text x="0" y="20" fill="#d2e5f2" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25.5" font-weight="800" letter-spacing="2.2">
+          BOSCH
+        </text>
+      </svg>
+    </span>
+    <img
+      src={`${base}images/clients/alps-alpine-wordmark.png`}
+      alt="Alps Alpine"
+      width="600"
+      height="71"
+      decoding="async"
+      class="h-[18px] w-auto opacity-85 transition-opacity hover:opacity-100"
+    />
+  </div>
+) : (
+  <section class="border-b border-on-surface/10 bg-surface-container-lowest px-6 py-7 lg:px-12">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-10 gap-y-5">
+      <div class="flex flex-wrap items-center gap-x-9 gap-y-4">
+        <span class="font-mono text-label uppercase tracking-[0.14em] text-outline">Clients</span>
+        <span aria-hidden="true" class="hidden h-5 w-px bg-on-surface/15 sm:block"></span>
+        <div class="flex flex-wrap items-center gap-x-10 gap-y-3">
+          <span role="img" aria-label="Bosch" class="inline-flex items-center opacity-85 transition-opacity hover:opacity-100">
+            <svg width="102" height="20" viewBox="0 1 106 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-[20px] w-auto">
+              <text x="0" y="20" fill="#d2e5f2" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25.5" font-weight="800" letter-spacing="2.2">
+                BOSCH
+              </text>
+            </svg>
+          </span>
+          <img
+            src={`${base}images/clients/alps-alpine-wordmark.png`}
+            alt="Alps Alpine"
+            width="600"
+            height="71"
+            decoding="async"
+            class="h-[20px] w-auto opacity-85 transition-opacity hover:opacity-100"
+          />
+        </div>
+      </div>
+      {showLink && (
+        <a href={linkHref} class="btn-tertiary text-sm">
+          {linkLabel} &rarr;
+        </a>
+      )}
+    </div>
+  </section>
+)}

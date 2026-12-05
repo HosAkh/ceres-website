@@ -1,145 +1,384 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const scenariosUrl = `${base}scenarios/`;
+const integrationsUrl = `${base}integrations/`;
+const securityUrl = `${base}security-trust/`;
+const pilotsUrl = `${base}pilots/`;
 
-const heroImage = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDAMo1eJFOs9sVd5RuJcF-UpJzIPQi0tA-AWXkK8eo4--l8XUvfhIG07B3WNbsIWYg0D2W-eh7repc6HwXnrbxe5A9hDRlB9ajfxidf1FCKYPJ1bKybcybGRZv397SKgL2Pha_obQpcYKovPU3svRWgK6Uk4ipsp1hzCF-JH8KCDKAU0hysEzhHGNA6pjDeaxNhnQN2Jgg2J6SlNmMolEk7-5BckAgH9CirFBxpdbdwD-qDwua842BBan1AtntxU71vFLS3a1GYSQU';
-
-const signals = [
-  { icon: 'rainy', title: 'Weather & Climate', text: 'Seasonal pattern shifts, precipitation anomalies, and temperature changes that move demand before your internal data does.' },
-  { icon: 'price_change', title: 'Input Cost Volatility', text: 'Raw material, packaging, and ingredient cost movements tracked before they reach your sourcing team.' },
-  { icon: 'public', title: 'Geopolitics', text: 'Mapping disruptions across trade lanes and regional conflicts before they surface in your supplier communication.' },
-  { icon: 'oil_barrel', title: 'Energy & Freight', text: 'Oil and logistics cost correlations that flow through into your COGS before your ERP reflects them.' },
+const results = [
+  {
+    figure: 'Millions saved',
+    title: 'Across Ceres deployments on the same platform',
+    detail:
+      'Ceres customers have reduced excess inventory, prevented production stops, and recovered customs duties using the same configurable platform.',
+  },
+  {
+    figure: 'Less manual work',
+    title: 'Automated forecast and cost reconciliation',
+    detail:
+      'Teams can replace weekly manual alignment across sales forecasts, retail point-of-sale (POS) spreadsheets, promotional calendars, ERP exports, and commodity reports.',
+  },
+  {
+    figure: 'Earlier margin action',
+    title: 'Faster sales and operations planning (S&OP) cycles',
+    detail:
+      'Identify over-forecasting before production plans are final and model coffee, tea, crop, glass, packaging, energy, and freight cost shifts ahead of contract renewals.',
+  },
 ];
 
-const capabilities = [
+const howItWorks = [
   {
-    title: 'Forecast Reconciliation',
-    text: 'Automatically align optimistic sales targets with external market realities and supply constraints. See where commercial and supply chain diverge — before inventory locks in.',
-    alt: 'Forecast reconciliation visualization',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBZwiqnOxIG-vUvtovSViIuIU3gmwf-gBiNU4WFv69jb0bbW3nMK8TH7mLNHeOG9TTgq1qi7oMbk_6LtxLrZSzfwuufTQ4IIEjl8EQb24z4qCJhOvWae_jUJY9ZQH_rcoQgDAIYo7-OzDiO899mgzW3okTFHhhoUt8TqbJItzAOmkb6RgMrkFb7CzZOWT5vrTgIioGyHDssLx4kMUPaQwIWIyKrqg7fJ5aEwYUnFL_4GFazgZSjhTGHJDC041gUUMB7JFcLhZx2DKA',
+    step: '01',
+    title: 'Connect your existing systems and files',
+    body: 'Connect any ERP system or Excel spreadsheet alongside sales history, POS files, promotional calendars, and supplier pricing sheets. Your planning software stays unchanged.',
   },
   {
-    title: 'Seasonal Signal Monitoring',
-    text: "Early detection of season-shifting anomalies in weather and consumption patterns weeks ahead of time. Know when this season looks different before you're producing for it.",
-    alt: 'Seasonal signal monitoring visualization',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDh6V_xt6fe4TTp7HiRxBY1oqj8U1tVm208u9aX4ORGqso9qfx1OldFv_Hz5rP0-y80xRRNY0P0UgwLpvXcIVYQi-mRiH5h6t3mwF_Fnr58oxjyPFBzb18yNRpuKM3j-VA-cCe0C7AXTNnj9nyuJ6AIa_gwbx32k1GDcyeoJ16i8i489OLFOEl3fbGPs_D2yZ2Fqnw_CASbCiXrzcLOdB-gqMoADv-bjDmF1BsgaHJjkL5z6txuwH9G_xOe8pTqTMtpTmqK87dPuBM',
+    step: '02',
+    title: 'Forward-deployed configuration',
+    body: 'Our engineers deploy alongside your supply chain, commercial, and finance teams to configure one proven platform around your SKUs, sourcing regions, and margin rules.',
   },
   {
-    title: 'Explainable Outputs',
-    text: "Every forecast comes with a 'why' - linked directly to specific external indicators.",
-    alt: 'Explainable outputs visualization',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB3MjZ_f1Wr_Oj_2A_jNctphr55lhT6cj_gau2v2OMjIjqj9QnefJyCmXB1QuYH6C9xYm3Jt9D4N3OP8BfQlC2y7QUCgzWyb97kTONREmFWag-021T_qgdd3OxwOmZsX19yo05Kmw_mrjl6QuEaN3g07F--cCBPixUW7bQGyTDPJwHQE4sFI-4FAC1MeKPHgGxL1tj4vf-fDmDczs3YTopPHnUu7Oht09vewdZ0zcu_3JKdUsJv0DvTMZe21-y2tLF91uGjhU3ZZ9U',
+    step: '03',
+    title: 'Verify and expand at your pace',
+    body: 'Start with one product category or planning workflow, verify every number side by side in Excel, and expand across demand planning, commodity risk, and cost modeling.',
   },
+];
+
+const showcaseCards = [
+  {
+    title: 'Rolling S&OP Forecast & Sales Reconciliation',
+    span: 'lg:col-span-7',
+    image: 'screens/forecast-waterfall.webp',
+    width: 1600,
+    height: 626,
+    alt: 'Ceres rolling forecast waterfall table comparing successive commercial forecast versions against monthly actual sales with Excel export',
+    text: 'Compare successive commercial and EDI forecast versions beside realized monthly sales across SKUs and channels, then export directly to Excel.',
+    points: [
+      'Displays historical forecast revisions beside realized monthly sales in one table',
+      'Highlights over-forecasting and promotional variance by SKU, account, and region',
+      'Exports filtered reconciliation workbooks to Excel with live formulas',
+    ],
+    links: [{ label: 'How pilots work', href: pilotsUrl }],
+  },
+  {
+    title: 'Regional Crop Health & Waterway Verification',
+    span: 'lg:col-span-5',
+    image: 'screens/climate-drivers.webp',
+    width: 1600,
+    height: 802,
+    alt: 'Ceres regional crop health chart plotting 10-day vegetation health against the 2015 to 2025 normal range with a soil moisture cross-check callout',
+    text: 'Monitor coffee, tea, and agricultural sourcing regions against 10-year seasonal baselines and cross-check satellite vegetation against soil moisture and river levels.',
+    points: [
+      'Compares 10-day vegetation health against 10-year regional warning ranges',
+      'Flags disagreements between satellite greenness and NASA soil moisture data',
+    ],
+    links: [{ label: 'Explore Scenario Studio', href: scenariosUrl }],
+  },
+];
+
+const workflows = [
+  {
+    workflow: 'Seasonal & promotional planning',
+    inputs: 'Retail POS data, promotional calendars, regional weather, sales history',
+    decisions:
+      'Separate baseline seasonal demand from promotional volume increases before confirming production schedules.',
+  },
+  {
+    workflow: 'Forecast bias & S&OP reconciliation',
+    inputs: 'Rolling commercial and EDI forecasts, actual shipments, channel splits',
+    decisions:
+      'Identify where commercial targets diverge from realized sales so sales, operations, and finance work from one baseline.',
+  },
+  {
+    workflow: 'Ingredient, glass & packaging cost modeling',
+    inputs: 'Coffee, tea, raw crops, glass, packaging, energy, road freight',
+    decisions:
+      'Measure how lagged ingredient, packaging, energy, and freight changes combine into unit cost and category margin.',
+  },
+  {
+    workflow: 'Crop stress, river & port supply risk',
+    inputs: 'Vegetation health, soil moisture, river levels, port congestion, harvest reports',
+    decisions:
+      'Identify harvest stress and waterway delays early enough to adjust inventory coverage or sourcing origins.',
+  },
+];
+
+const systems = [
+  'Any ERP System',
+  'SAP IBP / S/4HANA',
+  'Kinaxis & Blue Yonder',
+  'o9 Solutions',
+  'POS & Promo Sheets',
+  'Excel / CSV',
 ];
 ---
 
 <Layout
-  title="AI Demand Planning for CPG Supply Chains | Ceres"
-  description="Use Ceres to reconcile forecasts, detect seasonal demand signals, monitor commodity exposure, and route supply chain exceptions for consumer packaged goods teams."
+  title="Food, Beverage & CPG Planning Platform | Ceres"
+  description="Forward-deployed planning and cost modeling for food, beverage, and CPG teams. Automate S&OP reconciliation, crop risk, and packaging margin models."
 >
   <main id="main">
+    <!-- Band 1: Commanding Full-Width Hero Stage -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
 
-    <!-- Hero -->
-    <section class="section section-hero">
-      <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <p class="section-label">Consumer Packaged Goods</p>
-          <h1 class="mb-6">Break through the forecast accuracy ceiling that's costing you inventory every season</h1>
-          <p class="lead mb-10">
-            While commercial teams forecast high to hit targets, Ceres layers hyper-local weather, commodity prices, and 35,000+ market signals to deliver defensible supply chain intelligence.
+      <div class="relative mx-auto max-w-7xl">
+        <div class="mx-auto max-w-5xl text-center">
+          <p class="section-label mb-3">Food, Beverage &amp; CPG</p>
+          <h1 class="v3-headline mb-4">
+            Automate demand planning, crop risk, and margin modeling.
+          </h1>
+          <p class="lead mx-auto mb-6 max-w-3xl">
+            Ceres connects your ERP, sales forecasts, and cost spreadsheets with crop health, waterway, and packaging cost data to protect margins and eliminate manual work. Our forward-deployed engineers configure it for your business.
           </p>
-          <a href={demoUrl} class="btn-primary">Book a Demo</a>
+          <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={scenariosUrl} class="btn-tertiary">Explore Scenario Studio &rarr;</a>
+          </div>
         </div>
-        <figure class="card relative overflow-hidden lg:col-span-5">
-          <img class="aspect-[4/3] w-full object-cover opacity-80" src={heroImage} alt="Global CPG supply chain data visualization" />
-        </figure>
+
+        <!-- Expansive 12-Column Console Stage -->
+        <div class="mt-8 lg:mt-10">
+          <div class="v3-console-frame relative rounded-sm">
+            <div class="bg-[#020f17] p-2 sm:p-3">
+              <figure>
+                <div class="relative w-full overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
+                  <img fetchpriority="high"
+                    decoding="async"
+                    width="1600"
+                    height="1146"
+                    class="block max-h-[640px] w-full object-contain"
+                    alt="Ceres Scenario Studio modeling ingredient, glass and packaging, energy and fuel, road freight, and labor cost changes with ranked driver impact"
+                    src={`${base}images/screens/scenario-studio.webp`}
+                  />
+                </div>
+                <figcaption class="flex flex-wrap items-center justify-between gap-3 px-2 pb-1 pt-3 text-sm">
+                  <span class="text-secondary">
+                    Ingredient, glass, packaging, energy, and freight scenario modeling with full driver breakdown.
+                  </span>
+                  <a href={scenariosUrl} class="btn-tertiary text-sm">
+                    Explore Scenario Studio &rarr;
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- The problem -->
-    <section class="section bg-surface-container-lowest">
-      <div class="mx-auto max-w-7xl">
+    <!-- Band 2: Enterprise Client Marks Strip -->
+    <ClientMarks showLink={true} />
+
+    <!-- Band 3: START WITH RESULTS -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Your ERP shows what happened. Your planners know last year's patterns. Neither tells you the season has shifted.</h2>
-          <p class="lead">But it's blind to the external signals driving your real demand.</p>
+          <h2>Results from the same platform, configured for food, beverage, and CPG teams.</h2>
+          <p class="lead">
+            Designed to protect product margins, reduce excess production, and remove repetitive manual reconciliation across planning, procurement, and finance.
+          </p>
         </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {signals.map(({ icon, title, text }) => (
-            <div class="card p-6 lg:p-8">
-              <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">{icon}</span>
-              <h3 class="mb-2">{title}</h3>
-              <p class="text-sm text-on-surface-variant">{text}</p>
+
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {results.map(({ figure, title, detail }) => (
+            <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
+              <p class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+                {figure}
+              </p>
+              <p class="mt-4 font-headline text-xl font-bold text-on-surface">
+                {title}
+              </p>
+              <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- How Ceres helps -->
+    <!-- Band 4: HOW WE DO IT (Forward-Deployed & Configured) -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Bridging the Commercial-Supply Gap</h2>
-          <p class="lead">Three things your planning team can do with Ceres that they can't do in Excel.</p>
+        <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2>Forward-deployed and configured to fit your business.</h2>
+          </div>
+          <p class="max-w-md text-on-surface-variant">
+            One configurable platform, set up by forward-deployed engineers around your sales channels, sourcing regions, and cost structures. Zero ERP replacement.
+          </p>
         </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map(({ title, text, alt, image }) => (
-            <div class="card overflow-hidden sm:max-lg:last:col-span-2">
-              <img class="h-48 w-full object-cover" loading="lazy" src={image} alt={alt} />
-              <div class="p-6">
-                <h3 class="mb-2">{title}</h3>
-                <p class="text-sm text-on-surface-variant">{text}</p>
+
+        <div class="grid gap-8 border-t border-on-surface/10 pt-8 lg:grid-cols-3 lg:gap-10">
+          {howItWorks.map(({ step, title, body }) => (
+            <div class="relative flex flex-col justify-between">
+              <div>
+                <div class="mb-4 flex items-center gap-3">
+                  <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                  <span aria-hidden="true" class="h-px flex-1 bg-on-surface/12"></span>
+                </div>
+                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="text-sm text-on-surface-variant">{body}</p>
               </div>
             </div>
           ))}
         </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-on-surface/10 pt-7">
+          <a href={pilotsUrl} class="btn-tertiary text-sm">See how pilots and rollout work &rarr;</a>
+          <a href={integrationsUrl} class="btn-tertiary text-sm">Explore ERP and file integrations &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <!-- Workflows -->
+    <!-- Band 5: EXAMPLE WORKFLOWS CONFIGURED ON THE SAME PLATFORM -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <h2>Supply Chain Intelligence Workflows</h2>
+          <h2>Example workflows configured on the same platform.</h2>
+          <p class="lead">
+            Teams start with the category or planning workflow that protects the most margin, then expand across brands and regions. If your team has another manual process, our forward-deployed engineers configure Ceres for that workflow too.
+          </p>
         </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 
-          <div class="card p-6 lg:p-8">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">warning</span>
-            <h3 class="mb-2">Over-Forecast Detection</h3>
-            <p class="text-sm text-on-surface-variant">We flag SKU level discrepancies where history doesn't match current market velocity.</p>
+        <div class="grid gap-6 lg:grid-cols-12">
+          {showcaseCards.map(({ title, span, image, width, height, alt, text, points, links }) => (
+            <article class={`v3-showcase-card group relative flex flex-col justify-between overflow-hidden rounded-sm ${span}`}>
+              <div class="p-6 pb-5 sm:p-8 sm:pb-6">
+                <div class="mb-3 flex flex-wrap items-baseline justify-between gap-4">
+                  <h3 class="normal-case tracking-normal text-on-surface">{title}</h3>
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {links.map(({ label, href }) => (
+                      <a href={href} class="btn-tertiary text-sm">
+                        {label} &rarr;
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <p class="mb-4 max-w-xl text-sm text-on-surface-variant">{text}</p>
+                <ul class="space-y-2 text-sm text-on-surface">
+                  {points.map((point) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        class="mt-1 h-3.5 w-3.5 shrink-0 text-primary"
+                      >
+                        <path
+                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="square"
+                        />
+                      </svg>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="px-5 pb-0 pt-1 sm:pl-7 sm:pr-0">
+                <div class="relative max-h-[340px] overflow-hidden rounded-tl-sm border-l border-t border-on-surface/15 bg-surface-container-lowest shadow-[0_-12px_36px_-12px_rgba(0,0,0,0.7)]">
+                  <img loading="lazy"
+                    decoding="async"
+                    width={width}
+                    height={height}
+                    class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                    alt={alt}
+                    src={`${base}images/${image}`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#03131c]/85 to-transparent"
+                  ></div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Operational workflow breakdown -->
+        <div class="mt-14 border-t border-on-surface/10 pt-12">
+          <p class="mb-6 font-mono text-label uppercase text-outline">Core planning workflows</p>
+          <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+            <span class="lg:col-span-3">Workflow</span>
+            <span class="lg:col-span-4">Connected inputs</span>
+            <span class="lg:col-span-5">Decisions supported</span>
           </div>
-
-          <div class="card p-6 lg:p-8">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">history_toggle_off</span>
-            <h3 class="mb-2">When History Misleads</h3>
-            <p class="text-sm text-on-surface-variant">See when weather, commodity, and market signals start to break from the assumptions behind your current plan.</p>
+          <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+            {workflows.map(({ workflow, inputs, decisions }) => (
+              <div class="-mx-3 grid gap-2.5 rounded-sm px-3 py-6 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{workflow}</h3>
+                <p class="text-sm text-secondary lg:col-span-4">{inputs}</p>
+                <p class="text-sm text-on-surface-variant lg:col-span-5">{decisions}</p>
+              </div>
+            ))}
           </div>
-
-          <div class="card p-6 lg:p-8">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">pin_drop</span>
-            <h3 class="mb-2">Territory Demand</h3>
-            <p class="text-sm text-on-surface-variant">Test different what-if scenarios to see how external and internal changes could impact demand.</p>
-          </div>
-
-          <div class="card p-6 lg:p-8">
-            <span aria-hidden="true" class="material-symbols-outlined mb-4 block text-3xl text-primary">show_chart</span>
-            <h3 class="mb-2">10B+ Signals</h3>
-            <p class="text-sm text-on-surface-variant">Analyze over 10B+ signals that can impact your operations.</p>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-section">
-      <h2>Stop guessing your planning needs</h2>
-      <p class="lead">See how Ceres works against your planning data, SKUs, and seasonal cycles.</p>
-      <a href={demoUrl} class="btn-primary">Book a Demo</a>
+    <!-- Band 6: Existing Systems & Private Architecture -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="mb-4">Works with your existing systems. Fully auditable.</h2>
+            <p class="text-on-surface-variant">
+              Every forecast variance and cost scenario links back to your source files and exports to Excel with live formulas. Dedicated private database per customer. Deterministic calculations with full audit trail.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={integrationsUrl} class="btn-tertiary text-sm">Explore integrations &rarr;</a>
+              <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; trust &rarr;</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-label uppercase text-outline">Connected systems</p>
+            <div class="rounded-sm bg-surface-container/60 px-6 py-6 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
+              <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface">
+                {systems.map((name) => (
+                  <span>{name}</span>
+                ))}
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">
+                No ERP migration required. Connect any ERP system or Excel spreadsheet alongside POS files and commodity feeds, or sync via SFTP, data warehouse, or API.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- Band 7: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product demo on sample data and real deployment results.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-6">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>

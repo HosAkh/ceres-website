@@ -1,0 +1,368 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const demoUrl = `${base}book-a-demo/`;
+const integrationsUrl = `${base}integrations/`;
+const securityUrl = `${base}security-trust/`;
+
+const heroPhases = [
+  {
+    phase: 'Step 01 · First call',
+    name: 'Live product demo on sample data',
+    detail:
+      'Review production workflows and real deployment results with our team. No sample files or data preparation are required before meeting.',
+  },
+  {
+    phase: 'Step 02 · Optional NDA pilot',
+    name: 'Side-by-side workflow validation',
+    detail:
+      'Forward-deployed engineers configure Ceres on one priority workflow using your existing ERP exports or Excel sheets and verify every number in Excel.',
+  },
+  {
+    phase: 'Step 03 · Production rollout',
+    name: 'Automated sync & expansion',
+    detail:
+      'Carry your validated configuration into daily operations, automate ERP or warehouse feeds with IT, and expand across plants and departments.',
+  },
+];
+
+const rolloutPhases = [
+  {
+    step: '01 · Live Demo & Scoping',
+    title: 'Align on workflow and goals',
+    summary:
+      'Start with a live demo on sample data to confirm operational fit before sharing any internal records.',
+    points: [
+      'Walk through live modules and verified enterprise results',
+      'Identify one manual process where direct savings are clearest',
+      'Agree on exact verification checks and security steps upfront',
+    ],
+    exit: 'Outcome: clear scope with zero data sharing required for the first call.',
+    focal: false,
+  },
+  {
+    step: '02 · Optional NDA Pilot',
+    title: 'Verify results side by side',
+    summary:
+      'Validate Ceres on one supplier group, plant, or operational workflow using files you already export.',
+    points: [
+      'Forward-deployed engineers connect any ERP export, EDI file, or Excel sheet',
+      'Configure rules, mappings, and views in a dedicated private database',
+      'Benchmark every calculation side by side in live-formula Excel',
+    ],
+    exit: 'Outcome: verified numbers on your records and a production-ready workspace.',
+    focal: true,
+  },
+  {
+    step: '03 · Production Expansion',
+    title: 'Scale across plants and teams',
+    summary:
+      'Move your pilot configuration into daily operations with zero rebuild and expand at your pace.',
+    points: [
+      'Automate SAP, ERP, warehouse, SFTP, or REST API sync with IT',
+      'Apply role- and department-scoped permissions across teams',
+      'Add workflows across sales, planning, procurement, trade, or leasing',
+    ],
+    exit: 'Outcome: one configurable operating platform that grows with every new team.',
+    focal: false,
+  },
+];
+
+const phaseOneMatrix = [
+  {
+    track: 'Workflow scope',
+    team: 'Choose one high-cost manual workflow, supplier group, or business unit.',
+    ceres: 'Defines measurable success criteria upfront so leadership sees clear operational value.',
+  },
+  {
+    track: 'Existing data files',
+    team: 'Share standard ERP exports, EDI files, or Excel workbooks under NDA with zero pre-cleaning.',
+    ceres: 'Maps changing columns once, preserves leading zeros, reconciles part and plant codes, and flags missing fields.',
+  },
+  {
+    track: 'Side-by-side review',
+    team: 'Join brief weekly checkpoints with buyers, planners, or operations leads.',
+    ceres: 'Configures forecasts and rules with your history and relevant outside data, then delivers live-formula Excel exports.',
+  },
+  {
+    track: 'IT & security path',
+    team: 'No ERP modifications or direct system credentials needed during pilot validation.',
+    ceres: 'Dedicated private database per customer. Deterministic calculations with full audit trail. Completes security reviews with IT ahead of automated sync.',
+  },
+];
+
+const pricingItems = [
+  {
+    title: 'Scoped pilot that carries into production',
+    text: 'Fixed-scope NDA pilot tied to one workflow and agreed verification checkpoints. Every mapping, rule, and view carries directly into production with zero rebuild.',
+  },
+  {
+    title: 'Department and workflow subscriptions',
+    text: 'Subscriptions scale by active workflows, departments, and data scope. Start in one priority area, then expand across plants or business units once results are confirmed.',
+  },
+  {
+    title: 'Forward-deployed engineering included',
+    text: 'Forward-deployed engineers work directly with your team from day one to connect messy files, configure business rules, and refine views with no external integrators required.',
+  },
+  {
+    title: 'Flexible data history requirements',
+    text: '24 months of order, shipment, or demand history provides a solid seasonal baseline. Shorter histories run by pairing available records with lifecycle dates and operational drivers.',
+  },
+  {
+    title: 'Light onboarding effort for your team',
+    text: 'Ceres fits your existing files and cadence through brief weekly checkpoints instead of lengthy consulting workshops.',
+  },
+  {
+    title: 'Console, Excel, API, and white-label delivery',
+    text: 'Work in the Ceres console, export live-formula Excel workbooks, or connect outputs via REST API. White-label options support customer-facing workflows.',
+  },
+];
+
+const pilotFaqs = [
+  {
+    question: 'Do we need to share data or files for the first call?',
+    answer:
+      'No. The first conversation is a live product demo on sample data and real deployment results. File sharing happens only if you decide to run an optional NDA pilot.',
+  },
+  {
+    question: 'How quickly does an NDA pilot go live?',
+    answer:
+      'Mapped files and initial reconciled views are ready in days. Complete side-by-side validation on one workflow finishes in weeks rather than quarters.',
+  },
+  {
+    question: 'How much effort does our team spend on onboarding?',
+    answer:
+      'Very little. Your team selects scope, shares existing exports under NDA, and joins brief weekly checkpoints with our engineers. No pre-cleaning or ERP changes are required.',
+  },
+  {
+    question: 'How does pricing scale as we add plants or departments?',
+    answer:
+      'Subscriptions scale with active workflows, departments, and data scope. Each new plant or team builds on your live configuration, so expansions deploy rapidly.',
+  },
+  {
+    question: 'Can we test Ceres before IT opens direct ERP access?',
+    answer:
+      'Yes. Pilots run on the SAP exports, EDI files, or Excel spreadsheets your team already exports. Direct ERP, warehouse, SFTP, or API sync begins after IT completes security approval.',
+  },
+];
+---
+
+<Layout
+  title="Pilots, Rollout & Pricing | Ceres"
+  description="Start with a live product demo on sample data, verify results in an optional NDA pilot, and expand across plants and teams with zero ERP migration."
+>
+  <main id="main">
+    <!-- Band 1: v3 Hero Stage with Three-Step Rollout Panel -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
+
+      <div class="relative mx-auto max-w-7xl">
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="section-label">Pilots, Rollout &amp; Pricing</p>
+            <h1 class="v3-headline mb-5">Start with a live demo. Expand when the results are proven.</h1>
+            <p class="lead mb-8">
+              Start with a live product demo on sample data, validate Ceres side by side on one workflow under NDA, and expand across plants and teams with zero rebuild.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+              <a href={demoUrl} class="btn-primary v3-btn-luminous">
+                <span>Book a Demo</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href={integrationsUrl} class="btn-tertiary">Explore integrations &rarr;</a>
+            </div>
+          </div>
+
+          <div class="v3-console-frame relative rounded-sm px-6 py-2 lg:col-span-6">
+            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
+              <span class="font-mono text-label uppercase text-outline">Three-step path to production</span>
+              <span class="tag shrink-0 whitespace-nowrap">Forward-deployed</span>
+            </div>
+            <dl class="divide-y divide-on-surface/10">
+              {heroPhases.map(({ phase, name, detail }) => (
+                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
+                  <dt class="font-mono text-label uppercase text-primary sm:col-span-5">{phase}</dt>
+                  <dd class="text-sm sm:col-span-7">
+                    <span class="block font-medium text-on-surface">{name}</span>
+                    <span class="mt-1 block text-on-surface-variant">{detail}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Enterprise Client Marks Strip -->
+    <ClientMarks showLink={true} />
+
+    <!-- Band 3: Three-Phase Rollout Breakdown -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Start narrow. Carry everything into production.</h2>
+          <p class="lead">
+            Every step ends with clear operational proof. Move to production only once results are confirmed, keeping every rule and data mapping built during your pilot.
+          </p>
+        </div>
+
+        <div class="v3-console-frame relative overflow-hidden rounded-sm">
+          <div class="grid divide-y divide-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {rolloutPhases.map(({ step, title, summary, points, exit, focal }) => (
+              <div
+                class={`flex flex-col justify-between p-6 lg:p-7 ${
+                  focal ? 'border-t-2 border-t-primary bg-surface-container' : ''
+                }`}
+              >
+                <div>
+                  <span
+                    class={`mb-2.5 block font-mono text-label uppercase ${
+                      focal ? 'text-primary' : 'text-outline'
+                    }`}
+                  >
+                    {step}
+                  </span>
+                  <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
+                  <p class="mb-5 text-sm text-on-surface-variant">{summary}</p>
+                  <ul class="space-y-3 text-sm text-on-surface">
+                    {points.map((point) => (
+                      <li class="flex items-start gap-3">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          class="mt-1 h-4 w-4 shrink-0 text-primary"
+                        >
+                          <path
+                            d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="square"
+                          />
+                        </svg>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p
+                  class={`mt-6 border-t border-on-surface/10 pt-4 text-sm font-medium ${
+                    focal ? 'text-primary' : 'text-secondary'
+                  }`}
+                >
+                  {exit}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: What Your Team Provides vs. What Ceres Configures -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Light effort for your team. Forward-deployed engineering included.</h2>
+          <p class="lead">
+            During an optional NDA pilot, our engineers handle data ingestion, rule configuration, and side-by-side Excel verification.
+          </p>
+        </div>
+
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Pilot track</span>
+          <span class="lg:col-span-4">What your team provides</span>
+          <span class="lg:col-span-5">What Ceres configures &amp; proves</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+          {phaseOneMatrix.map(({ track, team, ceres }) => (
+            <div class="grid gap-3 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{track}</h3>
+              <div class="lg:col-span-4">
+                <span class="mb-1 block font-mono text-label uppercase text-outline lg:hidden">
+                  What your team provides
+                </span>
+                <p class="text-sm text-on-surface">{team}</p>
+              </div>
+              <div class="lg:col-span-5">
+                <span class="mb-1 block font-mono text-label uppercase text-primary lg:hidden">
+                  What Ceres configures &amp; proves
+                </span>
+                <p class="text-sm text-on-surface-variant">{ceres}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <a href={integrationsUrl} class="btn-tertiary text-sm">Explore ERP and spreadsheet integrations &rarr;</a>
+          <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; trust &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Pricing and Scope -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2 class="mb-4">Pricing and scope tied to verified results.</h2>
+            <p class="text-on-surface-variant">
+              Commercial terms follow active workflows, departments, and forward-deployed engineering so teams start small and expand after results are proven.
+            </p>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {pricingItems.map(({ title, text }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{title}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Plain Q&A Ledger -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Plain answers before you start.</h2>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-t border-on-surface/10">
+          {pilotFaqs.map(({ question, answer }) => (
+            <div class="grid gap-3 py-7 lg:grid-cols-12 lg:items-baseline lg:gap-12">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-5">{question}</h3>
+              <p class="text-on-surface-variant lg:col-span-7">{answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 7: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product demo on sample data and real deployment results.
+            </p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

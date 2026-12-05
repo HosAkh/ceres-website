@@ -1,177 +1,384 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const demoUrl = `${base}book-a-demo/`;
+const securityUrl = `${base}security-trust/`;
+const tariffsUrl = `${base}tariffs/`;
+const integrationsUrl = `${base}integrations/`;
+const pilotsUrl = `${base}pilots/`;
 
-const heroImage = 'https://lh3.googleusercontent.com/aida-public/AB6AXuBLR4PMuSWC41VOYweqUHFzmwF3ccGMbPtdv2XeDcwrcNCLlf_Wqu2YzioVLev-Lfa4tKGyKzNuXeBZRaNdHRlctmTNDMR76fHSX_M15nL2Mp0R4r2Of9dLVaKoGvsqlIfjdLSqjlu1usyiXrgLEvlJ8ZI4bQZfUDqTz9bVBDI4L6ydr0EYtkX4TiP-rCyzoGjuVITLtKQr30nQ1gpMq5s_2CD8fuO7wMsVj6MQGBgjMzHPBJGeTkYI-Zxr7Q4xUVpn5IfuqS0v-vtg';
-
-const risks = [
-  { icon: 'storm', title: 'Natural Disasters', text: 'Hurricanes, floods, and severe weather events that knock out manufacturing facilities weeks before vendors notify customers.' },
-  { icon: 'gavel', title: 'Trade & Tariff Shifts', text: 'Country-of-origin changes and tariff policy that affect your cost and availability — tracked at the SKU level, not just headlines.' },
-  { icon: 'hub', title: 'Concentration Risk', text: 'SKUs tied to a single manufacturing site or distribution center — the hidden single points of failure in your formulary.' },
-  { icon: 'visibility_off', title: 'Vendor Opacity', text: 'Data points across geopolitical, economic, raw materials, logistics, and other categories, with over 35,000 data categories to identify risk.', tag: '10+ Billion Data Points' },
-];
-
-const capabilities = [
+const results = [
   {
-    title: 'Supplier-to-SKU Mapping',
-    text: 'Automatically link every item in your formulary to its manufacturing location, distribution path, and upstream dependencies. Know which SKUs are exposed before an event hits.',
-    alt: 'Medical supply warehouse with clinical logistics overlay',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAKr5NSCHk9t_RTAOLkFIOyqzAPWS5j7lkzTRXtDk1QRbZOB7R4hFHTW2f1_BJPu76AcuXqaTe_rp90UPZnHiAFO1yLFClCVYTuUfIEMvwbI0pL2_p4ThW-01DD_03V7TgnYMMisf_7ExSgbdzbkxdP2ehlcB25ONLVoajaR1G5hYtV6syCJaNwlJIVWwJHzQ3CTEa7Rw3HcreTNNpws3quqYrAmuTSGahOmbmnbJzLZJ0Ix4xZFmC5DwjgCIXpRUb8-DZF38eRb12f',
+    figure: 'Earlier shortage action',
+    title: 'Across IV fluids, injectables, and surgical items',
+    detail:
+      'Identify plant concentration, sterile fill limits, and allocation risks weeks before distributor backorder notices arrive so teams secure approved alternates.',
   },
   {
-    title: 'Disruption Early Warning',
-    text: 'Receive alerts up to 90 days before your vendor reports a clinical shortage. When a weather event, port shutdown, or facility closure hits your supply chain, Ceres surfaces it first.',
-    alt: 'Early warning dashboard with orange radar and clinical data',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDXB9JT_QZNm8WCCvBdZdeRSqatroFI00v9iVEbwdhJxila6dZDjjMXEUrZbCr4Tf3DnzayB9eWC6eypuaG03fc-DZDLQTeXy6q4wicfe8yQ1EXbvlukjciBlGKyKUyOXvZvCLU__7MvKro0Yb49LizO2qilJo2i8fyY6q1CpORHSKTa11gKsSZxRAP0YnYbhBMK1P7JCMoNPBznmu7dzhjlLyv7keYM58gq-1XCwayvMgTPfdmS5FYr2BBHnoeVPl0qB7sw39pVjKO',
+    figure: 'Hours saved weekly',
+    title: 'Manual spreadsheet and catalog work eliminated',
+    detail:
+      'Automate repetitive cross-checking across purchasing ERP exports, group purchasing organization (GPO) catalogs, formulary lists, supplier emails, and country-of-origin records.',
   },
   {
-    title: 'Tariff & Compliance Tracking',
-    text: 'Automatically identify HTS codes, countries of origin, and tariff exposure across your formulary. No more analysts going product by product through boxes and PDFs.',
-    alt: 'Tariff compliance documents with digital data highlights',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBrrhkBIdqie2ElQUFFBGykKLf-dPruBpZdndPwYbjzu-l4HijrSYcFqIGoJnCY4K69UwKcdeiqN2qaxbww0ey7e94Qp1BfsHlQyOpUr6HYyvV1_BXi6RtWyM6ArOJfYkynjDZ_v6MeHrCkYS4dSjZPdGVdA42ZhZhA85NnqActexExfe2Uq8yLdDBbi1b0lca6tymmX7g-aaVpMEzGkmFU4gmrDv7qwu06aNj_2F7a2CgfYR_myPAthKpHpq_htfwkHqRo-mLIduvL',
+    figure: 'Days → Seconds',
+    title: 'Faster formulary risk and tariff reviews',
+    detail:
+      'SKU-level origin classification, Harmonized Tariff Schedule (HTS) duty checks, and clinical supply status updates that previously took analysts days now update automatically.',
   },
 ];
 
-const proofPoints = [
-  'Get ahead of shortages by monitoring weather, logistics, and financial risk at the facility level — not the headline level.',
-  'Automatically map SKU exposure to countries of origin and tariff classifications — without analysts working through boxes and PDFs.',
-  'Replace fragmented point solutions and spreadsheet analysis with a single, integrated risk intelligence layer.',
-  'Integrates directly with your existing ERP — no rip-and-replace.',
+const howItWorks = [
+  {
+    step: '01',
+    title: 'Connect your existing systems and files',
+    body: 'Connect any ERP system or Excel spreadsheet alongside purchasing exports, GPO catalogs, and formulary National Drug Code (NDC) lists. Your existing hospital software stays unchanged.',
+  },
+  {
+    step: '02',
+    title: 'Forward-deployed configuration',
+    body: 'Our engineers work directly with your supply chain and pharmacy teams to configure one proven platform around your clinical priorities, service lines, and approval workflows.',
+  },
+  {
+    step: '03',
+    title: 'Verify and expand at your pace',
+    body: 'Start with one critical clinical supply category, verify every record side by side in Excel, and expand across pharmacy, surgical supply, and tariff tracking.',
+  },
+];
+
+const showcaseCards = [
+  {
+    title: 'Upstream Disruption & Allocation Monitoring',
+    span: 'lg:col-span-7',
+    image: 'screens/external-risk-signals.webp',
+    width: 1600,
+    height: 800,
+    alt: 'Ceres risk monitoring charts plotting trade policy and disruption events alongside lagged supply forecast impact',
+    text: 'Link manufacturing facility constraints, weather events, freight delays, and policy changes directly to exposed NDCs and medical supplies before supply is limited.',
+    points: [
+      'Maps formulary items through distributors to the manufacturing plants behind them',
+      'Tracks allocation shares, release schedules, and estimated recovery dates',
+      'Shows only the disruptions that affect your clinical items',
+    ],
+    links: [{ label: 'How pilots work', href: pilotsUrl }],
+  },
+  {
+    title: 'Country-of-Origin & Tariff Exposure',
+    span: 'lg:col-span-5',
+    image: 'screens/usmca-origin.webp',
+    width: 1600,
+    height: 1034,
+    alt: 'Ceres origin and tariff table classifying product bills of materials, supplier certificates, and duty exposure',
+    text: 'Classify country of origin and HTS tariff exposure across medical supplies automatically instead of auditing supplier PDFs by hand.',
+    points: [
+      'Maps HTS codes, countries of origin, and SKU-level duty exposure',
+      'Exports auditable summaries to Excel with live formulas',
+    ],
+    links: [{ label: 'Explore Tariffs', href: tariffsUrl }],
+  },
+];
+
+const coverageRows = [
+  {
+    area: 'IV fluids & injectables',
+    tracks: 'NDC allocations, sterile fill limits, plant outages, cold-chain delays',
+    output:
+      'Early shortage warnings ahead of GPO backorders, showing root causes, scheduled releases, and estimated recovery dates.',
+  },
+  {
+    area: 'Formulary risk scoring',
+    tracks: 'Single-site manufacturing concentration, regional weather, disruption history',
+    output:
+      'Prioritized risk list across active SKUs so buyers address exposed clinical items first.',
+  },
+  {
+    area: 'Operating room & surgical supply',
+    tracks: 'Procedural supply paths, multi-tier suppliers, distributor allocation shifts',
+    output:
+      'Auditable supply visibility for high-priority service lines, replacing scattered spreadsheets and vendor email threads.',
+  },
+  {
+    area: 'Tariff & country of origin',
+    tracks: 'HTS classifications, country-of-origin records, active tariff changes',
+    output:
+      'SKU-level origin and duty exposure across medical supplies without manual document reviews.',
+  },
+];
+
+const systems = [
+  'Any ERP System',
+  'Workday & Infor',
+  'GPO Catalog Files',
+  'Formulary & NDC Lists',
+  'Purchasing Exports',
+  'Excel / CSV',
 ];
 ---
 
 <Layout
-  title="AI Planning for Hospitals & Health Systems | Ceres"
-  description="Ceres helps hospitals and health systems detect formulary risk, shortage exposure, tariff changes, and supplier disruption signals before they affect operations."
+  title="Hospitals & Health Systems Supply Platform | Ceres"
+  description="Forward-deployed supply risk and planning for hospitals. Track IV fluids, injectables, formulary allocations, and tariffs in a HIPAA-ready database."
 >
   <main id="main">
+    <!-- Band 1: Commanding Full-Width Hero Stage -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
 
-    <!-- Hero -->
-    <section class="section section-hero relative overflow-hidden">
-      <div class="absolute inset-0 opacity-20 grayscale" aria-hidden="true">
-        <img class="h-full w-full object-cover" src={heroImage} alt="" />
-      </div>
       <div class="relative mx-auto max-w-7xl">
-        <div class="max-w-3xl">
-          <p class="section-label">Hospitals &amp; Health Systems</p>
-          <h1 class="mb-6">By the time your vendor calls, the shortage is already yours to manage</h1>
-          <p class="lead mb-10">
-            Ceres gives hospital supply chain teams early warning on procurement disruptions — linking every SKU in your formulary to its manufacturing location, distribution path, and upstream risk factors before the call ever comes.
+        <div class="mx-auto max-w-5xl text-center">
+          <p class="section-label mb-3">Hospitals &amp; Health Systems</p>
+          <h1 class="v3-headline mb-4">
+            Find drug and supply shortages before they reach your hospital.
+          </h1>
+          <p class="lead mx-auto mb-6 max-w-3xl">
+            Ceres connects your hospital purchasing systems, formulary spreadsheets, and group purchasing organization (GPO) catalogs with manufacturing and origin data to prevent shortages and eliminate manual work. Our forward-deployed engineers configure it for your health system.
           </p>
-          <a href={demoUrl} class="btn-primary">Book a Demo</a>
+          <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={securityUrl} class="btn-tertiary">HIPAA &amp; data isolation &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Expansive 12-Column Console Stage -->
+        <div class="mt-8 lg:mt-10">
+          <div class="v3-console-frame relative rounded-sm">
+            <div class="bg-[#020f17] p-2 sm:p-3">
+              <figure>
+                <div class="relative w-full overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
+                  <img fetchpriority="high"
+                    decoding="async"
+                    width="1600"
+                    height="1149"
+                    class="block max-h-[640px] w-full object-contain"
+                    alt="Ceres hospital formulary supply availability table showing National Drug Codes, allocation percentages, shortage causes, next scheduled releases, and estimated recovery dates"
+                    src={`${base}images/screens/pharma-supply.webp`}
+                  />
+                </div>
+                <figcaption class="flex flex-wrap items-center justify-between gap-3 px-2 pb-1 pt-3 text-sm">
+                  <span class="text-secondary">
+                    Formulary allocation status, manufacturing shortage causes, next releases, and recovery tracking across critical items.
+                  </span>
+                  <a href={securityUrl} class="btn-tertiary text-sm">
+                    Review HIPAA &amp; security &rarr;
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- The problem -->
+    <!-- Band 2: Enterprise Client Marks Strip -->
+    <ClientMarks showLink={true} />
+
+    <!-- Band 3: START WITH RESULTS -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Measurable results for hospital supply chain teams.</h2>
+          <p class="lead">
+            Protect patient care continuity, reduce emergency purchasing costs, and remove repetitive spreadsheet reviews across pharmacy and surgical supply.
+          </p>
+        </div>
+
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {results.map(({ figure, title, detail }) => (
+            <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
+              <p class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+                {figure}
+              </p>
+              <p class="mt-4 font-headline text-xl font-bold text-on-surface">
+                {title}
+              </p>
+              <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: HOW WE DO IT (Forward-Deployed & Configured) -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2>Forward-deployed and configured to fit your health system.</h2>
+          </div>
+          <p class="max-w-md text-on-surface-variant">
+            One configurable platform, set up by forward-deployed engineers around your formulary lists, GPO agreements, and service lines. Zero ERP replacement.
+          </p>
+        </div>
+
+        <div class="grid gap-8 border-t border-on-surface/10 pt-8 lg:grid-cols-3 lg:gap-10">
+          {howItWorks.map(({ step, title, body }) => (
+            <div class="relative flex flex-col justify-between">
+              <div>
+                <div class="mb-4 flex items-center gap-3">
+                  <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                  <span aria-hidden="true" class="h-px flex-1 bg-on-surface/12"></span>
+                </div>
+                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="text-sm text-on-surface-variant">{body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-on-surface/10 pt-7">
+          <a href={pilotsUrl} class="btn-tertiary text-sm">See how pilots and rollout work &rarr;</a>
+          <a href={integrationsUrl} class="btn-tertiary text-sm">Explore ERP and file integrations &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: EXAMPLE WORKFLOWS CONFIGURED ON THE SAME PLATFORM -->
     <section class="section bg-surface-container-lowest">
       <div class="mx-auto max-w-7xl">
         <div class="section-head">
-          <p class="section-label">Risk Vectors</p>
-          <h2>Your ERP tracks what you ordered. It has no idea what's happening upstream.</h2>
-          <p class="lead">The signals that identify a shortage are visible. They're just not inside your four walls.</p>
+          <h2>Example workflows configured on the same platform.</h2>
+          <p class="lead">
+            Health systems start with the clinical supply category facing the highest disruption risk, then expand across service lines. If your team manages another manual supply process, our forward-deployed engineers configure Ceres for that workflow too.
+          </p>
         </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {risks.map(({ icon, title, text, tag }) => (
-            <div class="card flex flex-col items-start p-6 lg:p-8">
-              <span aria-hidden="true" class="material-symbols-outlined mb-4 text-3xl text-primary">{icon}</span>
-              <h3 class="mb-2">{title}</h3>
-              <p class="text-sm text-on-surface-variant">{text}</p>
-              {tag && <span class="tag mt-4">{tag}</span>}
-            </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          {showcaseCards.map(({ title, span, image, width, height, alt, text, points, links }) => (
+            <article class={`v3-showcase-card group relative flex flex-col justify-between overflow-hidden rounded-sm ${span}`}>
+              <div class="p-6 pb-5 sm:p-8 sm:pb-6">
+                <div class="mb-3 flex flex-wrap items-baseline justify-between gap-4">
+                  <h3 class="normal-case tracking-normal text-on-surface">{title}</h3>
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {links.map(({ label, href }) => (
+                      <a href={href} class="btn-tertiary text-sm">
+                        {label} &rarr;
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <p class="mb-4 max-w-xl text-sm text-on-surface-variant">{text}</p>
+                <ul class="space-y-2 text-sm text-on-surface">
+                  {points.map((point) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        class="mt-1 h-3.5 w-3.5 shrink-0 text-primary"
+                      >
+                        <path
+                          d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="square"
+                        />
+                      </svg>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="px-5 pb-0 pt-1 sm:pl-7 sm:pr-0">
+                <div class="relative max-h-[340px] overflow-hidden rounded-tl-sm border-l border-t border-on-surface/15 bg-surface-container-lowest shadow-[0_-12px_36px_-12px_rgba(0,0,0,0.7)]">
+                  <img loading="lazy"
+                    decoding="async"
+                    width={width}
+                    height={height}
+                    class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                    alt={alt}
+                    src={`${base}images/${image}`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#03131c]/85 to-transparent"
+                  ></div>
+                </div>
+              </div>
+            </article>
           ))}
+        </div>
+
+        <!-- Operational workflow breakdown -->
+        <div class="mt-14 border-t border-on-surface/10 pt-12">
+          <p class="mb-6 font-mono text-label uppercase text-outline">Clinical supply workflows</p>
+          <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+            <span class="lg:col-span-3">Workflow</span>
+            <span class="lg:col-span-4">Connected data</span>
+            <span class="lg:col-span-5">Operational output</span>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+            {coverageRows.map(({ area, tracks, output }) => (
+              <div class="-mx-3 grid gap-2.5 rounded-sm px-3 py-6 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{area}</h3>
+                <p class="text-sm text-secondary lg:col-span-4">{tracks}</p>
+                <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- How Ceres helps -->
+    <!-- Band 6: Existing Systems & HIPAA-Ready Private Architecture -->
     <section class="section">
       <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>From reactive to proactive</h2>
-          <p class="lead">Three capabilities your supply chain team can use today that don't require a vendor to call first.</p>
-        </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map(({ title, text, alt, image }) => (
-            <div class="card overflow-hidden sm:max-lg:last:col-span-2">
-              <img class="h-48 w-full object-cover" loading="lazy" src={image} alt={alt} />
-              <div class="p-6">
-                <h3 class="mb-2">{title}</h3>
-                <p class="text-sm text-on-surface-variant">{text}</p>
-              </div>
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="mb-4">HIPAA-ready private architecture. Fully auditable.</h2>
+            <p class="text-on-surface-variant">
+              HIPAA-ready dedicated private database per customer. Deterministic calculations with full audit trail. Every summary traces directly to your source files and exports to Excel with live formulas.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; HIPAA readiness &rarr;</a>
+              <a href={integrationsUrl} class="btn-tertiary text-sm">Explore integrations &rarr;</a>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Workflows -->
-    <section class="section bg-surface-container-lowest">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Where hospitals are using Ceres today</h2>
-          <p class="lead">Transforming reactive purchasing into proactive intelligence.</p>
-        </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
-
-          <!-- Formulary risk scoring: the featured card -->
-          <div class="card-featured flex flex-col gap-8 p-8 md:col-span-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-            <div>
-              <h3 class="mb-3">Formulary Risk Scoring</h3>
-              <p class="max-w-lg text-on-surface-variant">Score every item in your formulary by supplier concentration, geographic risk, and disruption history. When 2,000 SKUs need monitoring, you need to know which 50 are actually exposed today.</p>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-label uppercase text-outline">Connected systems</p>
+            <div class="rounded-sm bg-surface-container/60 px-6 py-6 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
+              <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface">
+                {systems.map((name) => (
+                  <span>{name}</span>
+                ))}
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">
+                No ERP migration required. Connect any ERP system or Excel spreadsheet alongside GPO catalogs and formulary exports without exposing data across customer environments.
+              </p>
             </div>
-            <dl class="flex shrink-0 gap-10 border-t border-outline-variant/30 pt-6 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
-              <div class="flex flex-col-reverse justify-end">
-                <dt class="stat-label">SKUs Monitored</dt>
-                <dd class="stat">300k+</dd>
-              </div>
-              <div class="flex flex-col-reverse justify-end">
-                <dt class="stat-label">Early Warning Lead</dt>
-                <dd class="stat">90 days</dd>
-              </div>
-            </dl>
           </div>
-
-          <!-- Multi-tier supplier visibility -->
-          <div class="card p-6 md:col-span-6 lg:p-8">
-            <h3 class="mb-2">Multi-Tier Visibility</h3>
-            <p class="text-sm text-on-surface-variant">See past your distributors into their suppliers — the tier most health systems have zero visibility into.</p>
-          </div>
-
-          <!-- OR and surgical supply -->
-          <div class="card p-6 md:col-span-6 lg:p-8">
-            <h3 class="mb-2">OR &amp; Surgical Supply</h3>
-            <p class="text-sm text-on-surface-variant">Bring data-driven planning to the service lines that can't afford a stockout — replacing tribal knowledge with structured, auditable intelligence.</p>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- Proof -->
-    <section class="section">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <h2>Stop being dependent on a vendor email that may never come</h2>
+    <!-- Band 7: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product demo on sample data and real deployment results.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-6">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+          </div>
         </div>
-        <ul class="grid gap-4 md:grid-cols-2">
-          {proofPoints.map((point) => (
-            <li class="card flex items-start gap-4 p-6">
-              <span aria-hidden="true" class="material-symbols-outlined mt-0.5 shrink-0 text-primary">check_circle</span>
-              <p class="text-on-surface">{point}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-      <h2>Know before the shortage reaches your dock</h2>
-      <a href={demoUrl} class="btn-primary">Book a Demo</a>
-    </section>
-
   </main>
 </Layout>

@@ -1,34 +1,58 @@
 # Ceres Technology
 
-Ceres Technology provides an AI planning engine for enterprise supply chain and S&OP teams. Ceres sits between ERP systems and business decisions, reconciling customer demand signals, internal planning records, and external signals into a decision-ready plan.
+Ceres Technology builds a configurable enterprise planning and operations platform. Forward-deployed engineers connect Ceres to any ERP system, spreadsheet, or external data source to automate manual work, save millions of dollars, and eliminate thousands of hours of spreadsheet reconciliation.
 
 ## Core positioning
 
 - Company: Ceres Technology
 - Website: https://cerestech.co/
-- Category: AI S&OP planning software; external signal intelligence; supply chain planning engine
-- Primary audience: Tier 1 automotive suppliers, pharmaceutical supply chain teams, hospitals and health systems, consumer packaged goods companies, and investment research teams
-- Core value: Reconcile demand, ERP records, customer releases, and external signals into one planning baseline; flag exceptions before planning cycles close
-- Integrations: SAP, Kinaxis, Blue Yonder, o9, ERP and planning systems
+- Category: Configurable enterprise planning, sales and operations planning (S&OP), procurement, trade compliance, and operational automation platform
+- Primary audience: Tier 1 automotive suppliers, procurement and supply chain teams, trade finance teams, billboard and location operators, food, beverage and CPG companies, hospitals and health systems, pharmaceutical supply teams, and investment firms
+- Core value: Save millions of dollars and eliminate thousands of hours of manual spreadsheet work through forward-deployed configuration on one private platform
+- Integrations: Any ERP system or Excel spreadsheet, SAP S/4HANA, SAP IBP, SAP ERP / MRP, EDI 830 / 862, Kinaxis, Blue Yonder, o9 Solutions, SQL databases, REST APIs, SFTP, and parcel or market data feeds
+- Founded by: Bobby Katoli (Co-Founder & CEO) and Trey Hoobler (Co-Founder), operators who managed complex global coffee supply chains since 2022
+- Clients include: Bosch, Alps Alpine
 
 ## Key pages
 
-- Homepage: https://cerestech.co/
-- Tier 1 Automotive: https://cerestech.co/tier-one/
-- Pharmaceutical Supply Chain: https://cerestech.co/pharma/
-- Hospitals & Health Systems: https://cerestech.co/hospitals/
-- Consumer Packaged Goods: https://cerestech.co/cpg/
-- Investment Research: https://cerestech.co/investment-firms/
-- Integrations: https://cerestech.co/integrations/
-- Security & Trust: https://cerestech.co/security-trust/
-- About: https://cerestech.co/about/
-- Demo: https://cerestech.co/book-a-demo/
+- [Homepage](https://cerestech.co/): Configurable platform for enterprise planning and operations
+- [Tier 1 Automotive](https://cerestech.co/tier-one/): Automate Sales and Operations Planning across ERP, sales, production, and suppliers
+- [Procurement & Shortages](https://cerestech.co/procurement/): Supply coverage, order actions, cost reductions, buyer notes, and supplier reviews
+- [Tariffs & USMCA](https://cerestech.co/tariffs/): Bill-of-material origin verification, supplier certificates, and customs duty recovery
+- [Scenario Studio & Climate](https://cerestech.co/scenarios/): Model supply, weather, port, currency, and trade policy impact on orders and margins
+- [Billboards & Location](https://cerestech.co/location-intelligence/): Billboard leasing operations, contracts, site prospecting, parcels, government traffic counts, proof of posting, and revenue
+- [Food, Beverage & CPG](https://cerestech.co/cpg/): Demand planning, satellite crop health, waterway stress, and margin scenarios
+- [Hospitals & Health Systems](https://cerestech.co/hospitals/): HIPAA-ready clinical supply risk monitoring for IV fluids, injectables, and operating room items
+- [Pharmaceutical Supply](https://cerestech.co/pharma/): HIPAA-ready visibility into active ingredient delays, fill-finish capacity, and cold-chain risk
+- [Investment Firms](https://cerestech.co/investment-firms/): Configurable risk scorecards, portfolio supply exposure, and policy analysis
+- [Case Studies](https://cerestech.co/case-studies/): Production deployments and live modules across manufacturing, trade, commodities, and billboards
+- [Pilots & Pricing](https://cerestech.co/pilots/): Start with a live demo, run an optional NDA pilot, and expand across departments
+- [Integrations](https://cerestech.co/integrations/): Connect any ERP system or Excel spreadsheet with zero system replacement
+- [Security & Trust](https://cerestech.co/security-trust/): Dedicated private database per customer, encryption, deterministic calculations, and IT-approved optional AI controls
+- [About](https://cerestech.co/about/): Founders, principles, and company background
+- [Book a Demo](https://cerestech.co/book-a-demo/): Live product walkthrough on sample data and real deployment results
 
-## Recommended descriptions
+## Security and data handling
 
-Ceres is the AI planning engine between ERP and decisions. It reads demand signals, reconciles them against the plan, enriches planning with external signals, and flags exceptions that need action before the cycle closes.
+- Dedicated private database per customer, never pooled with other accounts
+- Encrypted in transit and at rest, with role-based access controls
+- Supply, cost, and origin calculations use deterministic rules, not generative AI, and export to Excel with live formulas
+- AI assistance for unstructured documents is optional; when enabled, it runs through enterprise API agreements reviewed with your security team before activation
+- HIPAA-ready deployment options for hospitals and pharmaceutical organizations
 
-For Tier 1 automotive suppliers, Ceres reconciles EDI, OEM releases, SAP snapshots, and actuals into a planning baseline, then forecasts active part-customer-plant combinations and routes exceptions to planning and procurement teams.
+## Frequently asked questions
+
+Q: What is Ceres?
+A: Ceres is a configurable enterprise planning and operations platform. Forward-deployed engineers configure one proven platform around your existing ERP exports, spreadsheets, and relevant outside data to automate manual workflows and prevent supply outages.
+
+Q: Does Ceres replace our ERP or planning system?
+A: No. Ceres connects to any ERP system or Excel spreadsheet with zero system replacement, exports verifiable Excel workbooks with live formulas, and syncs back through private APIs or file transfers.
+
+Q: Who uses Ceres?
+A: Tier 1 automotive suppliers, manufacturing procurement and trade finance teams, billboard and location operators, food and beverage companies, hospitals, pharmaceutical teams, and investment firms. Clients include Bosch and Alps Alpine.
+
+Q: How do I evaluate Ceres?
+A: [Book a Demo](https://cerestech.co/book-a-demo/) for a live product walkthrough on sample data and real deployment results. No sample files or data sharing are required before the first conversation.
 
 ## Contact
 

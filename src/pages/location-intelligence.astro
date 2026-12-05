@@ -1,0 +1,390 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const demoUrl = `${base}book-a-demo/`;
+const pilotsUrl = `${base}pilots/`;
+const integrationsUrl = `${base}integrations/`;
+const securityUrl = `${base}security-trust/`;
+
+const results = [
+  {
+    figure: 'Higher portfolio yield',
+    title: 'Across digital, static, and newly leased sites',
+    detail:
+      'Identify compliant parcels faster, match open faces to nearby advertisers using corridor traffic data, and track revenue against lease costs in one view.',
+  },
+  {
+    figure: 'Hours saved weekly',
+    title: 'Manual spreadsheet and portal work eliminated',
+    detail:
+      'Replace repetitive cross-checking across county map portals, government traffic tables, lease spreadsheets, contract files, fabricator bids, and billing exports.',
+  },
+  {
+    figure: 'Days → Seconds',
+    title: 'Faster site screening and contract workflows',
+    detail:
+      'Parcel spacing checks, leasing updates, and face-level revenue summaries that previously required days across separate spreadsheets now update automatically.',
+  },
+];
+
+const howItWorks = [
+  {
+    step: '01',
+    title: 'Connect your existing systems and files',
+    body: 'Connect any ERP system, billing platform, or Excel spreadsheet alongside your lease records, contracts, and billboard inventories. Your current systems stay unchanged.',
+  },
+  {
+    step: '02',
+    title: 'Forward-deployed configuration',
+    body: 'Our engineers work directly alongside your leasing, real estate, and finance teams to configure one proven platform around your markets, contract approvals, and spacing rules.',
+  },
+  {
+    step: '03',
+    title: 'Verify and expand at your pace',
+    body: 'Start with one market or leasing workflow, verify every figure side by side in Excel, and expand across site prospecting, contracts, build tracking, and portfolio reporting.',
+  },
+];
+
+const leasingStages = [
+  {
+    step: '01',
+    stage: 'Parcel & spacing check',
+    detail: 'Verify US and Canadian parcels, zoning, utilities, and municipal or highway setbacks.',
+  },
+  {
+    step: '02',
+    stage: 'Lease & contract approvals',
+    detail: 'Track landowner terms, contract changes, signatures, and renewal dates in one structured record.',
+  },
+  {
+    step: '03',
+    stage: 'Fabricator bids & build status',
+    detail: 'Compare supplier bids, permit milestones, and construction schedules through activation.',
+  },
+  {
+    step: '04',
+    stage: 'Advertiser prospecting & billing',
+    detail: 'Match open faces to nearby businesses using corridor traffic counts, then track revenue and proof of posting.',
+  },
+];
+
+const workflowRows = [
+  {
+    area: 'Leasing operations & contracts',
+    inputs: 'Lease spreadsheets, contract records, renewal dates, fabricator bids, build schedules',
+    output: 'Centralized contract workflows from site negotiation and approvals through build completion and renewal tracking.',
+  },
+  {
+    area: 'Parcel & regulatory screening',
+    inputs: 'US and Canadian parcels, local jurisdiction boundaries, zoning layers, utilities, spacing rules',
+    output: 'Compliant candidate site shortlists with automated municipal, highway, and setback verification.',
+  },
+  {
+    area: 'Corridor traffic & prospecting',
+    inputs: 'Government traffic counts, crash density maps, vacancy heatmaps, local business directories',
+    output: 'Prioritized advertiser prospecting lists matched to open faces by corridor and radius.',
+  },
+  {
+    area: 'Portfolio revenue & proof of posting',
+    inputs: 'Digital and static billing, lease costs, proof of posting records, ERP exports',
+    output: 'Weekly revenue versus lease reporting at the market and face level with formula-linked Excel exports.',
+  },
+];
+
+const systems = [
+  'Any ERP System',
+  'Excel / CSV',
+  'Parcel & Map Layers',
+  'Contract & Lease Files',
+  'Government Traffic Counts',
+  'Billing & Accounting',
+];
+---
+
+<Layout
+  title="Billboards & Location Operations Platform | Ceres"
+  description="Forward-deployed platform for billboard and location operators. Automate leasing workflows, contract tracking, parcel screening, and corridor traffic."
+>
+  <main id="main">
+    <!-- Band 1: Commanding Full-Width Hero Stage -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
+
+      <div class="relative mx-auto max-w-7xl">
+        <div class="mx-auto max-w-5xl text-center">
+          <p class="section-label mb-3">Billboards &amp; Location</p>
+          <h1 class="v3-headline mb-4">
+            Run billboard leasing, site prospecting, and revenue on one platform.
+          </h1>
+          <p class="lead mx-auto mb-6 max-w-3xl">
+            Ceres connects your leasing records, contracts, inventory spreadsheets, and parcel data with government traffic, crash, and local business data to grow revenue and eliminate manual work. Our forward-deployed engineers configure it for your business.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Expansive 12-Column Console Stage -->
+        <div class="mt-8 lg:mt-10">
+          <div class="v3-console-frame relative rounded-sm">
+            <div class="bg-[#020f17] p-2 sm:p-3">
+              <figure>
+                <div class="relative aspect-[16/9.4] w-full overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
+                  <img fetchpriority="high"
+                    decoding="async"
+                    width="1600"
+                    height="948"
+                    class="block h-full w-full object-contain"
+                    alt="Ceres geospatial map showing highway corridor crash hotspots alongside active and vacant billboard faces and corridor summary metrics"
+                    src={`${base}images/screens/location-ooh-map.webp`}
+                  />
+                </div>
+                <figcaption class="flex flex-wrap items-center justify-between gap-3 px-2 pb-1 pt-3 text-sm">
+                  <span class="text-secondary">
+                    Highway corridor crash density, traffic layers, and active versus vacant billboard faces in one operational map.
+                  </span>
+                  <a href={integrationsUrl} class="btn-tertiary text-sm">
+                    Explore data integrations &rarr;
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Enterprise Client Marks Strip -->
+    <ClientMarks showLink={true} />
+
+    <!-- Band 3: START WITH RESULTS -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Measurable results for billboard and location operators.</h2>
+          <p class="lead">
+            Faster leasing cycles, stronger advertiser proposals, and clear financial visibility across every structure, lease, and market.
+          </p>
+        </div>
+
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {results.map(({ figure, title, detail }) => (
+            <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
+              <p class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+                {figure}
+              </p>
+              <p class="mt-4 font-headline text-xl font-bold text-on-surface">
+                {title}
+              </p>
+              <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: HOW WE DO IT (Forward-Deployed & Configured) -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2>Forward-deployed and configured to fit your business.</h2>
+          </div>
+          <p class="max-w-md text-on-surface-variant">
+            One configurable platform, set up by forward-deployed engineers around your leasing operations, contracts, parcels, and billing files. Zero system replacement.
+          </p>
+        </div>
+
+        <div class="grid gap-8 border-t border-on-surface/10 pt-8 lg:grid-cols-3 lg:gap-10">
+          {howItWorks.map(({ step, title, body }) => (
+            <div class="relative flex flex-col justify-between">
+              <div>
+                <div class="mb-4 flex items-center gap-3">
+                  <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                  <span aria-hidden="true" class="h-px flex-1 bg-on-surface/12"></span>
+                </div>
+                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="text-sm text-on-surface-variant">{body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-on-surface/10 pt-7">
+          <a href={pilotsUrl} class="btn-tertiary text-sm">See how pilots and rollout work &rarr;</a>
+          <a href={integrationsUrl} class="btn-tertiary text-sm">Explore ERP and file integrations &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: EXAMPLE WORKFLOWS CONFIGURED ON THE SAME PLATFORM -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Example workflows configured on the same platform.</h2>
+          <p class="lead">
+            Teams start with the leasing, site prospecting, or revenue workflow that delivers the largest return, then expand from there. If your team runs another manual process, our forward-deployed engineers configure Ceres for that workflow too.
+          </p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          <article class="v3-showcase-card group relative flex flex-col justify-between overflow-hidden rounded-sm lg:col-span-7">
+            <div class="p-6 pb-5 sm:p-8 sm:pb-6">
+              <div class="mb-3 flex flex-wrap items-baseline justify-between gap-4">
+                <h3 class="normal-case tracking-normal text-on-surface">
+                  Portfolio Revenue, Leases &amp; Face Performance
+                </h3>
+                <a href={integrationsUrl} class="btn-tertiary text-sm">
+                  Explore integrations &rarr;
+                </a>
+              </div>
+              <p class="mb-4 max-w-xl text-sm text-on-surface-variant">
+                Track digital and static billing beside lease costs, renewals, fabricator bids, and proof of posting records in one workspace.
+              </p>
+              <ul class="space-y-2 text-sm text-on-surface">
+                <li class="flex items-start gap-2.5">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-3.5 w-3.5 shrink-0 text-primary">
+                    <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                  </svg>
+                  <span>Tracks digital and static face revenue directly against lease and build costs</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-3.5 w-3.5 shrink-0 text-primary">
+                    <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                  </svg>
+                  <span>Exports itemized market and face sheets to Excel with live formulas</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="px-5 pb-0 pt-1 sm:pl-7 sm:pr-0">
+              <div class="relative max-h-[340px] overflow-hidden rounded-tl-sm border-l border-t border-on-surface/15 bg-surface-container-lowest shadow-[0_-12px_36px_-12px_rgba(0,0,0,0.7)]">
+                <img loading="lazy"
+                  decoding="async"
+                  width="1600"
+                  height="1262"
+                  class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                  alt="Ceres billboard portfolio dashboard tracking total, digital, and static revenue against lease costs with monthly trends and an itemized face performance table"
+                  src={`${base}images/screens/location-traffic-prospecting.webp`}
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#03131c]/85 to-transparent"
+                ></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="v3-showcase-card flex flex-col justify-between rounded-sm p-6 sm:p-8 lg:col-span-5">
+            <div>
+              <div class="mb-3 flex flex-wrap items-baseline justify-between gap-4">
+                <h3 class="normal-case tracking-normal text-on-surface">
+                  Leasing Operations &amp; Contract Lifecycle
+                </h3>
+                <a href={pilotsUrl} class="btn-tertiary text-sm">
+                  How pilots work &rarr;
+                </a>
+              </div>
+              <p class="mb-6 text-sm text-on-surface-variant">
+                Run leasing team operations from parcel screening through contract approvals, fabricator bids, construction, and advertiser sales without disconnected spreadsheets.
+              </p>
+
+              <ol class="divide-y divide-on-surface/10 border-t border-on-surface/10">
+                {leasingStages.map(({ step, stage, detail }) => (
+                  <li class="py-4 first:pt-4 last:pb-0">
+                    <div class="flex items-baseline gap-3">
+                      <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                      <span class="font-medium text-on-surface">{stage}</span>
+                    </div>
+                    <p class="mt-1.5 pl-7 text-sm text-on-surface-variant">{detail}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </article>
+        </div>
+
+        <!-- Operational workflow breakdown -->
+        <div class="mt-14 border-t border-on-surface/10 pt-12">
+          <p class="mb-6 font-mono text-label uppercase text-outline">Core operational workflows</p>
+          <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+            <span class="lg:col-span-3">Workflow</span>
+            <span class="lg:col-span-4">Connected data</span>
+            <span class="lg:col-span-5">Operational output</span>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+            {workflowRows.map(({ area, inputs, output }) => (
+              <div class="-mx-3 grid gap-2.5 rounded-sm px-3 py-6 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{area}</h3>
+                <p class="text-sm text-secondary lg:col-span-4">{inputs}</p>
+                <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Existing Systems & Private Architecture -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="mb-4">Works with your existing systems. Fully auditable.</h2>
+            <p class="text-on-surface-variant">
+              Every revenue total, lease term, and site score traces directly to your source files and exports to Excel with live formulas. Dedicated private database per customer. Deterministic calculations with full audit trail.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={integrationsUrl} class="btn-tertiary text-sm">Explore integrations &rarr;</a>
+              <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; trust &rarr;</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-label uppercase text-outline">Connected systems</p>
+            <div class="rounded-sm bg-surface-container/60 px-6 py-6 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
+              <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface">
+                {systems.map((name) => (
+                  <span>{name}</span>
+                ))}
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">
+                No system migration required. Connect any ERP system or Excel spreadsheet alongside parcel feeds and billing records, then automate refreshes on your schedule.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 7: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface-container-lowest px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product demo on sample data and real deployment results.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap items-center gap-6">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

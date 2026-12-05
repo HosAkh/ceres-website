@@ -1,0 +1,356 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const demoUrl = `${base}book-a-demo/`;
+const pilotsUrl = `${base}pilots/`;
+const integrationsUrl = `${base}integrations/`;
+const securityUrl = `${base}security-trust/`;
+
+const results = [
+  {
+    figure: 'Millions saved',
+    title: 'Across trade, supply, and planning',
+    detail:
+      'Ceres customers have recovered customs duties, prevented production stops, and reduced excess inventory on the same platform.',
+  },
+  {
+    figure: 'Every entry traced',
+    title: 'From booking to refund',
+    detail:
+      'Each duty dollar links to its customs entry, filing program, and customer allocation, with the source row one click away.',
+  },
+  {
+    figure: 'Zero double counting',
+    title: 'When filings overlap',
+    detail:
+      'When one entry appears in both a correction and a protest, Ceres separates released cash from cash still held pending a decision.',
+  },
+];
+
+const howItWorks = [
+  {
+    step: '01',
+    title: 'Connect any ERP system or Excel spreadsheet',
+    body: 'We read your bills of materials, supplier certificates, customs broker files, and finance workbooks. Your ERP stays unchanged.',
+  },
+  {
+    step: '02',
+    title: 'Forward-deployed configuration',
+    body: 'Our engineers work with your trade and finance teams to configure tariff codes, origin rules, customer contracts, and approval steps.',
+  },
+  {
+    step: '03',
+    title: 'Verify and expand at your pace',
+    body: 'Start with one product family or refund program, check every total side by side in Excel, then expand across plants and customers.',
+  },
+];
+
+const contrasts = [
+  {
+    before: 'Origin checks are slow in spreadsheets',
+    after:
+      'Upload an SAP bill of materials to see where part costs come from, apply the exact tariff code rules, and flag parts that do not qualify before shipping.',
+  },
+  {
+    before: 'Overlapping filings distort totals',
+    after:
+      'When one entry appears in both a Post Summary Correction (PSC) and a protest, Ceres separates released cash from cash still held pending a decision, without counting it twice.',
+  },
+  {
+    before: 'Customer allocations are hard to explain',
+    after:
+      'Link duty entries to customer contracts and agreed rates, then export Excel workbooks with live formulas for finance.',
+  },
+];
+
+const recoveryStates = [
+  {
+    state: 'Booked, not claimed',
+    mechanism: 'Pending filing',
+    detail: 'ERP and broker duty entries waiting for a claim.',
+  },
+  {
+    state: 'Claimed, awaiting refund',
+    mechanism: 'PSC / Protest / CAPE',
+    detail: 'Claims tracked by entry, program, and channel.',
+  },
+  {
+    state: 'Recovered: held pending',
+    mechanism: 'Open overlap',
+    detail: 'Refunded cash held while protests or rule changes are resolved.',
+  },
+  {
+    state: 'Recovered: allocated',
+    mechanism: 'Finalized',
+    detail: 'Verified refunds matched to customers, each linked to its source row.',
+  },
+];
+
+const specRows = [
+  {
+    area: 'Tariff codes and origin rules',
+    tracks: 'HTS codes, tariff shift rules, regional value content, bill of materials cost shares',
+    output: 'Part qualification results with saved rule history',
+  },
+  {
+    area: 'Supplier certificates',
+    tracks: 'Annual USMCA requests, supplier replies, expiry dates',
+    output: 'Supplier list that flags missing certificates and renewals',
+  },
+  {
+    area: 'Customs and refund filings',
+    tracks: 'PSC, protest, CAPE, and unclaimed duty entries',
+    output: 'Reconciled totals by customer, tariff, program, and month',
+  },
+  {
+    area: 'Finance rules and audit',
+    tracks: 'Current workbook rules compared with proposed rules, interest, agreed rates',
+    output: 'Side-by-side rule checks and Excel exports with live formulas',
+  },
+];
+---
+
+<Layout
+  title="Tariffs, USMCA Origin and Duty Recovery | Ceres"
+  description="Qualify USMCA origin from bills of materials, track supplier certificates, and reconcile customs duty refunds by customer on one configurable platform."
+>
+  <main id="main">
+    <!-- Band 1: Hero Stage -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-10 lg:px-12 lg:pb-20 lg:pt-14">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
+
+      <div class="relative mx-auto max-w-7xl">
+        <div class="mx-auto max-w-5xl text-center">
+          <h1 class="v3-headline mb-5">Automate tariff compliance and duty recovery.</h1>
+          <p class="lead mx-auto mb-7 max-w-3xl">
+            Ceres is a configurable platform that reads your bills of materials, supplier certificates, and customs filings to verify USMCA origin and reconcile duty refunds. Our forward-deployed engineers configure it for your trade and finance teams.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+          </div>
+        </div>
+
+        <div class="mt-9 lg:mt-11">
+          <figure class="v3-console-frame relative rounded-sm">
+            <div class="border-b border-on-surface/10 bg-[#04131b]/95 px-4 py-3">
+              <span class="font-mono text-label uppercase text-secondary">Duty refund reconciliation</span>
+            </div>
+            <div class="bg-[#020f17] p-2 sm:p-3">
+              <img fetchpriority="high"
+                decoding="async"
+                src={`${base}images/screens/tariff-refunds.webp`}
+                alt="Ceres duty refund dashboard showing recovered, allocated, held pending, claimed and awaiting refund, booked but not claimed, and customer positions"
+                width="1600"
+                height="1063"
+                class="block h-auto w-full rounded-[2px] ring-1 ring-on-surface/10"
+              />
+              <figcaption class="px-2 pb-1 pt-3 text-sm text-secondary">
+                Recovered cash, pending balances, and customer allocations for every filing.
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Clients -->
+    <ClientMarks showLink={true} />
+
+    <!-- Band 3: Results -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Clear results for trade and finance teams.</h2>
+          <p class="lead">
+            Recovered duties, complete audit records, and refund totals that finance can approve.
+          </p>
+        </div>
+
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {results.map(({ figure, title, detail }) => (
+            <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
+              <p class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+                {figure}
+              </p>
+              <p class="mt-4 font-headline text-xl font-bold text-on-surface">{title}</p>
+              <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Forward-deployed and configured -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2>Forward-deployed and configured to fit your business.</h2>
+          </div>
+          <p class="max-w-md text-on-surface-variant">
+            One proven platform, configured by our engineers around your tariff codes, suppliers, brokers, and customer contracts. No ERP replacement.
+          </p>
+        </div>
+
+        <div class="grid gap-8 border-t border-on-surface/10 pt-8 lg:grid-cols-3 lg:gap-10">
+          {howItWorks.map(({ step, title, body }) => (
+            <div>
+              <div class="mb-4 flex items-center gap-3">
+                <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                <span aria-hidden="true" class="h-px flex-1 bg-on-surface/12"></span>
+              </div>
+              <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+              <p class="text-sm text-on-surface-variant">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Where money is lost -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2>Duty money is lost between ERP, broker files, and finance.</h2>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {contrasts.map(({ before, after }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{before}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{after}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Example workflows -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Example trade workflows configured on one platform.</h2>
+          <p class="lead">
+            Teams start with the program that recovers the most money, then expand. If your team has another manual process, our forward-deployed engineers configure Ceres for that workflow too.
+          </p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          <article class="v3-showcase-card group relative flex flex-col justify-between overflow-hidden rounded-sm lg:col-span-7">
+            <div class="p-6 pb-5 sm:p-8 sm:pb-6">
+              <h3 class="mb-3 normal-case tracking-normal text-on-surface">USMCA origin and supplier certificates</h3>
+              <p class="mb-4 max-w-xl text-sm text-on-surface-variant">
+                Run repeatable origin checks for each tariff code by combining SAP bills of materials, tariff shift and regional value content rules, and annual supplier certificates.
+              </p>
+              <ul class="space-y-2 text-sm text-on-surface">
+                {[
+                  'Calculates regional cost share directly from SAP bills of materials',
+                  'Tracks yearly certificate requests, replies, and renewals',
+                ].map((point) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-3.5 w-3.5 shrink-0 text-primary">
+                      <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                    </svg>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="px-5 pb-0 pt-1 sm:pl-7 sm:pr-0">
+              <div class="relative max-h-[340px] overflow-hidden rounded-tl-sm border-l border-t border-on-surface/15 bg-surface-container-lowest shadow-[0_-12px_36px_-12px_rgba(0,0,0,0.7)]">
+                <img loading="lazy"
+                  decoding="async"
+                  width="1600"
+                  height="1034"
+                  class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                  alt="Ceres USMCA origin table with an expanded tariff shift rule and 78.4% net cost regional value content check for an engine control unit"
+                  src={`${base}images/screens/usmca-origin.webp`}
+                />
+                <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#03131c]/85 to-transparent"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="v3-showcase-card relative flex flex-col overflow-hidden rounded-sm lg:col-span-5">
+            <div class="p-6 pb-5 sm:p-8 sm:pb-6">
+              <h3 class="mb-3 normal-case tracking-normal text-on-surface">Refund and protest reconciliation</h3>
+              <p class="max-w-xl text-sm text-on-surface-variant">
+                Follow every duty dollar from booking to recovery by customer, tariff type, or month, and compare current workbook rules with proposed rules. Includes claims filed through the Consolidated Administration and Processing of Entries (CAPE) portal.
+              </p>
+            </div>
+            <div class="mx-5 mb-6 overflow-hidden rounded-sm bg-surface-container-lowest/80 ring-1 ring-on-surface/10 sm:mx-7 sm:mb-8">
+              <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 px-5 py-3">
+                <span class="font-mono text-label uppercase text-outline">Cash states</span>
+                <span class="font-mono text-label uppercase text-primary">Workbook vs. proposed</span>
+              </div>
+              <div class="divide-y divide-on-surface/10 px-5">
+                {recoveryStates.map(({ state, mechanism, detail }) => (
+                  <div class="py-3.5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <span class="font-medium text-on-surface">{state}</span>
+                      <span class="text-xs text-secondary">{mechanism}</span>
+                    </div>
+                    <p class="mt-1 text-sm text-on-surface-variant">{detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 7: Coverage table -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Configured for trade compliance, customs brokers, and finance.</h2>
+        </div>
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Area</span>
+          <span class="lg:col-span-4">Tracks</span>
+          <span class="lg:col-span-5">Output</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-t border-on-surface/10 lg:border-t-0">
+          {specRows.map(({ area, tracks, output }) => (
+            <div class="grid gap-2.5 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{area}</h3>
+              <p class="text-sm text-secondary lg:col-span-4">{tracks}</p>
+              <p class="text-sm text-on-surface-variant lg:col-span-5">{output}</p>
+            </div>
+          ))}
+        </div>
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <a href={integrationsUrl} class="btn-tertiary text-sm">Explore integrations &rarr;</a>
+          <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; trust &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 8: Closing CTA -->
+    <section class="px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">Start with a live product demo on sample data and real deployment results.</p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

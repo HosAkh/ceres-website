@@ -1,0 +1,456 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const demoUrl = `${base}book-a-demo/`;
+const pilotsUrl = `${base}pilots/`;
+
+const proofPrinciples = [
+  {
+    label: 'Measured value',
+    detail:
+      'Focused on direct cost reduction, customs duty recovery, outage prevention, and eliminating manual spreadsheet work.',
+  },
+  {
+    label: 'Live-formula Excel',
+    detail:
+      'Export live-formula Excel workbooks so buyers, planners, trade leads, and finance verify every total cell by cell.',
+  },
+  {
+    label: 'Side-by-side proof',
+    detail:
+      'Side-by-side tests run under NDA after the first call, comparing Ceres directly beside your ERP dates, spreadsheets, or territory maps.',
+  },
+  {
+    label: 'Source-linked outputs',
+    detail:
+      'Every shortage flag, order recommendation, origin verdict, and site check traces directly to its source rows or parcels.',
+  },
+];
+
+const results = [
+  {
+    figure: 'Millions saved',
+    title: 'Direct cost reduction and duty recovery',
+    detail:
+      'Prevented production outages, avoided $30K+ emergency air freight shipments, reduced excess inventory, and recovered customs duties.',
+  },
+  {
+    figure: 'Thousands of hours',
+    title: 'Manual spreadsheet work eliminated',
+    detail:
+      'Replaced repetitive weekly matching across ERP exports, customer EDI schedules, supplier reports, and leasing records.',
+  },
+  {
+    figure: '2 days → Seconds',
+    title: 'Faster operational review cycles',
+    detail:
+      'Reconciliations and supplier review packages that previously required two full days per analyst now run automatically with Excel formulas.',
+  },
+];
+
+const deployments = [
+  {
+    sector: 'Global Tier 1 Automotive Supplier',
+    statusLabel: 'In Production',
+    statusTier: 'production',
+    title: 'Semiconductor and component shortage prevention',
+    href: `${base}procurement/`,
+    linkLabel: 'Explore Procurement',
+    image: 'procurement/part-detail.webp',
+    width: 1600,
+    height: 942,
+    alt: 'Ceres component shortage view showing weekly demand, incoming supply, production balance curve, and recommended purchase order action',
+    caption: 'Weekly demand, incoming supply, and balance curve paired with the recommended purchase order action.',
+    problem:
+      'Buyers spent days combining SAP snapshots, customer EDI schedules, and supplier backlogs across separate spreadsheets. Received shipments were counted twice as incoming stock, and static alerts gave no clear action.',
+    connected:
+      'SAP MRP demand, finished-goods inventory, goods receipts, customer EDI schedules, and distributor and manufacturer backlogs.',
+    changed:
+      'One weekly shortage view nets finished goods first, separates open, in-transit, overdue, and received orders, and tells buyers when to move a purchase order earlier, place a new order, or confirm a delivery date.',
+    proof: [
+      'Displays calculated shortage weeks directly beside ERP dates',
+      'Exports live-formula Excel workbooks buyers audit cell by cell',
+      'Preserves versioned strategy cards, priorities, and buyer notes across uploads',
+    ],
+  },
+  {
+    sector: 'Multi-Plant Electronics Procurement Team',
+    statusLabel: 'In Production',
+    statusTier: 'production',
+    title: 'Supplier spend, cost reductions, and review preparation',
+    href: `${base}procurement/`,
+    linkLabel: 'Explore Procurement',
+    image: 'procurement/supplier-brief.webp',
+    width: 1600,
+    height: 1000,
+    alt: 'Ceres supplier brief showing verified spend, cost reduction totals, currency variance against budget, and linked manufacturers',
+    caption: 'Printable supplier brief with verified spend, cost reduction totals, and linked manufacturers.',
+    problem:
+      'Quarterly supplier review preparation took days of manually assembling ERP reports, cost reduction sheets, exchange rate tables, and distributor maps. Summary tabs frequently disagreed with raw transaction rows.',
+    connected:
+      'ERP purchasing history, budget exchange rates, cost reduction spreadsheets, distributor-to-manufacturer maps, commodity feeds, and buyer notes.',
+    changed:
+      'Each supplier receives one printable brief with verified spend, budget variance, cost reduction totals, 12-month exchange rate comparison against budget, and linked manufacturers.',
+    proof: [
+      'Reconciles raw transaction rows against Excel summaries to flag discrepancies',
+      'Links distributors back to underlying manufacturers, plants, and materials',
+      'Pairs daily commodity alerts with shared negotiation notes',
+    ],
+  },
+  {
+    sector: 'Trade & Customs Finance Team',
+    statusLabel: 'In Production',
+    statusTier: 'production',
+    title: 'USMCA origin qualification and customs duty recovery',
+    href: `${base}tariffs/`,
+    linkLabel: 'Explore Tariffs & USMCA',
+    image: 'screens/usmca-origin.webp',
+    width: 1600,
+    height: 1034,
+    alt: 'Ceres USMCA origin table verifying SAP bills of materials against regional value content rules and supplier certificates',
+    caption: 'Deterministic bill-of-material origin verification with supplier certificate tracking and duty recovery audit.',
+    problem:
+      'Origin verification was delayed across SAP bills of materials and supplier PDF certificates. On duty refunds, overlapping filings across Post Summary Corrections (PSCs) and protests distorted recovery totals and slowed financial allocations.',
+    connected:
+      'SAP bills of materials, deterministic Harmonized Tariff Schedule (HTS) tariff-shift and regional value content rules, supplier USMCA certificates, customs entry records, and refund filing workbooks.',
+    changed:
+      'Deterministic origin rules qualify every bill of materials automatically, while four-state refund tracking separates booked unclaimed, claimed, recovered pending allocation, and recovered allocated amounts without duplication.',
+    proof: [
+      'Logs every part origin verdict with bill-of-material shares and HTS rule',
+      'Traces every recovered dollar to its exact customs entry number and filing channel',
+      'Exports live-formula finance reconciliation workbooks for audit approval',
+    ],
+  },
+  {
+    sector: 'North American Billboards & Location Network',
+    statusLabel: 'In Production',
+    statusTier: 'production',
+    title: 'Billboards, location intelligence, and leasing operations',
+    href: `${base}location-intelligence/`,
+    linkLabel: 'Explore Billboards & Location',
+    image: 'screens/location-ooh-map.webp',
+    width: 1600,
+    height: 948,
+    alt: 'Ceres Billboards and Location territory map combining parcel boundaries, billboard faces, corridor traffic, vacancy heatmaps, and leasing status',
+    caption: 'Interactive territory map unifying parcels, billboard spacing, corridor traffic, and leasing operations.',
+    problem:
+      'Leasing, real estate, sales, and operations teams split billboard inventory, property parcels, contract renewals, government traffic counts, and proof of posting across separate GIS tools and spreadsheets. Checking spacing or corridor vacancy took days.',
+    connected:
+      'County parcels, billboard GIS layers, leasing contracts and renewal dates, vacancy heatmaps, highway traffic and collision feeds, local business registries, and proof-of-posting logs.',
+    changed:
+      'One territory workspace combines parcel boundaries, spacing rules, traffic exposure, open face prospecting, and end-to-end leasing contract workflows and proof-of-posting tracking.',
+    proof: [
+      'Verifies spacing and zoning rules directly against live parcel and billboard geometry',
+      'Connects site prospecting, leasing operations, contract workflows, and proof of posting',
+      'Traces corridor traffic counts, collisions, and vacancy metrics to dated source feeds',
+    ],
+  },
+  {
+    sector: 'Global Food, Beverage & Commodity Sourcing Team',
+    statusLabel: 'Live Module',
+    statusTier: 'module',
+    title: 'Multi-region commodity and climate scenario modeling',
+    href: `${base}scenarios/`,
+    linkLabel: 'Explore Scenario Studio',
+    image: 'screens/climate-drivers.webp',
+    width: 1600,
+    height: 802,
+    alt: 'Ceres commodity and climate driver breakdown comparing regional weather, yield, cultivated area, and supply scenarios through 2030',
+    caption: 'Regional driver attribution linking crop stages, weather anomalies, and supply scenarios through 2030.',
+    problem:
+      'High-level weather and crop summaries could not show how compounding events, such as spring frost followed by drought, affected contracted supply across multiple sourcing regions.',
+    connected:
+      'Regional sourcing footprints, purchase orders, inventory buffers, stage-specific weather and waterway monitors, agricultural agency releases, and crop reports.',
+    changed:
+      'Scenario views separate cultivated area, yield, and weather drivers by crop stage, comparing observed conditions, historical disruption replays, seasonal outlooks, and pathways through 2030.',
+    proof: [
+      'Attributes every projected supply and price change to its specific region and driver',
+      'Tags public monitors, crop reports, and internal team assumptions by source',
+      'Links scenario outputs directly to open purchase orders and inventory buffers',
+    ],
+  },
+];
+
+const benchmarks = [
+  {
+    workflow: 'Shortage & order control',
+    baseline: 'ERP shortage dates, buyer spreadsheets, prior backlog reconciliations',
+    verification:
+      'Compare calculated shortage weeks beside ERP dates, confirm zero double-counted receipts, and audit exported Excel formulas.',
+  },
+  {
+    workflow: 'Supplier spend & cost reductions',
+    baseline: 'Raw ERP purchasing extracts, cost reduction tabs, budget exchange rate tables',
+    verification:
+      'Inspect row-to-summary discrepancies, confirm distributor-to-manufacturer links, and verify currency variance against budget.',
+  },
+  {
+    workflow: 'USMCA origin & duty recovery',
+    baseline: 'SAP bill-of-material cost sheets, broker refund workbooks, finance files',
+    verification:
+      'Review deterministic HTS and regional value content verdicts per part, confirm zero duplicate claims, and compare allocation rules.',
+  },
+  {
+    workflow: 'Billboards & location leasing',
+    baseline: 'Parcel maps, lease records, government traffic counts, and vacancy layers',
+    verification:
+      'Verify spacing and zoning checks, corridor traffic counts, contract status, and face vacancy side by side.',
+  },
+  {
+    workflow: 'Commodity & climate scenarios',
+    baseline: 'Historical disruption seasons, crop reports, regional sourcing plans',
+    verification:
+      'Replay frost, drought, or low-water disruptions on your sourcing footprint and trace supply gaps to each driver.',
+  },
+];
+---
+
+<Layout
+  title="Case Studies & Operational Results | Ceres"
+  description="Operational results across Tier 1 automotive, procurement, USMCA trade finance, billboards and location leasing, and commodity sourcing."
+>
+  <main id="main">
+    <!-- Band 1: v3 Hero Stage -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-9 lg:px-12 lg:pb-20 lg:pt-12">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
+
+      <div class="relative mx-auto max-w-7xl">
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="section-label">Case Studies &amp; Results</p>
+            <h1 class="v3-headline mb-5">
+              Proven results across manufacturing, trade, and physical operations.
+            </h1>
+            <p class="lead mb-8">
+              Real deployments configured by forward-deployed engineers on one platform. Every calculation traces directly to your source files and exports to Excel with live formulas.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3">
+              <a href={demoUrl} class="btn-primary v3-btn-luminous">
+                <span>Book a Demo</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+            </div>
+          </div>
+
+          <div class="v3-console-frame relative rounded-sm px-6 py-2 lg:col-span-6">
+            <div class="flex items-baseline justify-between gap-4 border-b border-on-surface/10 py-3.5">
+              <span class="font-mono text-label uppercase text-outline">How Ceres proves results</span>
+              <span class="tag shrink-0 whitespace-nowrap">Auditable</span>
+            </div>
+            <dl class="divide-y divide-on-surface/10">
+              {proofPrinciples.map(({ label, detail }) => (
+                <div class="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-5">
+                  <dt class="font-mono text-label uppercase text-primary sm:col-span-4">{label}</dt>
+                  <dd class="text-sm text-on-surface sm:col-span-8">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Enterprise Client Marks Strip -->
+    <ClientMarks />
+
+    <!-- Band 3: Results-First Metrics Strip -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Measured impact across active deployments.</h2>
+          <p class="lead">
+            Direct cost savings and thousands of hours of manual work eliminated across operations, procurement, trade finance, and leasing teams.
+          </p>
+        </div>
+
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {results.map(({ figure, title, detail }) => (
+            <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
+              <p class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+                {figure}
+              </p>
+              <p class="mt-4 font-headline text-xl font-bold text-on-surface">
+                {title}
+              </p>
+              <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Example Workflows Across Production Deployments and Live Modules -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Example workflows from production deployments and live modules.</h2>
+          <p class="lead">
+            Client details and part numbers stay confidential. Each example is labeled In Production or Live Module, showing what connects, what changed, and how teams verify outputs. If your team has another manual workflow, our engineers configure Ceres for it too.
+          </p>
+        </div>
+
+        <div class="divide-y divide-on-surface/10 border-t border-on-surface/10">
+          {deployments.map(
+            (
+              {
+                sector,
+                statusLabel,
+                statusTier,
+                title,
+                href,
+                linkLabel,
+                image,
+                width,
+                height,
+                alt,
+                caption,
+                problem,
+                connected,
+                changed,
+                proof,
+              },
+              idx,
+            ) => (
+              <article class="py-14 first:pt-12 last:pb-0 lg:py-20 lg:first:pt-14 lg:last:pb-0">
+                <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+                  <div class={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                    <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
+                      <p class="font-mono text-label uppercase text-primary">{sector}</p>
+                      <span
+                        class={
+                          statusTier === 'production'
+                            ? 'tag shrink-0 whitespace-nowrap'
+                            : 'inline-block shrink-0 whitespace-nowrap bg-surface-container-high px-2 py-1 font-mono text-label uppercase text-secondary ring-1 ring-on-surface/15'
+                        }
+                      >
+                        {statusLabel}
+                      </span>
+                    </div>
+                    <h3 class="mb-6 normal-case tracking-normal text-on-surface">{title}</h3>
+
+                    <dl class="divide-y divide-on-surface/10 border-t border-on-surface/10">
+                      <div class="py-4">
+                        <dt class="mb-1.5 font-mono text-label uppercase text-outline">Problem</dt>
+                        <dd class="text-sm text-on-surface-variant">{problem}</dd>
+                      </div>
+                      <div class="py-4">
+                        <dt class="mb-1.5 font-mono text-label uppercase text-outline">What Ceres connected</dt>
+                        <dd class="text-sm text-on-surface">{connected}</dd>
+                      </div>
+                      <div class="py-4">
+                        <dt class="mb-1.5 font-mono text-label uppercase text-outline">What changed</dt>
+                        <dd class="text-sm text-on-surface-variant">{changed}</dd>
+                      </div>
+                    </dl>
+
+                    <div class="mt-6">
+                      <a href={href} class="btn-tertiary">
+                        <span>{linkLabel}</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="space-y-5 lg:col-span-7">
+                    <figure class="v3-console-frame relative rounded-sm p-2">
+                      <div class="overflow-hidden rounded-[2px] bg-surface-container-lowest ring-1 ring-on-surface/10">
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          width={width}
+                          height={height}
+                          class="block h-auto w-full"
+                          alt={alt}
+                          src={`${base}images/${image}`}
+                        />
+                      </div>
+                      <figcaption class="px-2 pb-1 pt-3 text-xs text-secondary">
+                        {caption}
+                      </figcaption>
+                    </figure>
+
+                    <div class="v3-showcase-card rounded-sm px-6 py-5">
+                      <p class="mb-3 font-mono text-label uppercase text-primary">Auditable verification</p>
+                      <ul class="space-y-2.5 text-sm text-on-surface">
+                        {proof.map((item) => (
+                          <li class="flex items-start gap-3">
+                            <svg
+                              aria-hidden="true"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              class="mt-1 h-4 w-4 shrink-0 text-primary"
+                            >
+                              <path
+                                d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="square"
+                              />
+                            </svg>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ),
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Structured Benchmarking Table -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>How teams verify results side by side.</h2>
+          <p class="lead">
+            Side-by-side tests run under NDA after the first call so buyers, planners, and finance verify Ceres against current baselines before scaling.
+          </p>
+        </div>
+
+        <div class="hidden border-b border-on-surface/15 pb-3 font-mono text-label uppercase text-outline lg:grid lg:grid-cols-12 lg:gap-8">
+          <span class="lg:col-span-3">Workflow</span>
+          <span class="lg:col-span-4">Baseline compared against</span>
+          <span class="lg:col-span-5">How your team verifies results</span>
+        </div>
+        <div class="divide-y divide-on-surface/10 border-b border-on-surface/10 border-t border-on-surface/10 lg:border-t-0">
+          {benchmarks.map(({ workflow, baseline, verification }) => (
+            <div class="grid gap-2.5 rounded-sm px-3 py-6 -mx-3 transition-colors hover:bg-surface-container/40 lg:grid-cols-12 lg:items-baseline lg:gap-8">
+              <h3 class="normal-case tracking-normal text-on-surface lg:col-span-3">{workflow}</h3>
+              <p class="text-sm text-secondary lg:col-span-4">{baseline}</p>
+              <p class="text-sm text-on-surface-variant lg:col-span-5">{verification}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Clean Framed Closing CTA Stage -->
+    <section class="bg-surface px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">
+              Start with a live product demo on sample data and real deployment results.
+            </p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

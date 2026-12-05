@@ -1,0 +1,343 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const demoUrl = `${base}book-a-demo/`;
+const pilotsUrl = `${base}pilots/`;
+const integrationsUrl = `${base}integrations/`;
+const securityUrl = `${base}security-trust/`;
+
+const results = [
+  {
+    figure: 'Millions saved',
+    title: 'Across supply, purchasing, and freight',
+    detail:
+      'Prevented production stops, reduced excess inventory, avoided emergency air freight, and documented supplier cost reductions.',
+  },
+  {
+    figure: 'Thousands of hours',
+    title: 'Manual spreadsheet work eliminated',
+    detail:
+      'Replaced weekly hand matching of ERP exports, supplier backlogs, purchasing reports, and buyer notes.',
+  },
+  {
+    figure: 'Days → Minutes',
+    title: 'Supplier review preparation',
+    detail:
+      'Supplier briefs with verified spend, cost reductions, and buyer notes are ready in minutes instead of days.',
+  },
+];
+
+const howItWorks = [
+  {
+    step: '01',
+    title: 'Connect any ERP system or Excel spreadsheet',
+    body: 'We read your current ERP exports, bills of materials, customer forecasts, supplier backlogs, and purchasing reports. Your ERP stays unchanged.',
+  },
+  {
+    step: '02',
+    title: 'Forward-deployed configuration',
+    body: 'Our engineers work directly with your buyers to configure the platform around your parts, suppliers, transit rules, and approval steps.',
+  },
+  {
+    step: '03',
+    title: 'Verify and expand at your pace',
+    body: 'Start with one commodity group or supplier, check every number side by side in Excel, then expand across plants and categories.',
+  },
+];
+
+const contrasts = [
+  {
+    before: 'Spreadsheets hide real shortages',
+    after:
+      'Ceres subtracts finished-goods stock, removes receipts that were counted twice, and shows the calculated shortage week beside the ERP date.',
+  },
+  {
+    before: 'Spreadsheet alerts do not say what to do',
+    after:
+      'Every gap shows its cause and the next action: move a purchase order earlier, place a new order, reduce volume, or confirm shipping.',
+  },
+  {
+    before: 'Supplier review preparation takes days',
+    after:
+      'Generate a printable supplier brief with verified spend, cost reductions, currency changes, material prices, and buyer notes.',
+  },
+];
+
+const workflows = [
+  {
+    title: 'Shortage prevention across commodities',
+    span: 'lg:col-span-7',
+    image: 'procurement/supply-coverage.webp',
+    width: 1600,
+    height: 608,
+    alt: 'Ceres supply coverage table showing shortage, partial gap, and covered parts with weekly coverage bars and Excel export with live formulas',
+    text: 'Connect customer demand, finished-goods stock, and bills of materials to upstream parts with weekly balances and alternate suppliers.',
+    points: [
+      'Subtracts finished-goods stock before calculating part demand',
+      'Shows ERP dates beside Ceres shortage dates',
+    ],
+  },
+  {
+    title: 'Supplier reviews and cost reductions',
+    span: 'lg:col-span-5',
+    image: 'procurement/supplier-brief.webp',
+    width: 1600,
+    height: 1000,
+    alt: 'Ceres supplier brief displaying verified spend, cost reduction amounts and percentages, and linked manufacturers',
+    text: 'Turn purchasing reports and cost reduction files into one verified supplier brief, with any summary errors flagged.',
+    points: [
+      'Tracks spend, budget variance, and cost reduction totals',
+      'Links distributors to the manufacturers behind them',
+    ],
+  },
+  {
+    title: 'Supplier schedules and buyer notes',
+    span: 'lg:col-span-5',
+    image: 'procurement/schedule-reconciliation.webp',
+    width: 1600,
+    height: 692,
+    alt: 'Ceres supplier schedule table listing shortage causes, recommended purchase order changes, and weeks of coverage',
+    text: 'Compare ERP demand with supplier backlogs in any format. Ceres classifies every order and lists the largest risks first.',
+    points: [
+      'Keeps received shipments from counting twice as supply',
+      'Saves strategy cards and buyer notes for every part',
+    ],
+  },
+  {
+    title: 'Currency and raw material prices',
+    span: 'lg:col-span-7',
+    image: 'procurement/market-watch.webp',
+    width: 1600,
+    height: 783,
+    alt: 'Ceres exchange rate chart compared with the annual budget rate, beside daily raw material prices and shared negotiation notes',
+    text: 'Compare exchange rates with annual budget rates, follow commodity prices, and see supplier profiles inside every brief.',
+    points: [
+      'Compares 12 months of currency movement with budget rates',
+      'Pairs daily material prices with printable negotiation notes',
+    ],
+  },
+];
+
+const systems = ['SAP S/4HANA', 'SAP ERP / MRP', 'SAP MB51', 'EDI Forecasts', 'Supplier Backlogs', 'Excel / CSV'];
+---
+
+<Layout
+  title="Procurement and Shortage Prevention Platform | Ceres"
+  description="Connect your ERP and supplier files to prevent shortages, verify cost reductions, and prepare supplier reviews in minutes on one configurable platform."
+>
+  <main id="main">
+    <!-- Band 1: Hero Stage -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 pb-14 pt-10 lg:px-12 lg:pb-20 lg:pt-14">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
+
+      <div class="relative mx-auto max-w-7xl">
+        <div class="mx-auto max-w-5xl text-center">
+          <h1 class="v3-headline mb-5">Automate procurement planning and supplier reviews.</h1>
+          <p class="lead mx-auto mb-7 max-w-3xl">
+            Ceres is a configurable platform that connects your ERP and supplier files to prevent shortages, verify cost reductions, keep buyer notes, and prepare supplier reviews in minutes. Our forward-deployed engineers configure it for your team.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+            <a href={demoUrl} class="btn-primary v3-btn-luminous">
+              <span>Book a Demo</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href={pilotsUrl} class="btn-tertiary">How pilots work &rarr;</a>
+          </div>
+        </div>
+
+        <div class="mt-9 lg:mt-11">
+          <figure class="v3-console-frame relative rounded-sm">
+            <div class="border-b border-on-surface/10 bg-[#04131b]/95 px-4 py-3">
+              <span class="font-mono text-label uppercase text-secondary">Part shortage detail</span>
+            </div>
+            <div class="bg-[#020f17] p-2 sm:p-3">
+              <img fetchpriority="high"
+                decoding="async"
+                src={`${base}images/procurement/part-detail.webp`}
+                alt="Ceres part shortage detail showing weekly demand, incoming supply, balance curve, and the recommended purchase order change"
+                width="1600"
+                height="942"
+                class="block h-auto w-full rounded-[2px] ring-1 ring-on-surface/10"
+              />
+              <figcaption class="px-2 pb-1 pt-3 text-sm text-secondary">
+                Weekly demand, incoming supply, and the exact order change needed before an outage occurs.
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Clients -->
+    <ClientMarks showLink={true} />
+
+    <!-- Band 3: Results -->
+    <section class="section relative overflow-hidden bg-[#02121b]">
+      <div aria-hidden="true" class="v3-results-glow pointer-events-none absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Proven results for purchasing and supply teams.</h2>
+          <p class="lead">
+            Measured savings in direct cost and manual work across shortages, supplier reviews, and cost reductions.
+          </p>
+        </div>
+
+        <div class="grid divide-y divide-on-surface/10 border-y border-on-surface/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {results.map(({ figure, title, detail }) => (
+            <div class="py-8 md:px-9 md:py-10 md:first:pl-0 md:last:pr-0">
+              <p class="font-headline text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl">
+                {figure}
+              </p>
+              <p class="mt-4 font-headline text-xl font-bold text-on-surface">{title}</p>
+              <p class="mt-2.5 text-sm text-on-surface-variant">{detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Forward-deployed and configured -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2>Forward-deployed and configured to fit your business.</h2>
+          </div>
+          <p class="max-w-md text-on-surface-variant">
+            One proven platform, configured by our engineers around your ERP data, suppliers, and buying rules. No ERP replacement.
+          </p>
+        </div>
+
+        <div class="grid gap-8 border-t border-on-surface/10 pt-8 lg:grid-cols-3 lg:gap-10">
+          {howItWorks.map(({ step, title, body }) => (
+            <div>
+              <div class="mb-4 flex items-center gap-3">
+                <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                <span aria-hidden="true" class="h-px flex-1 bg-on-surface/12"></span>
+              </div>
+              <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+              <p class="text-sm text-on-surface-variant">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: What Ceres adds to the ERP -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <h2>See every shortage, order change, and supplier delay in one weekly view.</h2>
+          </div>
+          <div class="divide-y divide-on-surface/10 border-t border-on-surface/10 lg:col-span-8">
+            {contrasts.map(({ before, after }) => (
+              <div class="grid gap-2.5 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8">
+                <h3 class="normal-case tracking-normal text-on-surface sm:col-span-5">{before}</h3>
+                <p class="text-on-surface-variant sm:col-span-7">{after}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Example workflows -->
+    <section class="section">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-head">
+          <h2>Example procurement workflows configured on one platform.</h2>
+          <p class="lead">
+            Teams start with the workflow that saves the most money, then expand. If your team has another manual process, our forward-deployed engineers configure Ceres for that workflow too.
+          </p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          {workflows.map(({ title, span, image, width, height, alt, text, points }) => (
+            <article class={`v3-showcase-card group relative flex flex-col justify-between overflow-hidden rounded-sm ${span}`}>
+              <div class="p-6 pb-5 sm:p-8 sm:pb-6">
+                <h3 class="mb-3 normal-case tracking-normal text-on-surface">{title}</h3>
+                <p class="mb-4 max-w-xl text-sm text-on-surface-variant">{text}</p>
+                <ul class="space-y-2 text-sm text-on-surface">
+                  {points.map((point) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="mt-1 h-3.5 w-3.5 shrink-0 text-primary">
+                        <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+                      </svg>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="px-5 pb-0 pt-1 sm:pl-7 sm:pr-0">
+                <div class="relative max-h-[340px] overflow-hidden rounded-tl-sm border-l border-t border-on-surface/15 bg-surface-container-lowest shadow-[0_-12px_36px_-12px_rgba(0,0,0,0.7)]">
+                  <img loading="lazy"
+                    decoding="async"
+                    width={width}
+                    height={height}
+                    class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                    alt={alt}
+                    src={`${base}images/${image}`}
+                  />
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#03131c]/85 to-transparent"></div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 7: Auditability and systems -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2 class="mb-4">Every number links back to your source files.</h2>
+            <p class="text-on-surface-variant">
+              Each weekly balance is explained in plain language and exports to Excel with live formulas. Strategy cards keep priorities and buyer notes between updates. Dedicated private database per customer. Deterministic calculations with full audit trail.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={integrationsUrl} class="btn-tertiary text-sm">Explore integrations &rarr;</a>
+              <a href={securityUrl} class="btn-tertiary text-sm">Review security &amp; trust &rarr;</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-label uppercase text-outline">Connected systems</p>
+            <div class="rounded-sm bg-surface-container/60 px-6 py-6 ring-1 ring-on-surface/10 shadow-[inset_0_1px_0_rgba(210,229,242,0.08)]">
+              <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 font-headline text-xl font-bold uppercase tracking-[0.06em] text-on-surface">
+                {systems.map((name) => (
+                  <span>{name}</span>
+                ))}
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">
+                Works with any ERP system or Excel spreadsheet. Start by uploading existing files, then connect automated data feeds when your team is ready.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 8: Closing CTA -->
+    <section class="px-6 py-16 lg:px-12 lg:py-24">
+      <div class="v3-cta-frame relative mx-auto max-w-7xl overflow-hidden rounded-sm p-8 sm:p-12 lg:p-16">
+        <div aria-hidden="true" class="v3-cta-glow pointer-events-none absolute inset-0"></div>
+        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2 class="mb-4">Book a live walkthrough with our team.</h2>
+            <p class="lead">Start with a live product demo on sample data and real deployment results.</p>
+          </div>
+          <a href={demoUrl} class="btn-primary v3-btn-luminous shrink-0">
+            <span>Book a Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

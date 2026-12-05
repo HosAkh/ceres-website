@@ -1,131 +1,159 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ClientMarks from '../components/ClientMarks.astro';
 
-const steps = [
-  { title: 'We learn how your team works.', text: 'Before we show you software, we map your current operational topography. We need to understand the structural realities of your data flow.' },
-  { title: 'We focus on the decision problem.', text: 'We identify the specific inflection points where your team lacks the merged context required to act definitively.' },
-  { title: 'We show how Ceres can help.', text: "A targeted demonstration mapping your specific bottlenecks to our protocol's capability to ingest, normalize, and surface actionable intelligence." },
+const callTopics = [
+  'Live product walkthrough on sample data relevant to your industry.',
+  'Real deployment results, cost and labor savings, and workflow examples.',
+  'Direct answers on ERP integration, security, private deployment, and optional next steps.',
 ];
 
-const quotes = [
+const nextSteps = [
   {
-    icon: 'factory',
-    text: "The initial consultation wasn't about selling licenses; it was a diagnostic of our entire supply chain data model. By the time we saw the console, we already knew it solved our latency issue.",
-    role: 'Director of Operations',
-    company: 'Global Logistics Firm',
+    step: '01',
+    title: 'Share your focus',
+    text: 'Tell us your industry and what you want to see. No sample files or data preparation are required before we meet.',
   },
   {
-    icon: 'account_balance',
-    text: "Ceres didn't ask us to change our existing systems. They mapped out how their protocol could sit on top and finally give our analysts a unified, trusted view of risk.",
-    role: 'Head of Risk Analytics',
-    company: 'Tier 1 Financial Institution',
+    step: '02',
+    title: 'Live product walkthrough',
+    text: 'Review live workflows, real cost and labor savings from past deployments, and how forward-deployed engineers configure the platform.',
+  },
+  {
+    step: '03',
+    title: 'Next steps on your schedule',
+    text: 'Leave with clear answers, or arrange a side-by-side test under NDA.',
   },
 ];
 ---
 
 <Layout
-  title="Book a Ceres Demo | AI S&OP Planning Software"
-  description="See how Ceres maps to your records, suppliers, demand signals, and planning workflows in a customized demo for your enterprise environment."
+  title="Book a Demo | Ceres Technology"
+  description="Book a live Ceres walkthrough. See real deployments, cost and labor savings, and how forward-deployed engineers configure Ceres for your business."
 >
   <main id="main">
+    <!-- Band 1: Elevated 2-Column Hero & Booking Form -->
+    <section class="v3-hero-stage relative overflow-hidden border-b border-on-surface/10 px-6 py-14 lg:px-12 lg:py-20">
+      <div aria-hidden="true" class="v3-arch-grid pointer-events-none absolute inset-0"></div>
+      <div aria-hidden="true" class="v3-hero-glow pointer-events-none absolute inset-0"></div>
 
-    <!-- Hero and form -->
-    <section class="section section-hero">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-x-16 gap-y-10 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
-        <div class="lg:col-start-1">
-          <h1 class="mb-6">Book a Ceres walkthrough</h1>
-          <p class="lead">
-            A live walkthrough allows us to determine if our architecture aligns with your specific technical debt and analytical requirements before engaging in a proof of concept.
+      <div class="relative mx-auto max-w-7xl">
+        <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:sticky lg:top-24 lg:col-span-5">
+            <h1 class="v3-headline demo-headline mb-5">Book a live walkthrough with our team.</h1>
+            <p class="lead mb-8">
+              Start with a live demo on sample data and real deployment results.
+            </p>
+
+            <p class="mb-4 font-mono text-label uppercase text-outline">What we can cover</p>
+            <ul class="space-y-3.5 text-sm text-on-surface">
+              {callTopics.map((item) => (
+                <li class="flex items-start gap-3">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    class="mt-1 h-4 w-4 shrink-0 text-primary"
+                  >
+                    <path
+                      d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="square"
+                    />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-9 border-t border-on-surface/10 pt-6">
+              <p class="mb-3.5 font-mono text-label uppercase text-outline">Clients</p>
+              <ClientMarks compact={true} />
+              <p class="mt-4 text-sm text-secondary">
+                Dedicated private database per customer. Full audit trail on every calculation.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="v3-console-frame relative rounded-sm p-6 sm:p-8">
+              <!-- Shown until the form appears; becomes a fallback if the form's script never arrives. -->
+              <p id="demo-form-status" class="text-sm text-on-surface-variant" role="status">Loading the booking form...</p>
+              <noscript>
+                <p class="mt-2 text-sm text-on-surface-variant">
+                  JavaScript is required to load the booking form. Message us on <a class="btn-tertiary" href="https://www.linkedin.com/company/ceres-technology/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+                </p>
+              </noscript>
+              <!-- Nutshell Form -->
+              <div id="nutshell-form-VANvYW" class="demo-form min-h-[36rem]"></div>
+              <script is:inline>
+                (function(n,u,t){n[u]=n[u]||function(){(n[u].q=n[u].q||[]).push(arguments)}}(window,'Nutsheller'));
+                Nutsheller('initForm', {form: 'VANvYW', instance: '373019', authToken: '', target: 'nutshell-form-VANvYW'});
+                (function() {
+                  var s = document.createElement('script');
+                  s.type = 'module';
+                  s.src = 'https://loader.nutshell.com/nutsheller-esm.js';
+                  document.head.appendChild(s);
+                })();
+              </script>
+              <!-- End Nutshell Form -->
+              <script is:inline>
+                (function () {
+                  var status = document.getElementById('demo-form-status');
+                  var target = document.getElementById('nutshell-form-VANvYW');
+                  var formLoaded = function () { return !!target.querySelector('form'); };
+                  var observer = new MutationObserver(function () {
+                    if (!formLoaded()) return;
+                    status.hidden = true;
+                    observer.disconnect();
+                  });
+                  observer.observe(target, { childList: true, subtree: true });
+                  setTimeout(function () {
+                    if (formLoaded()) return;
+                    target.classList.remove('min-h-[36rem]'); // no empty panel under the message
+                    status.innerHTML = 'The booking form did not load. Reload the page to try again, or message us on <a class="btn-tertiary" href="https://www.linkedin.com/company/ceres-technology/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.';
+                  }, 8000);
+                })();
+              </script>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Clean 3-Step First Conversation Guide -->
+    <section class="section bg-surface-container-lowest">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <h2>How a first conversation works.</h2>
+          </div>
+          <p class="max-w-md text-on-surface-variant">
+            Start with a clear walkthrough and real deployment examples. Our team prepares everything for the call.
           </p>
         </div>
 
-        <!-- On phones the form comes straight after the intro; on desktop it sits beside both text blocks. -->
-        <div class="card border-t-2 border-t-primary lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <!-- Shown until the form appears; becomes a fallback if the form's script never arrives. -->
-          <p id="demo-form-status" class="px-6 pt-6 text-sm text-on-surface-variant sm:px-8 sm:pt-8" role="status">Loading the booking form…</p>
-          <!-- Nutshell Form -->
-          <div id="nutshell-form-VANvYW" class="demo-form min-h-[36rem] p-6 sm:p-8"></div>
-          <script is:inline>
-            (function(n,u,t){n[u]=n[u]||function(){(n[u].q=n[u].q||[]).push(arguments)}}(window,'Nutsheller'));
-            Nutsheller('initForm', {form: 'VANvYW', instance: '373019', authToken: '', target: 'nutshell-form-VANvYW'});
-            (function() {
-              var s = document.createElement('script');
-              s.type = 'module';
-              s.src = 'https://loader.nutshell.com/nutsheller-esm.js';
-              document.head.appendChild(s);
-            })();
-          </script>
-          <!-- End Nutshell Form -->
-          <script is:inline>
-            (function () {
-              var status = document.getElementById('demo-form-status');
-              var target = document.getElementById('nutshell-form-VANvYW');
-              var formLoaded = function () { return !!target.querySelector('form'); };
-              var observer = new MutationObserver(function () {
-                if (!formLoaded()) return;
-                status.hidden = true;
-                observer.disconnect();
-              });
-              observer.observe(target, { childList: true, subtree: true });
-              setTimeout(function () {
-                if (formLoaded()) return;
-                target.classList.remove('min-h-[36rem]'); // no empty panel under the message
-                status.classList.add('pb-6', 'sm:pb-8');
-                status.innerHTML = 'The booking form did not load. Reload the page to try again, or message us on <a class="btn-tertiary" href="https://www.linkedin.com/company/ceres-technology/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.';
-              }, 8000);
-            })();
-          </script>
-        </div>
-
-        <div class="lg:sticky lg:top-24 lg:col-start-1 lg:self-start">
-          <h2 class="heading-card mb-5">What to expect</h2>
-          <ol class="space-y-5">
-            {steps.map(({ title, text }, index) => (
-              <li class="flex gap-4">
-                <span class="data-mono flex h-10 w-10 shrink-0 items-center justify-center border border-outline-variant/50 bg-surface-container text-primary">0{index + 1}</span>
-                <div>
-                  <h3 class="mb-1 text-lg normal-case tracking-normal">{title}</h3>
-                  <p class="text-sm text-on-surface-variant">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <h2 class="heading-card mb-2 mt-10">Why book time</h2>
-          <p class="text-sm text-on-surface-variant">Ceres is a structural implementation designed for complex operational environments.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trust -->
-    <section class="section bg-surface-container-lowest">
-      <div class="mx-auto max-w-7xl">
-        <div class="section-head">
-          <p class="section-label">Verified Deployments</p>
-          <h2>Built for teams that need clarity, trust, and practical implementation</h2>
-        </div>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {quotes.map(({ icon, text, role, company }) => (
-            <figure class="card flex flex-col justify-between p-6 lg:p-8">
-              <blockquote class="mb-8 text-lg text-on-surface">
-                <p>"{text}"</p>
-              </blockquote>
-              <figcaption class="flex items-center gap-4">
-                <span aria-hidden="true" class="flex h-10 w-10 items-center justify-center border border-outline-variant/50 bg-surface-container-highest">
-                  <span class="material-symbols-outlined text-secondary">{icon}</span>
-                </span>
-                <span>
-                  <span class="block font-medium text-on-surface">{role}</span>
-                  <span class="block font-mono text-label uppercase text-on-surface-variant">{company}</span>
-                </span>
-              </figcaption>
-            </figure>
+        <div class="grid gap-8 border-t border-on-surface/10 pt-8 md:grid-cols-3 lg:gap-10">
+          {nextSteps.map(({ step, title, text }) => (
+            <div>
+              <div class="mb-4 flex items-center gap-3">
+                <span class="font-mono text-xs font-medium text-primary">{step}</span>
+                <span aria-hidden="true" class="h-px flex-1 bg-on-surface/12"></span>
+              </div>
+              <h3 class="mb-2.5 normal-case tracking-normal text-on-surface">{title}</h3>
+              <p class="text-sm text-on-surface-variant">{text}</p>
+            </div>
           ))}
         </div>
-        <p class="mt-10 max-w-none border-t border-outline-variant/30 pt-6 text-center text-on-surface-variant">
-          Built for serious teams with real operating needs
-        </p>
       </div>
     </section>
-
   </main>
+
+  <style>
+    /* The shared v3 headline is sized for full-width heroes; this hero shares its row with the form. */
+    .demo-headline {
+      font-size: clamp(2.25rem, 2.2vw + 1.25rem, 3.25rem);
+    }
+  </style>
 </Layout>
